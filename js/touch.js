@@ -76,6 +76,7 @@ function touchNudge(o) {
 function touchPicture(d) {
   const now = performance.now();
   d.touchFx = { move: 'hop', t0: now };
+  if (d.object) d.object.touchFx = d.touchFx;
   Sound.tap();
   if (d.touchedAt && now - d.touchedAt < TOUCH_GAP) return;
   d.touchedAt = now;

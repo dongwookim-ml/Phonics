@@ -43,7 +43,7 @@
 // Run: node tools/check-visual.js  (needs the playwright package and Chromium)
 
 const path = require('path');
-const { chromium } = require('playwright');
+const { launch } = require('./browser');
 const { hiddenVillagers } = require('./scene-visibility');
 
 const root = path.join(__dirname, '..');
@@ -103,7 +103,7 @@ function ask(kind, scene) {
   closeDialog();
   const sc = sceneFor(scene);
   state.scene = sc;
-  const npc = sc.npcs.find(n => !n.mount && !n.shop && !n.caught && !n.monster);
+  const npc = sc.npcs.find(n => !n.mount && !n.shop && !n.salon && !n.nailSalon && !n.caught && !n.monster);
   const key = npc.place ? npc.place : npc.level === 7 ? 'cloud' : npc.level === 6 ? 'monster' : npc.level === 5 ? 'fairy' : npc.level === 3 ? 'unicorn' : npc.level === 2 ? 'forest' : npc.letter ? 'house' : 'town';
   const kinds = QUIZ_TYPES[key];
   QUIZ_TYPES[key] = [kind];
@@ -117,7 +117,7 @@ function ask(kind, scene) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/opt/pw-browsers/chromium' });
+  const browser = await launch();
   for (const edition of ['princess', 'captain']) {
     for (const [w, h] of SIZES) {
       const phone = h <= 520;

@@ -346,12 +346,16 @@ function xdShelf(sc, s) {
   xdThing(sc, s, 'decor', H + 8, (ctx, t, owned, items) => {
     const k = boxCorners(sc, s.c, s.r, s.w, s.d);
     const { WR, WL } = drawFurnitureBox(ctx, k, H, '#9a6440', '#c8905a', '#7a4a30');
-    wallRect(ctx, WR, 2, WR.len - 2, 2, H - 3, '#f4e0c0');
+    wallRect(ctx, WR, 2, WR.len - 2, 2, H - 3, '#b89473');
+    wallRect(ctx, WR, 3, WR.len - 3, 3, H - 4, '#cbae8b');
+    wallRect(ctx, WR, 0, WR.len, H - 2, H - 1, '#e8c89b');
     wallRect(ctx, WR, 2, 3, 2, H - 3, '#d8c09a');
     wallRect(ctx, WL, 0, WL.len, H - 3, H, '#6f4430');
     let i = 0;
     for (const [n, base] of XD_ROWS) {
-      wallRect(ctx, WR, 1, WR.len - 1, base, base + 2, '#8a5a2a');
+      wallRect(ctx, WR, 2, WR.len - 2, base + 2, base + 4, '#a48264');
+      wallRect(ctx, WR, 1, WR.len - 1, base, base + 2, '#8a6145');
+      wallRect(ctx, WR, 1, WR.len - 1, base + 1.5, base + 2, '#e2be8b');
       for (let j = 0; j < n; j++, i++) {
         const it = items[i];
         if (!it || !owned.has(it.id)) continue;

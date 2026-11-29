@@ -2029,47 +2029,82 @@ function drawFurnitureBox(ctx, k, H, side, top, front) {
 }
 
 function drawBed(ctx, sc, c, r, color) {
-  const k = boxCorners(sc, c, r, 1, 2);
-  drawFurnitureBox(ctx, k, 8, '#c8905a', '#ffffff');
-  const up = p => ({ x: p.x, y: p.y - 9 });
-  const kb = boxCorners(sc, c, r + 0.7, 1, 1.3);
-  fillPoly(ctx, [up(kb.T), up(kb.R), up(kb.B), up(kb.L)], color);
-  fillPoly(ctx, [up(kb.L), up(kb.B), { x: kb.B.x, y: kb.B.y - 4 }, { x: kb.L.x, y: kb.L.y - 4 }], shade(color, -30));
+  drawBedLinen(ctx, sc, c, r, color, false);
   const head = boxCorners(sc, c, r, 1, 0.25);
-  drawFurnitureBox(ctx, head, 18, '#a8704a', '#c8905a');
+  const { WL } = drawFurnitureBox(ctx, head, 20, '#a87858', '#d9b186', '#996b50');
+  wallRect(ctx, WL, 2, WL.len - 2, 9, 17, '#bd906b');
+  wallRect(ctx, WL, 3, WL.len - 3, 10, 16, '#ad7f5e');
+  wallRect(ctx, WL, 1, WL.len - 1, 18.5, 19.5, '#edcda0');
+}
+
+// A mattress, plump pillow, turned-down sheet and stitched cover. The same
+// geometry suits the princess's wooden bed and the robot's metal one.
+function drawBedLinen(ctx, sc, c, r, color, metal) {
+  const k = boxCorners(sc, c, r, 1, 2);
+  drawFurnitureBox(ctx, k, 5, metal ? '#8b9caf' : '#a17658', '#d8b18a');
+  drawSlab(ctx, k, 5, 9, '#ded5cf', '#fff5e4', '#e9ddce');
+  const blanket = boxCorners(sc, c, r + 0.7, 1, 1.3);
+  const top = P => ({ x: P.x, y: P.y - 10 });
+  const { WL, WR } = drawSlab(ctx, blanket, 5.5, 10, shade(color, -25), color, shade(color, -38));
+  for (const W of [WL, WR]) {
+    wallRect(ctx, W, 0, W.len, 6, 6.5, mix(color, '#fff0cf', 0.6));
+    for (let x = 2; x < W.len; x += 4) wallRect(ctx, W, x, x + 0.5, 7, 9, shade(color, 18));
+  }
+  // Quilt seams follow the top plane, not the screen axes.
+  for (const dr of [1, 1.45, 1.85]) {
+    const seam = boxCorners(sc, c + 0.04, r + dr, 0.92, 0.04);
+    fillPoly(ctx, [top(seam.T), top(seam.R), top(seam.B), top(seam.L)], mix(color, '#fff2d7', 0.3));
+  }
+  drawSlab(ctx, boxCorners(sc, c, r + 0.65, 1, 0.18), 9, 10.5, '#e0d5d2', '#fff5e8', '#ecded6');
+  drawSlab(ctx, boxCorners(sc, c + 0.16, r + 0.25, 0.68, 0.35), 9, 12, '#dacfd0', '#fffaf0', '#eadddc');
+  const inset = boxCorners(sc, c + 0.21, r + 0.29, 0.58, 0.25);
+  fillPoly(ctx, [inset.T, inset.R, inset.B, inset.L].map(P => ({ x: P.x, y: P.y - 12.5 })), '#fffdf5');
 }
 
 function drawTable(ctx, sc, c, r) {
   const k = boxCorners(sc, c + 0.15, r + 0.15, 0.7, 0.7);
-  const leg = boxCorners(sc, c + 0.42, r + 0.42, 0.16, 0.16);
-  drawFurnitureBox(ctx, leg, 10, '#8a5a3c', '#8a5a3c');
-  const up = p => ({ x: p.x, y: p.y - 10 });
-  fillPoly(ctx, [up(k.T), up(k.R), up(k.B), up(k.L)], '#ffffff');
-  fillPoly(ctx, [up(k.L), up(k.B), { x: k.B.x, y: k.B.y - 7 }, { x: k.L.x, y: k.L.y - 7 }], '#ffd0e6');
   const m = tileCenter(sc, c, r);
-  px(ctx, m.x - 2, m.y - 14, 4, 3, '#ff7fb4');
-  px(ctx, m.x - 1, m.y - 16, 2, 2, '#5fc46a');
+  plantShadow(ctx, m.x, m.y, 10);
+  for (const [dc, dr] of [[0.2,0.2],[0.7,0.2],[0.2,0.7],[0.7,0.7]])
+    drawFurnitureBox(ctx, boxCorners(sc, c + dc, r + dr, 0.1, 0.1), 10, '#997254', '#d4ac7f');
+  drawSlab(ctx, k, 8, 11, '#af805f', '#edce9f', '#be9470');
+  const cloth = boxCorners(sc, c + 0.32, r + 0.15, 0.36, 0.7);
+  drawSlab(ctx, cloth, 8.5, 11.5, '#d6a7b7', '#fff3e5', '#e3bac5');
+  px(ctx, m.x - 2, m.y - 16, 4, 5, '#79a9ae');
+  px(ctx, m.x - 1.5, m.y - 15, 1, 3, '#b5d6d2');
+  px(ctx, m.x - 0.5, m.y - 19, 1, 4, '#54865c');
+  px(ctx, m.x - 3, m.y - 20, 5, 2, '#d98b9b');
+  px(ctx, m.x - 2, m.y - 21, 3, 4, '#eaa9b4');
+  px(ctx, m.x - 1, m.y - 20, 1, 1, '#f9d997');
 }
 
 function drawShelf(ctx, sc, c, r, color) {
   const k = boxCorners(sc, c, r, 1, 0.45);
   const { WL } = drawFurnitureBox(ctx, k, 34, '#b07a50', '#c8905a', '#9a6440');
   for (let v = 6; v < 32; v += 9) {
-    wallRect(ctx, WL, 1, WL.len - 1, v, v + 1, '#6f4430');
-    for (let x = 2; x < WL.len - 2; x += 3) wallRect(ctx, WL, x, x + 2, v + 1, v + 6 + (x % 2), ['#ff7fb4', '#6fa8ff', '#ffd34d', color, '#5fc46a'][(x + v) % 5]);
+    drawBookRow(ctx, WL, v, 8, ['#c77f91', '#7e9eb9', '#d5b16d', color, '#88a784'], c * 7 + r);
   }
 }
 
+let roomPlantPixels = null;
 function drawPlant(ctx, sc, c, r) {
   const m = tileCenter(sc, c, r);
-  px(ctx, m.x - 4, m.y - 6, 8, 7, '#d07a50');
-  px(ctx, m.x - 4, m.y - 6, 3, 7, '#b0603c');
-  const leaves = [[0, -14, 6], [-5, -10, 4], [5, -10, 4], [0, -19, 4]];
-  for (const [dx, dy, rr] of leaves) {
-    for (let y = -rr; y <= rr; y++) for (let x = -rr; x <= rr; x++) {
-      if (x * x + y * y <= rr * rr) px(ctx, m.x + dx + x, m.y + dy + y, 1, 1, x + y < -1 ? '#9be88a' : x + y > 2 ? '#3f9f58' : '#5fc46a');
+  if (!roomPlantPixels) {
+    const g = new Grid(32, 56);
+    fineShadow(g, 16, 51, 11, 4);
+    g.poly([[7,39],[25,39],[23,51],[16,54],[9,51]], '#b7795d');
+    g.poly([[8,40],[16,42],[16,53],[10,50]], '#d49b77');
+    g.disc(16,39,10,4,'#e0ae88').disc(16,39,7,2,'#635449');
+    g.line(16,39,16,9,'#61845b',2);
+    for (const [x,y,s] of [[4,27,1],[28,24,-1],[4,15,1],[27,11,-1],[12,3,1]]) {
+      g.line(16,y+10,x+s*4,y+4,'#638858',2);
+      g.poly([[x,y],[x+s*9,y+1],[x+s*11,y+7],[x+s*6,y+9],[x,y+5]], s>0?'#78a875':'#5c926a');
+      g.line(x+s*2,y+2,x+s*8,y+6,'#b0ce8d');
     }
+    g.rect(10,44,2,5,'#e6b590');
+    roomPlantPixels = g.raw();
   }
+  ctx.drawImage(roomPlantPixels, m.x - 8, m.y - 25, 16, 28);
 }
 
 function drawThrone(ctx, sc, c, r, color) {
@@ -2207,16 +2242,30 @@ function drawBookcase(ctx, sc, c, r, d) {
   const k = boxCorners(sc, c, r, 0.45, d);
   const { WR } = drawFurnitureBox(ctx, k, 60, '#9a6440', '#c8905a', '#7a4a30');
   wallRect(ctx, WR, 0, WR.len, 0, 3, '#6f4430');
+  wallRect(ctx, WR, 0, WR.len, 57, 59, '#ddb583');
   for (let v = 5; v < 56; v += 12) {
-    wallRect(ctx, WR, 1, WR.len - 1, v, v + 1, '#6f4430');
-    for (let x = 2; x < WR.len - 2; x += 2) {
-      const h = 7 + Math.floor(hash(x, v, c * 7 + r) * 4);
-      wallRect(ctx, WR, x, x + 2, v + 1, v + 1 + h, ['#ff7fb4', '#6fa8ff', '#ffd34d', '#5fc46a', '#b98cff', '#ff8f5a'][Math.floor(hash(x, v, 11) * 6)]);
-      if (hash(x, v, 12) < 0.3) x += 1;
-    }
+    drawBookRow(ctx, WR, v, 11, ['#c87d91', '#779cb5', '#d8b470', '#87a77c', '#a28bb4', '#cc956b'], c * 7 + r);
   }
 }
 
+// Dark recessed cubbies, book spines with raised bindings and gold labels.
+function drawBookRow(ctx, W, v, height, palette, seed) {
+  wallRect(ctx, W, 1.5, W.len - 1.5, v, v + height, '#594c4d');
+  wallRect(ctx, W, 2, W.len - 2, v + 1, v + height - 1, '#75615b');
+  for (let x = 2.5; x < W.len - 3; ) {
+    const w = Math.min(W.len - 2 - x, 2 + Math.floor(hash(x, v, seed) * 3));
+    const h = height - 2 - Math.floor(hash(x, v, 3) * 3);
+    const col = palette[Math.floor(hash(x, v, 11) * palette.length)];
+    wallRect(ctx, W, x, x + w, v + 1, v + 1 + h, col);
+    wallRect(ctx, W, x, x + 0.5, v + 1, v + 1 + h, shade(col, 24));
+    wallRect(ctx, W, x + w - 0.5, x + w, v + 1, v + 1 + h, shade(col, -24));
+    wallRect(ctx, W, x + 0.5, x + w - 0.5, v + h - 1, v + h - 0.5, '#edcf95');
+    if (w > 2) wallRect(ctx, W, x + 1, x + w - 1, v + 3, v + 4, '#f4dfb4');
+    x += w + 0.5;
+  }
+  wallRect(ctx, W, 1, W.len - 1, v, v + 1, '#c49b72');
+  wallRect(ctx, W, 1, W.len - 1, v - 0.5, v, '#604c40');
+}
 // Golden harp: a column, a curved neck, a slanted soundbox and strings.
 function drawHarp(ctx, sc, c, r) {
   const m = tileCenter(sc, c, r);

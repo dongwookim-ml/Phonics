@@ -593,19 +593,13 @@ function xmPrints(ctx, sc, now) {
   }
 }
 
-// Over the scene in the evening (from christmasDraw): the windows glow
-// and the northern lights wave across the top of the view.
+// Northern lights belong behind the landscape. Window light is supplied
+// by the lamps attached to buildings, without painting flat fake windows.
 function xmNightDraw(ctx, sc, now, view) {
   const t = now / 1000;
-  if (sc.xmWindows) {
-    for (const w of sc.xmWindows) {
-      px(ctx, w.x - 2, w.y - 3, 4, 5, '#3a2a44');
-      px(ctx, w.x - 1, w.y - 2, 2, 3, Math.sin(t + w.x) > -0.9 ? '#ffe9a0' : '#ffd060');
-    }
-  }
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalCompositeOperation = 'destination-over';
   const W = view.width;
   const H = view.height;
   [['#3aff9a', 0.2, 0.08, 0], ['#5ad8ff', 0.15, 0.14, 2], ['#b07aff', 0.12, 0.2, 4]].forEach(([col, alpha, top, ph]) => {

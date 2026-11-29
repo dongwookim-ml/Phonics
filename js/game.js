@@ -2283,7 +2283,7 @@ function fxLayer() {
   // The bloom used to be a soft-light blend; a plain, lighter wash costs far
   // less and looks almost the same.
   for (const [[x, rgb, k], y, end] of [[look.a, 0, 0.55], [look.b, 1, 0.6]]) {
-    ellipse(x / 100, y, [[0, `rgba(${rgb},${k * 0.45})`], [end, `rgba(${rgb},0)`]]);
+    ellipse(x / 100, y, [[0, `rgba(${rgb},${k * 0.28})`], [end, `rgba(${rgb},0)`]]);
   }
   const [clear, rgb, k] = look.edge;
   ellipse(0.5, 0.5, [[0, `rgba(${rgb},0)`], [clear, `rgba(${rgb},0)`], [1, `rgba(${rgb},${k})`]]);
@@ -2359,7 +2359,7 @@ function drawOverlay(now) {
     const p = toScreen(l.x, l.y);
     if (p.x < -60 || p.y < -60 || p.x > screen.width + 60 || p.y > screen.height + 60) continue;
     const r = ((l.small ? 7 : l.big ? 46 : 18) + Math.sin(now / 300 + l.x) * 1.5) * s;
-    ctx.globalAlpha = (l.small ? 0.3 + 0.15 * Math.sin(now / 600 + l.x * 3) : 0.35) * (night ? 1.7 : 1);
+    ctx.globalAlpha = (l.small ? 0.2 + 0.08 * Math.sin(now / 600 + l.x * 3) : 0.24) * (night ? 1.25 : 1);
     ctx.drawImage(glow(), p.x - r, p.y - r, r * 2, r * 2);
   }
   ctx.globalAlpha = 1;
@@ -2367,6 +2367,7 @@ function drawOverlay(now) {
 
   // House signs and room posters. A tapped one hops.
   for (const sg of sc.signs) {
+    if (sg.wallPoster) continue;
     const m = sg.touchFx && touchMove(sg, now);
     const p = toScreen(sg.x, sg.y + (m ? m.y : 0));
     sg.shown = null;
@@ -2382,16 +2383,6 @@ function drawOverlay(now) {
     }
     // Where it is drawn, so a tap on it is checked there (tapOverlay).
     sg.shown = drawLabel(ctx, p.x, p.y, text, Object.assign({ layout: box }, look));
-  }
-  for (const d of sc.decor) {
-    const m = d.touchFx && touchMove(d, now);
-    const p = toScreen(d.x, d.y + (m ? m.y : 0));
-    ctx.fillStyle = '#b07a50';
-    ctx.fillRect(p.x - 9 * s, p.y - 9 * s, 18 * s, 18 * s);
-    ctx.fillStyle = '#fffaf0';
-    ctx.fillRect(p.x - 7.5 * s, p.y - 7.5 * s, 15 * s, 15 * s);
-    // The picture centred in its frame by where it is really painted.
-    drawLabel(ctx, p.x, p.y, d.emoji, { size: 10 * s, weight: '400', box: false });
   }
 
   // Speech bubbles over villagers so she knows who to visit.
@@ -2709,14 +2700,16 @@ function tapObject(o, wx, wy, front) {
 // goes through the gate, a letter poster says its letter) and the padlock
 // or bouncing arrow over a way out. True when one took the tap.
 function tapOverlay(sc, wx, wy) {
-  const d = sc.decor.find(x => Math.abs(wx - x.x) < 10 && Math.abs(wy - x.y) < 10);
+  const d = sc.decor.find(d => hitWallPicture(d, wx, wy));
   if (d) {
     touchPicture(d);
     return true;
   }
   for (const sg of sc.signs) {
     if (!sg.links && !sg.poster && !sg.react && !sg.shop && !sg.mathHost && !sg.train) continue;
-    if (sg.shown) {
+    if (sg.wallPoster) {
+      if (!hitWallPicture(sg, wx, wy)) continue;
+    } else if (sg.shown) {
       // A room's sign may be drawn pulled in from the edge (drawOverlay):
       // the tap counts where she sees it, with a little room around it.
       const t = toScreen(wx, wy);

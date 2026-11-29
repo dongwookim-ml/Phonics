@@ -770,7 +770,7 @@ function xmDecorate(sc, o, i) {
   const k = boxCorners(sc, o.c0, o.r0, o.c1 - o.c0 + 1, o.r1 - o.r0 + 1);
   const at = P => ({ x: P.x - o.x, y: P.y - o.y });
   const walls = [wall(at(k.L), at(k.B)), wall(at(k.B), at(k.R))];
-  // Two windows that light up in the evening (xmNightDraw in js/christmas-play.js).
+  // Soft window light in the evening (drawOverlay in js/game.js).
   sc.xmWindows = sc.xmWindows || [];
   walls.forEach(W => {
     const p = wallPt(W, W.len * 0.5, 22);
@@ -905,15 +905,15 @@ function christmasDraw(ctx, sc, now, view) {
   if (!sc.xmDone) return;
   const t = now / 1000;
   const night = sc.outdoor && xmNightNow();
+  if (night) xmNightDraw(ctx, sc, now, view);
   if (sc.outdoor && (night || (sc.kind !== 'forest' && sc.kind !== 'monster'))) {
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     // In the evening it is dark blue (the lamps and windows glow over it).
-    ctx.fillStyle = night ? (sc.kind === 'forest' || sc.kind === 'monster' ? 'rgba(20,24,80,0.18)' : 'rgba(12,18,70,0.52)') : 'rgba(40,70,150,0.08)';
+    ctx.fillStyle = night ? (sc.kind === 'forest' || sc.kind === 'monster' ? 'rgba(20,24,80,0.18)' : 'rgba(22,29,65,0.32)') : 'rgba(40,70,150,0.08)';
     ctx.fillRect(0, 0, view.width, view.height);
     ctx.restore();
   }
-  if (night) xmNightDraw(ctx, sc, now, view);
   const s = xmSleighAt(sc, now);
   if (s) {
     const deer = hwSprite(XM_FLYING_DEER[Math.floor(t * 6) % 2], XM_DEER_PAL, false);

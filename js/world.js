@@ -18,7 +18,7 @@ function makeScene(kind, W, D, top, bottom = 40) {
   sc.doors = [];      // { c, r, enter: () => scene, label }
   sc.signs = [];      // crisp overlay text: { x, y, text, color }
   sc.lamps = [];
-  sc.decor = [];      // overlay pictures on walls: { x, y, emoji, size }
+  sc.decor = [];      // wall-plane pixel paintings and their touch targets
   return sc;
 }
 
@@ -146,6 +146,7 @@ function renderGround(sc) {
       }
     }
   }
+  if (!sc.outdoor) drawRoomRugEdges(g, sc);
   if (sc.paintGround) sc.paintGround(g);
   sc.waterLayer = makeCanvas(sc.width, sc.height);
 }
@@ -383,16 +384,16 @@ function buildHouseInterior(h) {
     const px0 = WB.len * 0.32;
     wallRect(ctx, WB, px0 - 18, px0 + 18, 22, 56, '#b07a50');
     wallRect(ctx, WB, px0 - 16, px0 + 16, 24, 54, '#fffaf0');
+    drawWallPosterLetters(ctx, WB, px0, 39, info.letter, info.color);
   });
-  // Overlay text for the poster and picture frames.
+  // Letter labels and original pixel paintings attached to the wall.
   const k = boxCorners(sc, 0, 0, sc.W, sc.D);
   const WB = wall(k.T, k.R);
   const poster = wallPt(WB, WB.len * 0.32, 39);
   // Tapping the poster says the letter; a picture says "apple starts with A."
-  sc.signs.push({ x: poster.x, y: poster.y, text: info.letter + info.letter.toLowerCase(), color: info.color, big: true, plain: true, poster: info });
-  info.words.slice(0, 3).forEach(([word, emoji], i) => {
-    const p = wallPt(WB, WB.len * (0.6 + i * 0.13), 40 + (i % 2) * 6);
-    sc.decor.push({ x: p.x, y: p.y, emoji, word, letter: h.simpleSound ? undefined : info.letter, frame: true });
+  sc.signs.push({ x: poster.x, y: poster.y, text: info.letter + info.letter.toLowerCase(), color: info.color, big: true, plain: true, poster: info, wallPoster: true, width: 36, height: 34, slope: (WB.P1.y - WB.P0.y) / WB.len });
+  info.words.slice(0, 3).forEach(([word], i) => {
+    addWallPicture(sc, WB, Math.round(WB.len * (0.6 + i * 0.16)), 40, word, { letter: h.simpleSound ? undefined : info.letter });
   });
 
   // Furniture.
@@ -624,9 +625,8 @@ function buildYunaRoom() {
   // Three pictures over the fireplace.
   const k = boxCorners(sc, 0, 0, sc.W, sc.D);
   const WB = wall(k.T, k.R);
-  [['🦄', 'unicorn'], ['🌈', 'rainbow'], ['⭐', 'star']].forEach(([emoji, word], i) => {
-    const p = wallPt(WB, 78 + i * 19, 45 + (i % 2) * 4);
-    sc.decor.push({ x: p.x, y: p.y, emoji, word, frame: true });
+  ['unicorn', 'rainbow', 'star'].forEach((word, i) => {
+    addWallPicture(sc, WB, 78 + i * 22, 45, word);
   });
 
   const furn = (c, r, w, d, up, draw, extra) => {
@@ -717,9 +717,8 @@ function buildHomeInterior(home) {
   });
   const k = boxCorners(sc, 0, 0, sc.W, sc.D);
   const WB = wall(k.T, k.R);
-  theme.pictures.forEach(([emoji, word], i) => {
-    const p = wallPt(WB, WB.len * (0.3 + i * 0.15), 40 + (i % 2) * 6);
-    sc.decor.push({ x: p.x, y: p.y, emoji, word, frame: true });
+  theme.pictures.forEach(([, word], i) => {
+    addWallPicture(sc, WB, Math.round(WB.len * (0.3 + i * 0.2)), 40, word);
   });
 
   const furn = (c, r, up, draw, react) => {

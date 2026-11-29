@@ -1395,12 +1395,7 @@ function rtFurn(sc, c, r, w, d, up, draw, extra) {
 
 // A charging bed: a white frame, a coloured cushion and a battery panel.
 function rtPod(ctx, sc, c, r, color) {
-  const k = boxCorners(sc, c, r, 1, 2);
-  drawFurnitureBox(ctx, k, 8, '#dfe6f2', '#ffffff', '#b8c2d4');
-  const up = p => ({ x: p.x, y: p.y - 9 });
-  const kb = boxCorners(sc, c, r + 0.7, 1, 1.3);
-  fillPoly(ctx, [up(kb.T), up(kb.R), up(kb.B), up(kb.L)], color);
-  fillPoly(ctx, [up(kb.L), up(kb.B), { x: kb.B.x, y: kb.B.y - 4 }, { x: kb.L.x, y: kb.L.y - 4 }], shade(color, -30));
+  drawBedLinen(ctx, sc, c, r, color, true);
   const head = boxCorners(sc, c, r, 1, 0.25);
   const { WL } = drawFurnitureBox(ctx, head, 22, '#c8d2e0', '#f4f8ff', '#a8b4cc');
   wallRect(ctx, WL, 2, WL.len - 2, 8, 18, '#3a4458');
@@ -1518,15 +1513,7 @@ function rtToyBox(ctx, sc, c, r) {
 
 // A bed with a blue blanket, a star pillow and a metal frame.
 function rtBed(ctx, sc, c, r, color) {
-  const k = boxCorners(sc, c, r, 1, 2);
-  drawFurnitureBox(ctx, k, 8, '#9aa8c4', '#ffffff', '#7d889c');
-  const up = p => ({ x: p.x, y: p.y - 9 });
-  const kb = boxCorners(sc, c, r + 0.7, 1, 1.3);
-  fillPoly(ctx, [up(kb.T), up(kb.R), up(kb.B), up(kb.L)], (x, y) => ((x + 2 * y) % 10 < 2 ? shade(color, 24) : color));
-  fillPoly(ctx, [up(kb.L), up(kb.B), { x: kb.B.x, y: kb.B.y - 4 }, { x: kb.L.x, y: kb.L.y - 4 }], shade(color, -30));
-  const p = tileCenter(sc, c, r + 0.35);
-  px(ctx, p.x - 4, p.y - 13, 8, 4, '#ffffff');
-  px(ctx, p.x - 1, p.y - 13, 2, 3, '#ffd34d');
+  drawBedLinen(ctx, sc, c, r, color, true);
   const head = boxCorners(sc, c, r, 1, 0.25);
   const { WL } = drawFurnitureBox(ctx, head, 20, '#5a8af0', '#8fb8ff', '#3f6fd8');
   wallRect(ctx, WL, 3, WL.len - 3, 8, 15, '#ffd34d');
@@ -1596,15 +1583,15 @@ function buildRobotWorkshop(h) {
     const px0 = WB.len * 0.32;
     wallRect(ctx, WB, px0 - 18, px0 + 18, 22, 56, '#5a6478');
     wallRect(ctx, WB, px0 - 16, px0 + 16, 24, 54, '#fffaf0');
+    drawWallPosterLetters(ctx, WB, px0, 39, info.letter, info.color);
     wallRect(ctx, WB, px0 - 16, px0 + 16, 24, 27, info.color);
   });
   const k = boxCorners(sc, 0, 0, sc.W, sc.D);
   const WB = wall(k.T, k.R);
   const poster = wallPt(WB, WB.len * 0.32, 39);
-  sc.signs.push({ x: poster.x, y: poster.y, text: info.letter + info.letter.toLowerCase(), color: info.color, big: true, plain: true, poster: info });
-  info.words.slice(0, 3).forEach(([word, emoji], i) => {
-    const p = wallPt(WB, WB.len * (0.6 + i * 0.13), 40 + (i % 2) * 6);
-    sc.decor.push({ x: p.x, y: p.y, emoji, word, letter: info.letter, frame: true });
+  sc.signs.push({ x: poster.x, y: poster.y, text: info.letter + info.letter.toLowerCase(), color: info.color, big: true, plain: true, poster: info, wallPoster: true, width: 36, height: 34, slope: (WB.P1.y - WB.P0.y) / WB.len });
+  info.words.slice(0, 3).forEach(([word], i) => {
+    addWallPicture(sc, WB, Math.round(WB.len * (0.6 + i * 0.16)), 40, word, { letter: info.letter });
   });
 
   rtFurn(sc, 6, 0, 1, 2, 30, ctx => rtPod(ctx, sc, 6, 0, info.color), { react: FURNITURE.bed });
@@ -1688,9 +1675,8 @@ function buildRobotHome(home) {
   });
   const k = boxCorners(sc, 0, 0, sc.W, sc.D);
   const WB = wall(k.T, k.R);
-  theme.pictures.forEach(([emoji, word], i) => {
-    const p = wallPt(WB, WB.len * (0.3 + i * 0.15), 40 + (i % 2) * 6);
-    sc.decor.push({ x: p.x, y: p.y, emoji, word, frame: true });
+  theme.pictures.forEach(([, word], i) => {
+    addWallPicture(sc, WB, Math.round(WB.len * (0.3 + i * 0.2)), 40, word);
   });
 
   rtFurn(sc, 6, 0, 1, 2, 30, ctx => rtPod(ctx, sc, 6, 0, home.color), { react: FURNITURE.bed });
@@ -1934,13 +1920,7 @@ function rtBookcase(ctx, sc, c, r, d) {
   wallRect(ctx, WR, 0, WR.len, 0, 3, '#3a5fc0');
   wallRect(ctx, WR, 0, WR.len, 57, 60, '#ffd34d');
   for (let v = 5; v < 56; v += 12) {
-    wallRect(ctx, WR, 1, WR.len - 1, v, v + 11, '#2f4f98');
-    wallRect(ctx, WR, 1, WR.len - 1, v, v + 1, '#c8d2e0');
-    for (let x = 2; x < WR.len - 2; x += 2) {
-      const h = 7 + Math.floor(hash(x, v, c * 7 + r) * 4);
-      wallRect(ctx, WR, x, x + 2, v + 1, v + 1 + h, ['#ff7f7f', '#ffd34d', '#7fe8a0', '#ffffff', '#ffb347', '#ff9ec4'][Math.floor(hash(x, v, 11) * 6)]);
-      if (hash(x, v, 12) < 0.3) x += 1;
-    }
+    drawBookRow(ctx, WR, v, 11, ['#cd8587', '#d8b573', '#8db99b', '#e0dcd0', '#c99c71', '#ba91b5'], c * 7 + r);
   }
 }
 
@@ -2106,9 +2086,8 @@ function buildCaptainRoom() {
   });
   const k = boxCorners(sc, 0, 0, sc.W, sc.D);
   const WB = wall(k.T, k.R);
-  [['🚀', 'rocket'], ['🤖', 'robot'], ['⭐', 'star']].forEach(([emoji, word], i) => {
-    const p = wallPt(WB, 78 + i * 19, 45 + (i % 2) * 4); // over the fireplace
-    sc.decor.push({ x: p.x, y: p.y, emoji, word, frame: true });
+  ['rocket', 'robot', 'star'].forEach((word, i) => {
+    addWallPicture(sc, WB, 78 + i * 22, 45, word);
   });
 
   // Tapping the workbench or the tool cabinet opens the parts (game.js).

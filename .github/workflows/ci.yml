@@ -43,6 +43,7 @@ jobs:
       - run: node tools/check-nails.js
       - run: node tools/check-town.js
       - run: node tools/check-riverside.js
+      - run: node tools/check-interior-art.js
       - run: node tools/check-math.js
       - run: node tools/check-math-audio.js
       - run: node tools/check-quests.js

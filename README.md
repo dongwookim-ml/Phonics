@@ -1196,13 +1196,24 @@ reach.
 
 Text in a box on the canvas (house and room signs, the bubbles over
 villagers, the library's shelf hints, the cave's speech bubbles, the 🎣
-bubble, wall pictures) is drawn by `drawLabel` in `js/label.js`. It draws the
+bubble) is drawn by `drawLabel` in `js/label.js`. It draws the
 text off screen once, scans the painted pixels (`labelInk`, cached per text
 and cleared when a web font loads) and sizes the box around them, then draws
 the text left-aligned from that measured start. Sizing a box with
 `measureText` and drawing the text with `textAlign = 'center'` came apart on
 an iPad, where Safari measures and centres a line mixing a colour emoji,
 Korean and Latin letters differently from how it paints it.
+
+Wall pictures in every alphabet house, village home and personal room are
+original pixel paintings (`js/interior-art.js`), with a recessed mat, beveled
+wood or metal frame, thickness and cast shadow projected along the wall.
+They render behind furniture and characters, with wall-shaped touch targets;
+tapping still speaks the original word or letter lesson. Alphabet lettering
+is also rasterized onto the poster plane. No emoji font draws these pictures.
+Shared furniture has quilt seams, raised pillows, recessed book shelves with
+bound spines, leaf veins and shaded pots; rugs have a continuous woven border.
+At Christmas the northern lights stay behind scenery, window lights do not
+paint flat rectangles over buildings, and gentler bloom preserves the art.
 
 The HD-2D finish (tilt-shift, bloom and vignette) is drawn in the canvas
 under the signs and bubbles. On a slow tablet it turns itself down; add
@@ -1212,6 +1223,8 @@ fix the level.
 The other checks, all run by
 `.github/workflows/ci.yml` on every push and pull request:
 
+- `node tools/check-interior-art.js`: picture coverage, wall projection and the
+  original touch lessons in both editions at both canvas densities.
 - `node tools/check-merge.js`: the save merge rules (no browser).
 - `ROUNDS=30 node tools/quiz-test.js`: thousands of questions from every
   asker, under an empty, a finished and a mixed history (the Monster
@@ -1356,6 +1369,7 @@ These win over the Polly recordings; any missing file falls back to them.
 - `js/data.js`: content and settings
 - `js/account.js`: login / sign-up and the server save
 - `js/progress.js`: putting two copies of the save together (account sync)
+- `js/interior-art.js`: wall paintings, dimensional frames, wall lettering and rug borders
 - `js/sprites.js`: pixel-art drawing (tiles, cottages, castle, furniture, characters, and the hero's clothes, hats, things to hold, wings and capes for a girl and a boy)
 - `js/world.js`: town and room layouts, pathfinding
 - `js/touch.js`: what things on the map do and say when tapped
