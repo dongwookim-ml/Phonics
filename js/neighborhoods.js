@@ -25,10 +25,16 @@ function neighborhoodHome(sc,h,theme,index){
   const shape=shapes[index%shapes.length];
   const roof=mix(info.color,theme==='garden'?'#f3bad2':'#8acbd2',.22);
   block(sc,h.c,h.r,2,2);
-  const obj=addObject(sc,{c:h.c,r:h.r,w:2,d:2},footBounds(sc,h.c,h.r,2,2,houseUp(shape)*scale+8,10),ctx=>{
+  const bounds=footBounds(sc,h.c,h.r,2,2,houseUp(shape)*scale+8,10);
+  const obj=addObject(sc,{c:h.c,r:h.r,w:2,d:2},bounds,ctx=>{
+    // Drawn full size on a canvas of its own, then shrunk pixel for pixel
+    // (no smoothing): drawing it scaled down blurred every edge.
     const k=boxCorners(sc,h.c,h.r,3,3), anchor=k.T;
-    ctx.save();ctx.translate(anchor.x,anchor.y);ctx.scale(scale,scale);ctx.translate(-anchor.x,-anchor.y);
-    drawHouse(ctx,k,{roof,wall:theme==='garden'?'#fff3ed':'#edf5ef',door:'left',shape});ctx.restore();
+    const x0=anchor.x+(bounds.x-anchor.x)/scale, y0=anchor.y+(bounds.y-anchor.y)/scale;
+    const big=makeCanvas(bounds.w/scale,bounds.h/scale), g=big.getContext('2d');
+    g.translate(-x0,-y0);
+    drawHouse(g,k,{roof,wall:theme==='garden'?'#fff3ed':'#edf5ef',door:'left',shape});
+    ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(big,bounds.x,bounds.y,bounds.w,bounds.h);ctx.restore();
   },{kind:'house',house:h,info});
   sc.doors.push({c:h.c+1,r:h.r+2,obj,target:`house-${h.letter}`});
   const k=boxCorners(sc,h.c,h.r,2,2), p=wallPt(wall(k.L,k.B),16,21);

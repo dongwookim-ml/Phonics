@@ -71,7 +71,10 @@ function fillPoly(ctx, pts, color) {
     const ya = snap(y0);
     const yb = snap(y1);
     if (typeof color === 'string') px(ctx, x, ya, step, Math.max(step, yb - ya), color);
-    else for (let y = ya; y < Math.max(ya + step, yb); y += step) px(ctx, x, y, step, step, color(Math.floor(x), Math.floor(y), x, y));
+    else for (let y = ya; y < Math.max(ya + step, yb); y += step) {
+      const c = color(Math.floor(x), Math.floor(y), x, y);
+      if (c) px(ctx, x, y, step, step, c); // null: leave it
+    }
   }
 }
 
@@ -113,11 +116,21 @@ function wallRect(ctx, W, x0, x1, v0, v1, color) {
 // Arched opening: rectangle whose top corners are rounded off.
 function wallArch(ctx, W, x0, x1, v0, v1, color) {
   const w = x1 - x0;
-  for (let i = 0; i < w; i++) {
-    const t = (i + 0.5) / w * 2 - 1;
-    const cut = Math.round((1 - Math.sqrt(Math.max(0, 1 - t * t))) * Math.min(w / 2, v1 - v0) * 0.9);
-    wallRect(ctx, W, x0 + i, x0 + i + 1, v0, v1 - cut, color);
+  const step = 1 / densityOf(ctx); // half-pixel columns on a dense canvas: a rounder arch
+  for (let i = 0; i < w; i += step) {
+    const t = (i + step / 2) / w * 2 - 1;
+    const cut = Math.round((1 - Math.sqrt(Math.max(0, 1 - t * t))) * Math.min(w / 2, v1 - v0) * 0.9 / step) * step;
+    wallRect(ctx, W, x0 + i, x0 + i + step, v0, v1 - cut, color);
   }
+}
+// A wall rectangle painted by `paint(u, v)`, u along the wall and v up it
+// (in world pixels, halves on a dense canvas): textures that follow the wall.
+function wallTex(ctx, W, x0, x1, v0, v1, paint) {
+  const k = (W.P1.y - W.P0.y) / W.len;
+  wallRect(ctx, W, x0, x1, v0, v1, (x, y, fx = x, fy = y) => {
+    const u = fx + 0.25 - W.P0.x;
+    return paint(u, W.P0.y + k * u - (fy + 0.25));
+  });
 }
 
 // ---- Ground tiles --------------------------------------------------------
@@ -685,30 +698,73 @@ function drawCottage(ctx, k, style) {
   ];
   for (const s of walls) {
     const { W } = s;
-    wallRect(ctx, W, 0, W.len, 0, H, s.plaster);
-    // Stone base with bricks.
-    wallRect(ctx, W, 0, W.len, 0, 9, s.stone);
-    for (let row = 0; row < 3; row++) {
-      wallRect(ctx, W, 0, W.len, row * 3, row * 3 + 1, shade(s.stone, -24));
-      for (let x = (row % 2) * 4; x < W.len; x += 8) wallRect(ctx, W, x, x + 1, row * 3, row * 3 + 3, shade('#c8b6b6', -30));
+    if (ART_D > 1) {
+      // Plaster with a soft speckle, a little darker toward the ground.
+      wallTex(ctx, W, 0, W.len, 0, H, (u, v) => {
+        const n = hash(Math.floor(u * 2), Math.floor(v * 2), 31);
+        return shade(s.plaster, (n < 0.06 ? -8 : n > 0.97 ? 6 : 0) - (v < 14 ? (14 - v) * 0.6 : 0));
+      });
+      // A base of rounded stones, each lit on top and shaded below.
+      wallTex(ctx, W, 0, W.len, 0, 9, (u, v) => {
+        const row = Math.floor(v / 3);
+        const off = (row % 2) * 3;
+        const col = Math.floor((u + off) / 6);
+        const su = ((u + off) % 6 + 6) % 6;
+        const sv = v - row * 3;
+        if (sv < 0.5 || su < 0.5) return shade(s.stone, -34);
+        const base = shade(s.stone, (hash(col, row, 33) - 0.5) * 16);
+        if (sv > 2.4) return shade(base, 14);
+        if (sv < 1) return shade(base, -12);
+        return base;
+      });
+    } else {
+      wallRect(ctx, W, 0, W.len, 0, H, s.plaster);
+      // Stone base with bricks.
+      wallRect(ctx, W, 0, W.len, 0, 9, s.stone);
+      for (let row = 0; row < 3; row++) {
+        wallRect(ctx, W, 0, W.len, row * 3, row * 3 + 1, shade(s.stone, -24));
+        for (let x = (row % 2) * 4; x < W.len; x += 8) wallRect(ctx, W, x, x + 1, row * 3, row * 3 + 3, shade('#c8b6b6', -30));
+      }
     }
-    // Timber frame on the upper floor.
-    wallRect(ctx, W, 0, W.len, 24, 27, s.beam);
-    wallRect(ctx, W, 0, W.len, H - 3, H, s.beam);
-    wallRect(ctx, W, 0, 3, 9, H, s.beam);
-    wallRect(ctx, W, W.len - 3, W.len, 9, H, s.beam);
+    // Timber frame on the upper floor (with a grain line along each beam
+    // and a lit top edge on a dense canvas).
+    const timber = ART_D > 1 ? (u, v) => {
+      const g = Math.sin(u * 0.7 + v * 0.3) > 0.9 ? -14 : 0;
+      return shade(s.beam, g + (hash(Math.floor(u * 2), Math.floor(v * 2), 34) < 0.05 ? -10 : 0));
+    } : null;
+    const beamRect = (x0, x1, v0, v1) => (timber ? wallTex(ctx, W, x0, x1, v0, v1, timber) : wallRect(ctx, W, x0, x1, v0, v1, s.beam));
+    beamRect(0, W.len, 24, 27);
+    beamRect(0, W.len, H - 3, H);
+    beamRect(0, 3, 9, H);
+    beamRect(W.len - 3, W.len, 9, H);
+    if (timber) {
+      wallRect(ctx, W, 0, W.len, 26.5, 27, shade(s.beam, 18));
+      wallRect(ctx, W, 0, W.len, 24, 24.5, shade(s.beam, -26));
+    }
     for (let x = 16; x < W.len - 8; x += 16) {
-      wallRect(ctx, W, x - 1, x + 1, 27, H - 3, s.beam);
+      beamRect(x - 1, x + 1, 27, H - 3);
       // Diagonal brace.
-      for (let i = 0; i < 8; i++) wallRect(ctx, W, x + 1 + i, x + 2 + i, 27 + i * 2, 29 + i * 2, s.beam);
+      const st = 1 / ART_D;
+      for (let i = 0; i < 8; i += st) wallRect(ctx, W, x + 1 + i, x + 1 + st + i, 27 + i * 2, 29 + i * 2, s.beam);
+      if (timber) for (let i = 0; i < 8; i += st) wallRect(ctx, W, x + 1 + i, x + 1 + st + i, 28.5 + i * 2, 29 + i * 2, shade(s.beam, 16));
     }
     const hasDoor = s.side === style.door;
     const mid = W.len / 2;
     if (hasDoor) {
       wallArch(ctx, W, mid - 9, mid + 9, 0, 24, '#d8c8c0');
       wallArch(ctx, W, mid - 7, mid + 7, 0, 22, '#8b5a3c');
-      for (let x = mid - 4; x < mid + 7; x += 4) wallRect(ctx, W, x, x + 1, 0, 20, '#6f4430');
-      wallRect(ctx, W, mid + 3, mid + 5, 9, 11, '#ffd34d');
+      if (ART_D > 1) {
+        // Planks with thin seams, iron straps and a shiny brass knob.
+        for (let x = mid - 4.5; x < mid + 7; x += 3) wallRect(ctx, W, x, x + 0.5, 0, 20, '#6f4430');
+        for (let x = mid - 6; x < mid + 7; x += 3) wallRect(ctx, W, x, x + 0.5, 1, 19, '#a06a48');
+        for (const v of [4, 15]) { wallRect(ctx, W, mid - 7, mid + 1, v, v + 1, '#3f3448'); wallRect(ctx, W, mid - 7, mid + 1, v + 1, v + 1.5, '#6a5a78'); }
+        wallRect(ctx, W, mid + 3, mid + 5, 9, 11, '#e0a52a');
+        wallRect(ctx, W, mid + 3, mid + 4, 10, 11, '#ffe88a');
+        wallRect(ctx, W, mid + 3.5, mid + 4, 10.5, 11, '#ffffff');
+      } else {
+        for (let x = mid - 4; x < mid + 7; x += 4) wallRect(ctx, W, x, x + 1, 0, 20, '#6f4430');
+        wallRect(ctx, W, mid + 3, mid + 5, 9, 11, '#ffd34d');
+      }
       // Little lantern beside the door.
       wallRect(ctx, W, mid + 11, mid + 15, 15, 20, '#5a4a6a');
       wallRect(ctx, W, mid + 12, mid + 14, 16, 19, '#fff2a8');
@@ -745,7 +801,26 @@ function drawCottage(ctx, k, style) {
   const rG = { x: G.x + o, y: G.y + o / 2 };
   const rB = { x: Gb.x - o, y: Gb.y - o / 2 };
   const slope = (eB.y - eL.y) / (eB.x - eL.x);
-  fillPoly(ctx, [eL, eB, rG, rB], (x, y) => {
+  if (ART_D > 1) fillPoly(ctx, [eL, eB, rG, rB], (x, y, fx, fy) => {
+    // Rounded shingles in rows 3 high, each row offset by half a shingle,
+    // every one lit along its top and shaded along its scalloped bottom.
+    const d = eL.y + (fx + 0.25 - eL.x) * slope - (fy + 0.25);
+    if (d < 1.5) return shade(roof, -60);
+    if (d < 2) return shade(roof, -40);
+    const row = Math.floor((d - 2) / 3);
+    const sd = (d - 2) - row * 3;
+    const along = fx + 0.25 + row * 2;
+    const col = Math.floor(along / 4);
+    const su = along - col * 4;
+    const scallop = 0.5 + 0.9 * ((su - 2) / 2) ** 2;
+    const tint = (hash(col, row, 22) - 0.5) * 14 + (d > roofH + 4 ? 14 : 0) - 6;
+    if (sd < scallop) return shade(roof, -40 + tint * 0.3);
+    if (sd < scallop + 0.5) return shade(roof, -14 + tint);
+    if (sd > 2.5) return shade(roof, 16 + tint);
+    if (su > 3.5) return shade(roof, -8 + tint);
+    return shade(roof, tint);
+  });
+  else fillPoly(ctx, [eL, eB, rG, rB], (x, y) => {
     const d = eL.y + (x - eL.x) * slope - y; // pixels above the eave
     const row = Math.floor(d / 5);
     const md = ((d % 5) + 5) % 5;
@@ -770,13 +845,32 @@ function drawWindow(ctx, W, x, v, style, small) {
   const w = small ? 8 : 10;
   const h = small ? 8 : 10;
   wallRect(ctx, W, x - 1, x + w + 1, v - 1, v + h + 1, '#f8f2ff');
-  wallRect(ctx, W, x, x + w, v, v + h, '#8fd0ff');
-  wallRect(ctx, W, x + 1, x + 3, v + h - 4, v + h - 1, '#e6f7ff');
-  wallRect(ctx, W, x + w / 2, x + w / 2 + 1, v, v + h, '#f8f2ff');
-  wallRect(ctx, W, x, x + w, v + h / 2, v + h / 2 + 1, '#f8f2ff');
-  // Shutters in the house colour.
-  wallRect(ctx, W, x - 4, x - 1, v - 1, v + h + 1, style.roof);
-  wallRect(ctx, W, x + w + 1, x + w + 4, v - 1, v + h + 1, style.roof);
+  if (ART_D > 1) {
+    // Glass: deeper blue at the top, a pale streak of reflected sky across
+    // it, lace curtains tied back at the sides, a thin white frame.
+    wallTex(ctx, W, x, x + w, v, v + h, (u, vv) => {
+      const lu = u - x;
+      const lv = vv - v;
+      if (Math.abs(lu - (h - lv) * 0.7 - 1) < 0.8 && lv > 2) return '#e6f7ff';
+      return lv > h - 3 ? '#74bdf2' : '#8fd0ff';
+    });
+    wallTex(ctx, W, x, x + 2.5, v + 2, v + h, (u, vv) => (vv - v < 3 + (u - x) * 1.5 ? null : (Math.floor((vv - v) * 2) % 2 ? '#ffe4f0' : '#ffd0e6')));
+    wallTex(ctx, W, x + w - 2.5, x + w, v + 2, v + h, (u, vv) => (vv - v < 3 + (x + w - u) * 1.5 ? null : (Math.floor((vv - v) * 2) % 2 ? '#ffe4f0' : '#ffd0e6')));
+    wallRect(ctx, W, x, x + w, v + h - 1, v + h, '#ffd0e6');
+    wallRect(ctx, W, x + w / 2 - 0.25, x + w / 2 + 0.25, v, v + h, '#f8f2ff');
+    wallRect(ctx, W, x, x + w, v + h / 2 - 0.25, v + h / 2 + 0.25, '#f8f2ff');
+    wallRect(ctx, W, x - 1, x + w + 1, v - 1, v - 0.5, '#c8c0d8');
+  } else {
+    wallRect(ctx, W, x, x + w, v, v + h, '#8fd0ff');
+    wallRect(ctx, W, x + 1, x + 3, v + h - 4, v + h - 1, '#e6f7ff');
+    wallRect(ctx, W, x + w / 2, x + w / 2 + 1, v, v + h, '#f8f2ff');
+    wallRect(ctx, W, x, x + w, v + h / 2, v + h / 2 + 1, '#f8f2ff');
+  }
+  // Shutters in the house colour (louvred on a dense canvas).
+  for (const [a, b] of [[x - 4, x - 1], [x + w + 1, x + w + 4]]) {
+    if (ART_D > 1) wallTex(ctx, W, a, b, v - 1, v + h + 1, (u, vv) => (Math.floor((vv - v) * 2) % 3 === 0 ? shade(style.roof, -26) : u - a < 0.5 ? shade(style.roof, 18) : style.roof));
+    else wallRect(ctx, W, a, b, v - 1, v + h + 1, style.roof);
+  }
   if (!small) {
     // Flower box.
     wallRect(ctx, W, x - 2, x + w + 2, v - 4, v - 1, '#a0603c');
