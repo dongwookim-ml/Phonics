@@ -2059,18 +2059,20 @@ CAPTAIN_SCENES.castle2 = buildHQUpstairs;
 
 // The captain's bedroom, with the parts workbench where presents are kept.
 function buildCaptainRoom() {
-  const sc = makeScene('room', 9, 8, 110, 50);
+  const sc = makeScene('room', 10, 10, 110, 50);
+  sc.herRoom = true;
+  sc.xmAt = HER_ROOM_XMAS; // js/world.js
   for (let r = 0; r < sc.D; r++) for (let c = 0; c < sc.W; c++) {
     setTile(sc, c, r, 'carpet');
     const t = tileAt(sc, c, r);
-    const inner = c >= 2 && c <= 6 && r >= 2 && r <= 5;
+    const inner = c >= 2 && c <= 7 && r >= 2 && r <= 7;
     t.color = inner ? '#bcd4ff' : '#dde8ff';
     t.edge = inner;
   }
   tileAt(sc, 4, sc.D - 1).rug = '#ffc83d';
   // A road mat for toy cars in the middle of the rug.
   sc.paintGround = g => {
-    const k = boxCorners(sc, 3, 3, 3, 2);
+    const k = boxCorners(sc, 3, 4, 3, 2);
     const c = houseMid(k);
     const ring = (f, col) => fillPoly(g, [k.T, k.R, k.B, k.L].map(p => ({ x: c.x + (p.x - c.x) * f, y: c.y + (p.y - c.y) * f })), col);
     ring(0.92, '#ffffff');
@@ -2091,7 +2093,7 @@ function buildCaptainRoom() {
 
   addRoomWalls(sc, 66, '#dce9ff', '#8fb0e8', (ctx, WA, WB) => {
     // Window with blue curtains on the left wall, stars and rockets around.
-    const wx = WA.len * 0.62;
+    const wx = WA.len * HER_ROOM_WINDOW;
     wallArch(ctx, WA, wx - 13, wx + 13, 22, 54, '#ffffff');
     wallArch(ctx, WA, wx - 11, wx + 11, 24, 52, '#bfe6ff');
     wallRect(ctx, WA, wx - 1, wx + 1, 24, 52, '#ffffff');
@@ -2105,23 +2107,23 @@ function buildCaptainRoom() {
         wallRect(ctx, W, x, x + 5, 58, 59, col);
       }
     }
-    // A big HQ badge over the bed.
+    // A big HQ badge high over the sweets table's corner.
     rtBadge(ctx, WB, WB.len * 0.86, 62, 0.9);
   });
   const k = boxCorners(sc, 0, 0, sc.W, sc.D);
   const WB = wall(k.T, k.R);
   [['🚀', 'rocket'], ['🤖', 'robot'], ['⭐', 'star']].forEach(([emoji, word], i) => {
-    const p = wallPt(WB, WB.len * (0.42 + i * 0.12), 40 + (i % 2) * 5);
+    const p = wallPt(WB, 78 + i * 19, 45 + (i % 2) * 4); // over the fireplace
     sc.decor.push({ x: p.x, y: p.y, emoji, word, frame: true });
   });
 
   // Tapping the workbench or the tool cabinet opens the parts (game.js).
   rtFurn(sc, 1, 0, 2, 0.5, 66, ctx => rtWorkbench(ctx, sc, 1, 0), { kind: 'wardrobe', front: [{ c: 1, r: 1 }, { c: 2, r: 1 }] });
-  rtFurn(sc, 0, 3, 0.5, 1, 52, ctx => rtToolCabinet(ctx, sc, 0, 3), { kind: 'wardrobe', front: [{ c: 1, r: 3 }] });
+  rtFurn(sc, 0, 4, 0.5, 1, 52, ctx => rtToolCabinet(ctx, sc, 0, 4), { kind: 'wardrobe', front: [{ c: 1, r: 4 }] });
   rtFurn(sc, 7, 0, 1, 2, 30, ctx => rtBed(ctx, sc, 7, 0, '#5a8af0'), { react: FURNITURE.bed });
-  rtFurn(sc, 8, 4, 1, 1, 30, ctx => rtToyBox(ctx, sc, 8, 4), { react: FURNITURE.toys });
-  rtFurn(sc, 0, 6, 1, 1, 30, ctx => drawPlant(ctx, sc, 0, 6), { react: FURNITURE.plant });
-  rtFurn(sc, 5, 0, 1, 1, 30, ctx => drawPlant(ctx, sc, 5, 0), { react: FURNITURE.plant });
+  rtFurn(sc, 9, 4, 1, 1, 30, ctx => rtToyBox(ctx, sc, 9, 4), { react: FURNITURE.toys });
+  rtFurn(sc, 0, 9, 1, 1, 30, ctx => drawPlant(ctx, sc, 0, 9), { react: FURNITURE.plant });
+  rtFurn(sc, 4, 0, 1, 1, 30, ctx => drawPlant(ctx, sc, 4, 0), { react: FURNITURE.plant });
   // The word chip book on its desk (js/album.js).
   addAlbumDesk(sc, 3, 0);
 

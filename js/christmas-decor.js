@@ -222,9 +222,10 @@ function xdDraw(cv, id, scale, have) {
 // Where the ten ornaments hang on her tree, in the tree's own pixels
 // (XM_TREE), and where the ten toys sit round its foot.
 const XD_ORN_AT = [[6, 5], [4.5, 7], [8, 7.3], [3.4, 9.3], [6.4, 9.6], [9.4, 9.8], [2.3, 11.6], [5, 12], [7.8, 11.8], [10.6, 12]];
-// The toys pile up to the left of the trunk (what stands beside the tree
-// may hide its right side), from the back to the front.
-const XD_TOY_AT = [[-30, -10], [-19, -11], [-8, -12], [-42, -3], [-31, -3], [-20, -4], [-9, -4], [-36, 4], [-25, 4], [-14, 4]];
+// The toys sit on the floor in front of the trunk and to its left, where
+// neither the wardrobe (drawn after the tree, on its right) nor the shelf
+// (on its left) hides them, from the back row to the front one.
+const XD_TOY_AT = [[-16, -3], [-6, -3], [4, -3], [-18, 4], [-8, 4], [2, 4], [-18, 11], [-10, 11], [-2, 11], [6, 11]];
 
 // Her tree, `scale` times bigger, with her ornaments on it and her toys at
 // its foot, in a `w` x `h` box (xmRoomTree, js/christmas-play.js).
@@ -250,119 +251,120 @@ function xdTree(ctx, x, y, w, h, t, scale) {
   });
 }
 
-// Sweets on a little table with a cake stand, lights on a stepped stand and
-// the other decorations on a shelf, against the back walls of her room
-// (the table on the right wall, the shelf on the left), clear of her tree
-// so the toys round its foot show, and not right at the front ends.
+// Sweets on a table with a cake stand, lights on a stepped stand and the
+// other decorations on a shelf, each where her room keeps a place for it
+// (HER_ROOM_XMAS in js/world.js): the table on the right wall, the shelf
+// on the left one, the stand free on the floor.
 function xdRoom(sc) {
-  const outs = hwOuts(sc);
-  const tree = sc.objects.find(o => o.xmRoomTree);
-  const spots = [];
-  for (let r = 0; r < sc.D; r++) for (let c = 0; c < sc.W; c++) {
-    const t = tileAt(sc, c, r);
-    if ((c > 0 && r > 0) || (c === 0 && r >= sc.D - 1) || (r === 0 && c >= sc.W - 1)) continue;
-    if ((tree && hwNear({ c: tree.c0, r: tree.r0 }, { c, r }, 2)) || !hwFloor(t) || outs.some(o => hwNear(o, { c, r }, 1)) ||
-      (sc.start && hwNear(sc.start, { c, r }, 1))) continue;
-    if (sc.objects.some(o => (o.front || []).some(f => f.c === c && f.r === r))) continue;
-    spots.push({ c, r });
-  }
-  const put = (key, make) => {
-    const order = spots.slice().sort((p, q) => key(p) - key(q));
-    hwPlace(sc, order, 1, 0, s => make(sc, s));
-  };
-  put(s => (s.r === 0 ? 0 : 100) + s.c, xdTable);
-  put(s => (s.c === 0 ? 0 : 100) + s.r, xdShelf);
-  put(s => (s.c === 0 ? 0 : 100) + s.c + s.r, xdStand);
+  const at = sc.xmAt;
+  xdTable(sc, at.table);
+  xdShelf(sc, at.shelf);
+  xdStand(sc, at.stand);
 }
 
-// One of the stands, drawn by `draw(ctx, x, y, t, owned, items)`; a tap opens
-// the box at its kind.
-function xdThing(sc, s, kind, w, h, draw) {
-  return xmThing(sc, s, w, h, (ctx, x, y, t) => draw(ctx, x, y, t, xdOwned(), xdKind(kind).items), o => {
+// One of the stands, drawn by `draw(ctx, t, owned, items)` in world
+// pixels; a tap opens the box at its kind.
+function xdThing(sc, s, kind, up, draw) {
+  return xmFurn(sc, s, up, (ctx, t) => draw(ctx, t, xdOwned(), xdKind(kind).items), o => {
     xmPop(o, 'jingle');
     xdOpen(kind);
   }, { xdStand: kind });
 }
 
+// A table with a white cloth along the wall: a two-tier cake stand at the
+// back, sweets on it and along the front of the table.
 function xdTable(sc, s) {
-  xdThing(sc, s, 'sweet', 60, 42, (ctx, x, y, t, owned, items) => {
-    ctx.fillStyle = 'rgba(40,30,70,0.22)';
-    ctx.beginPath();
-    ctx.ellipse(x + 30, y + 41, 26, 3, 0, 0, Math.PI * 2);
-    ctx.fill();
-    // The cake stand at the back, then the table with its cloth.
-    px(ctx, x + 6, y + 16, 48, 2, '#e8c890');
-    px(ctx, x + 6, y + 18, 48, 1, '#c8a070');
-    px(ctx, x + 28, y + 19, 4, 8, '#c8803a');
-    px(ctx, x + 6, y + 40 - 12, 3, 12, '#5e3a1e');
-    px(ctx, x + 51, y + 40 - 12, 3, 12, '#5e3a1e');
-    items.slice(0, 5).forEach((it, i) => { if (owned.has(it.id)) xdPut(ctx, it.id, x + 10 + i * 10, y + 16); });
-    px(ctx, x + 2, y + 27, 56, 4, '#ffffff');
-    px(ctx, x + 2, y + 31, 56, 2, '#ff4a5a');
-    for (let i = 0; i < 14; i++) px(ctx, x + 3 + i * 4, y + 33, 2, 1, '#ff4a5a');
-    items.slice(5).forEach((it, i) => { if (owned.has(it.id)) xdPut(ctx, it.id, x + 8 + i * 11, y + 29); });
+  const H = 13;
+  xdThing(sc, s, 'sweet', 46, (ctx, t, owned, items) => {
+    const k = boxCorners(sc, s.c, s.r, s.w, s.d);
+    for (const [fc, fr] of [[0.12, 0.12], [s.w - 0.22, 0.12], [0.12, s.d - 0.2], [s.w - 0.22, s.d - 0.2]]) {
+      drawFurnitureBox(ctx, boxCorners(sc, s.c + fc, s.r + fr, 0.1, 0.1), H - 4, '#6a4026', '#8a5a32', '#5e3a1e');
+    }
+    // The cloth: its top, then the sides hanging down with a red hem.
+    const cloth = xmLift(k, H - 5);
+    const { WL, WR } = drawFurnitureBox(ctx, cloth, 5, '#e8e4f0', '#ffffff', '#f4f0fa');
+    for (const W of [WL, WR]) {
+      wallRect(ctx, W, 0, W.len, 0, 2, '#ff4a5a');
+      for (let x = 1; x < W.len - 1; x += 4) wallRect(ctx, W, x, x + 2, -1, 0, '#ff4a5a');
+    }
+    // The cake stand: two plates on a golden stem.
+    const plate = (fc, fr, w, d, h, col) => {
+      const q = xmLift(boxCorners(sc, s.c + fc, s.r + fr, w, d), h);
+      drawFurnitureBox(ctx, q, 1, shade(col, -30), col, shade(col, -20));
+    };
+    plate(s.w / 2 - 0.55, 0.05, 1.1, 0.45, H + 5, '#fff4fa');
+    drawFurnitureBox(ctx, xmLift(boxCorners(sc, s.c + s.w / 2 - 0.06, s.r + 0.22, 0.12, 0.12), H + 6), 6, '#c8803a', '#e0a83a', '#b87030');
+    plate(s.w / 2 - 0.35, 0.12, 0.7, 0.3, H + 12, '#fff4fa');
+    // Two sweets on the top plate, three on the lower one, five on the table.
+    const spots = [[s.w / 2 - 0.15, 0.27, H + 13], [s.w / 2 + 0.15, 0.27, H + 13],
+      [s.w / 2 - 0.4, 0.3, H + 6], [s.w / 2, 0.3, H + 6], [s.w / 2 + 0.4, 0.3, H + 6]];
+    for (let i = 0; i < 5; i++) spots.push([0.2 + i * (s.w - 0.4) / 4, s.d - 0.12, H]);
+    items.forEach((it, i) => {
+      if (!owned.has(it.id) || !spots[i]) return;
+      const p = xmAt(sc, s, spots[i][0], spots[i][1], spots[i][2]);
+      xdPut(ctx, it.id, p.x, p.y);
+    });
   });
 }
 
-// Four steps (4, 3, 2 and 1 lights), lit up in the evening.
-const XD_STEPS = [[4, 46, 42], [3, 37, 32], [2, 28, 22], [1, 19, 12]];
+// Three steps along the floor, each one higher and further back, with
+// 4, 3 and 3 lights along their fronts; they glow in the evening.
 function xdStand(sc, s) {
-  xdThing(sc, s, 'light', 46, 50, (ctx, x, y, t, owned, items) => {
-    ctx.fillStyle = 'rgba(40,30,70,0.22)';
-    ctx.beginPath();
-    ctx.ellipse(x + 23, y + 49, 21, 3, 0, 0, Math.PI * 2);
-    ctx.fill();
-    for (const [, top, w] of XD_STEPS) {
-      px(ctx, x + 23 - w / 2, y + top, w, 49 - top, '#8a5a2a');
-      px(ctx, x + 23 - w / 2, y + top, w, 2, '#c8803a');
-    }
+  const STEP = 8;
+  xdThing(sc, s, 'light', 3 * STEP + 22, (ctx, t, owned, items) => {
     const night = xmNightNow();
-    let i = 0;
     const lit = [];
-    for (const [n, top] of XD_STEPS) {
+    let i = 0;
+    [4, 3, 3].forEach((n, step) => {
+      const deep = s.w - step * 0.3;
+      const k = xmLift(boxCorners(sc, s.c, s.r, deep, s.d), step * STEP);
+      const { WL, WR } = drawFurnitureBox(ctx, k, STEP, '#8a5a2a', '#c8803a', '#a86a32');
+      for (const W of [WL, WR]) wallRect(ctx, W, 0, W.len, STEP - 2, STEP - 1, '#e0a83a');
       for (let j = 0; j < n; j++, i++) {
         const it = items[i];
-        if (!it || !owned.has(it.id)) continue;
-        const cx = x + 23 + (j - (n - 1) / 2) * 10;
-        lit.push([cx, top, i]);
+        if (it && owned.has(it.id)) lit.push([xmAt(sc, s, deep - 0.14, 0.25 + (s.d - 0.5) * (n === 1 ? 0.5 : j / (n - 1)), (step + 1) * STEP), i]);
       }
-    }
-    // The top step's lights are drawn first: the lower ones stand in front.
-    for (const [cx, top, k] of lit.slice().reverse()) xdPut(ctx, items[k].id, cx, y + top + 1);
-    for (const [cx, top, k] of lit) {
-      const cy = y + top - 6;
+    });
+    lit.sort((a, b) => a[0].y - b[0].y);
+    for (const [p, k] of lit) xdPut(ctx, items[k].id, p.x, p.y);
+    for (const [p, k] of lit) {
+      const cy = p.y - 6;
       const a = (night ? 0.32 : 0.14) + Math.sin(t * 4 + k * 1.3) * 0.06;
-      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, night ? 9 : 6);
+      const g = ctx.createRadialGradient(p.x, cy, 0, p.x, cy, night ? 9 : 6);
       g.addColorStop(0, `rgba(255,230,140,${a})`);
       g.addColorStop(1, 'rgba(255,230,140,0)');
       ctx.fillStyle = g;
-      ctx.fillRect(cx - 10, cy - 10, 20, 20);
+      ctx.fillRect(p.x - 10, cy - 10, 20, 20);
     }
   });
 }
 
-// A shelf of three rows (4, 3 and 3).
-const XD_ROWS = [[4, 20], [3, 36], [3, 52]];
+// A tall shelf against the left wall with three rows (4, 3 and 3).
+const XD_ROWS = [[4, 38], [3, 20], [3, 3]];
 function xdShelf(sc, s) {
-  xdThing(sc, s, 'decor', 52, 57, (ctx, x, y, t, owned, items) => {
-    ctx.fillStyle = 'rgba(40,30,70,0.22)';
-    ctx.beginPath();
-    ctx.ellipse(x + 26, y + 55, 24, 3, 0, 0, Math.PI * 2);
-    ctx.fill();
-    px(ctx, x + 2, y + 4, 48, 50, '#5e3a1e');
-    px(ctx, x + 4, y + 6, 44, 46, '#f4e0c0');
+  const H = 58;
+  xdThing(sc, s, 'decor', H + 8, (ctx, t, owned, items) => {
+    const k = boxCorners(sc, s.c, s.r, s.w, s.d);
+    const { WR, WL } = drawFurnitureBox(ctx, k, H, '#9a6440', '#c8905a', '#7a4a30');
+    wallRect(ctx, WR, 2, WR.len - 2, 2, H - 3, '#f4e0c0');
+    wallRect(ctx, WR, 2, 3, 2, H - 3, '#d8c09a');
+    wallRect(ctx, WL, 0, WL.len, H - 3, H, '#6f4430');
     let i = 0;
     for (const [n, base] of XD_ROWS) {
-      px(ctx, x + 2, y + base, 48, 2, '#8a5a2a');
+      wallRect(ctx, WR, 1, WR.len - 1, base, base + 2, '#8a5a2a');
       for (let j = 0; j < n; j++, i++) {
         const it = items[i];
-        if (it && owned.has(it.id)) xdPut(ctx, it.id, x + 26 + (j - (n - 1) / 2) * 11, y + base);
+        if (!it || !owned.has(it.id)) continue;
+        const p = wallPt(WR, (j + 0.5) * WR.len / n, base + 2);
+        xdPut(ctx, it.id, p.x - 1, p.y);
       }
     }
     // A sprig of holly on top.
-    px(ctx, x + 21, y + 2, 3, 2, '#3f9f58');
-    px(ctx, x + 28, y + 2, 3, 2, '#3f9f58');
-    px(ctx, x + 24, y + 2, 4, 2, '#ff4a5a');
+    const top = xmLift(k, H);
+    const m = { x: (top.T.x + top.B.x) / 2, y: (top.T.y + top.B.y) / 2 };
+    px(ctx, Math.round(m.x) - 5, Math.round(m.y) - 2, 4, 2, '#3f9f58');
+    px(ctx, Math.round(m.x) + 1, Math.round(m.y) - 2, 4, 2, '#3f9f58');
+    px(ctx, Math.round(m.x) - 1, Math.round(m.y) - 3, 3, 3, '#ff4a5a');
   });
 }
 

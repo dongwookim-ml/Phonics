@@ -704,11 +704,23 @@ Custom names in this audit use live speech fallback rather than requiring record
   Christmas decorations her answers give her (below); an **Advent calendar** with 24 doors, one to open a
   day ("Door 3! Snow!", `ADVENT_WORDS`, 3 coins); and a **fireplace**: she
   hangs her stocking, and the next day Santa has put a present in it (or 5
-  coins when there is nothing new). In the **evening** (17:00 to 6:00 on
+  coins when there is nothing new). Only her own room gets these
+  (`sc.herRoom`); the castle, the letter houses and the village homes get
+  a small tree and presents like every other inside. Her room (10 x 10
+  tiles in both editions) keeps a fixed place for each Christmas thing
+  (`HER_ROOM_XMAS` in `js/world.js`): the tree in the back corner, the
+  brick fireplace (drawn in 3D like the other furniture, with the pictures
+  over it) and the sweets table on the right wall, the decoration shelf and
+  the Advent calendar (hung on the wall) on the left one, the lights' stand
+  free on the floor; the vanity's mirror stays clear of the window
+  (`HER_ROOM_WINDOW`). In the **evening** (17:00 to 6:00 on
   the tablet's clock, `xmNightNow`; `?night=1` or `?night=0` for a visit)
   the villages turn dark blue, house windows light up and the northern
   lights wave across the top. The math village's train is a red and green
   **Christmas train** with snowy roofs, a wreath, lights and presents.
+  The train is drawn in whole pixels with a dark outline like the rest of
+  the town (`js/math-train.js`): its cars stand on whole-pixel positions,
+  because the view canvas smooths images, and she rides at her own size.
   **Christmas decorations** (`js/christmas-decor.js`): at Christmas every
   right answer (`christmasRight`, from `answeredRight`) gives a decoration
   she doesn't have yet, up to `XD_PER_DAY` = 8 a day: a card with its
@@ -719,8 +731,8 @@ Custom names in this audit use live speech fallback rather than requiring record
   drawn in code with an outline (`XD_ART`). In her room the ornaments hang
   on her tree and the toys pile up at its foot (`xdTree`), the sweets
   stand on a table with a cake stand, the lights on a stepped stand (they
-  glow, more in the evening) and the rest on a shelf (`xdRoom`, against
-  the back walls). Tapping the tree or a stand opens the **decoration
+  glow, more in the evening) and the rest on a shelf (`xdRoom`, at the
+  places `HER_ROOM_XMAS` keeps for them). Tapping the tree or a stand opens the **decoration
   box** (`xdOpen`): a tab per kind, the ten things in colour once she has
   them (tap one to hear its English word, recorded like the Advent
   words) and grey until then. They are saved in `xmas.orn` as
