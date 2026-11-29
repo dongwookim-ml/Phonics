@@ -1616,6 +1616,10 @@ function drawBattlements(ctx, W, v, color, top) {
   for (let x = 0; x < W.len; x += 6) {
     wallRect(ctx, W, x, Math.min(W.len, x + 4), v, v + 5, color);
     wallRect(ctx, W, x, Math.min(W.len, x + 4), v + 4, v + 5, top);
+    if (ART_D > 1) {
+      wallRect(ctx, W, Math.min(W.len, x + 3.5), Math.min(W.len, x + 4), v, v + 4, shade(color, -14));
+      wallRect(ctx, W, x, Math.min(W.len, x + 4), v, v + 0.5, shade(color, -20));
+    }
   }
 }
 
@@ -1625,6 +1629,27 @@ function drawStoneBox(ctx, k, H, opts = {}) {
   const WL = wall(L, B);
   const WR = wall(B, R);
   for (const [W, base, line] of [[WL, CASTLE.wallL, CASTLE.lineL], [WR, CASTLE.wall, CASTLE.line]]) {
+    if (ART_D > 1) {
+      // Dressed stone blocks: thin mortar, each block lit along its top and
+      // left, shaded along its bottom, a slightly different tint each.
+      wallTex(ctx, W, 0, W.len, 0, H, (u, v) => {
+        const row = Math.floor(v / 6);
+        const off = (row % 2) * 6;
+        const col = Math.floor((u + off) / 12);
+        const bu = ((u + off) % 12 + 12) % 12;
+        const bv = v - row * 6;
+        if (bv < 0.5 || bu < 0.5) return line;
+        const b = shade(base, (hash(col, row, 61) - 0.5) * 8);
+        if (bv > 5.5 || bu < 1) return shade(b, 7);
+        if (bv < 1) return shade(b, -7);
+        const [A, Bc] = [Math.floor(u * 2), Math.floor(v * 2)];
+        return hash(A, Bc, 62) < 0.035 ? shade(b, -6) : b;
+      });
+      wallRect(ctx, W, 0, W.len, H - 4, H - 2, CASTLE.gold);
+      wallRect(ctx, W, 0, W.len, H - 2.5, H - 2, '#fff0a0');
+      wallRect(ctx, W, 0, W.len, H - 4, H - 3.5, '#e0a52a');
+      continue;
+    }
     wallRect(ctx, W, 0, W.len, 0, H, base);
     for (let v = 6; v < H; v += 6) {
       wallRect(ctx, W, 0, W.len, v, v + 1, line);
@@ -1643,6 +1668,7 @@ function drawStoneBox(ctx, k, H, opts = {}) {
 
 // Round tower with a pointed roof and a flag. (cx, cy) is the ground centre.
 function drawTower(ctx, cx, cy, R, H, roofH, opts = {}) {
+  if (ART_D > 1) return drawFineTower(ctx, cx, cy, R, H, roofH, opts);
   const roof = opts.roof || CASTLE.roof;
   for (let dx = -R; dx < R; dx++) {
     const t = (dx + 0.5) / R;
@@ -1692,6 +1718,96 @@ function drawTower(ctx, cx, cy, R, H, roofH, opts = {}) {
   for (let i = 0; i < 9; i++) px(ctx, cx + 1 + i, apex - 14 + Math.floor(i / 3), 1, 6 - Math.floor(i * 0.6), i % 3 === 2 ? shade(flag, -20) : flag);
 }
 
+// The tower on a dense canvas: half-pixel columns, so the walls round
+// off smoothly, with stone courses and staggered joints, light sliding
+// across it, arched windows with a sill and a shine, and a roof of rounded
+// shingles.
+function drawFineTower(ctx, cx, cy, R, H, roofH, opts = {}) {
+  const roof = opts.roof || CASTLE.roof;
+  const q = 0.5;
+  const snap = v => Math.round(v * 2) / 2;
+  for (let dx = -R; dx < R; dx += q) {
+    const t = (dx + q / 2) / R;
+    const e = Math.sqrt(1 - t * t) * R / 2;
+    const yb = snap(cy + e);
+    const yt = snap(cy - H + e);
+    // Light from the right front: a smooth ramp in five tones.
+    const light = t < -0.6 ? -30 : t < -0.3 ? -20 : t < 0 ? -10 : t < 0.5 ? 0 : t < 0.8 ? -4 : -10;
+    const col = shade(CASTLE.wall, light);
+    px(ctx, cx + dx, yt, q, yb - yt, col);
+    // Stone courses every 7, and joints between blocks staggered course
+    // by course (blocks get narrower toward the sides).
+    const ang = Math.asin(Math.max(-1, Math.min(1, t)));
+    for (let v = 6, k = 0; v < H; v += 7, k++) {
+      px(ctx, cx + dx, snap(yb - v), q, q, shade(col, -22));
+      const seg = Math.floor((ang + (k % 2) * 0.22) / 0.44);
+      const prev = Math.floor((Math.asin(Math.max(-1, Math.min(1, t - q / R))) + (k % 2) * 0.22) / 0.44);
+      if (seg !== prev && v + 7 < H) px(ctx, cx + dx, snap(yb - v - 6.5), q, 6.5, shade(col, -14));
+    }
+    px(ctx, cx + dx, snap(yt + 2), q, 2, CASTLE.gold);
+    px(ctx, cx + dx, snap(yt + 2), q, q, '#fff0a0');
+  }
+  // Tall arched windows with a stone frame, a sill and a pale shine.
+  for (const [wy, ww] of [[0.62, 3], [0.32, 3]]) {
+    const vy = Math.round(cy + R / 2 - H * wy);
+    const arch = (x0, w, y0, h, colr) => {
+      for (let x = 0; x < w; x += q) {
+        const tt = (x + q / 2) / w * 2 - 1;
+        const cut = snap((1 - Math.sqrt(Math.max(0, 1 - tt * tt))) * w / 2);
+        px(ctx, x0 + x, y0 + cut, q, h - cut, colr);
+      }
+    };
+    arch(cx - ww - 0.5, ww * 2 + 1, vy - 10, 12, '#6a5a8a');
+    arch(cx - ww + 0.5, ww * 2 - 1, vy - 9, 10.5, CASTLE.glass);
+    px(ctx, cx - ww + 0.5, vy - 2, ww * 2 - 1, 0.5, '#7ab4ec');
+    px(ctx, cx - 0.25, vy - 8, 0.5, 9.5, '#f8f2ff');
+    px(ctx, cx - ww + 1, vy - 6, 0.5, 3, '#e6f6ff');
+    px(ctx, cx - ww - 1, vy + 1.5, ww * 2 + 2, 1, '#fff6fb');
+    px(ctx, cx - ww - 1, vy + 2.5, ww * 2 + 2, 0.5, CASTLE.lineL);
+  }
+  // Conical roof of rounded shingles.
+  const RR = R + 3;
+  const base = cy - H;
+  const apex = base - roofH;
+  for (let dx = -RR; dx < RR; dx += q) {
+    const t = (dx + q / 2) / RR;
+    const e = Math.sqrt(Math.max(0, 1 - t * t)) * RR / 2;
+    const bottom = snap(base + e + 2);
+    const top = snap(apex + (base - apex) * Math.abs(t));
+    const ang = Math.asin(Math.max(-1, Math.min(1, t)));
+    const light = t < -0.55 ? -36 : t < -0.2 ? -22 : t < 0.15 ? -8 : t < 0.55 ? 0 : -10;
+    for (let y = top; y < bottom; y += q) {
+      const d = bottom - y;
+      if (d < 1.5) { px(ctx, cx + dx, y, q, q, shade(roof, -62)); continue; }
+      const row = Math.floor((d - 1.5) / 4);
+      const sd = (d - 1.5) - row * 4;
+      // Shingles shrink toward the tip: count them round the cone.
+      const n = Math.max(3, Math.round(12 * (1 - (y - apex) < 0 ? 0 : (bottom - apex - d) / (bottom - apex + 1)) + 4));
+      const along = (ang / Math.PI + 0.5) * n + (row % 2) * 0.5;
+      const su = along - Math.floor(along);
+      const scallop = 0.5 + 1.4 * (su - 0.5) ** 2 * 2;
+      let colr = shade(roof, light);
+      if (sd < scallop) colr = shade(roof, light - 34);
+      else if (sd > 3.5) colr = shade(roof, light + 14);
+      else if (su < 0.12) colr = shade(roof, light - 12);
+      px(ctx, cx + dx, y, q, q, colr);
+    }
+  }
+  // Finial and flag (the flag with a fold and a light edge).
+  px(ctx, cx - 1, apex - 4, 2, 5, CASTLE.gold);
+  px(ctx, cx - 1, apex - 4, 0.5, 5, '#fff0a0');
+  px(ctx, cx - 0.5, apex - 15, 1, 11, '#8a7a9a');
+  px(ctx, cx - 1, apex - 16, 2, 1.5, CASTLE.gold);
+  const flag = opts.flag || '#ff6fa8';
+  for (let i = 0; i < 9; i += q) {
+    const wave = Math.sin(i * 0.7) * 0.75;
+    const h = 6 - i * 0.6;
+    const y0 = snap(apex - 14 + i / 3 + wave);
+    px(ctx, cx + 0.5 + i, y0, q, snap(h), Math.sin(i * 0.7) > 0.5 ? shade(flag, -22) : flag);
+    px(ctx, cx + 0.5 + i, y0, q, q, shade(flag, 24));
+  }
+}
+
 // The whole castle as one picture. The footprint is 10 x 7 tiles.
 function drawCastle(ctx, sc, c0, r0) {
   const W = 10;
@@ -1733,9 +1849,30 @@ function drawCastle(ctx, sc, c0, r0) {
   wallArch(ctx, WLf, gm - 18, gm + 18, 0, 34, '#cbb0c8');
   wallArch(ctx, WLf, gm - 15, gm + 15, 0, 31, '#5a3a4a');
   wallArch(ctx, WLf, gm - 13, gm + 13, 0, 29, '#a8704a');
-  for (let x = gm - 12; x < gm + 13; x += 5) wallRect(ctx, WLf, x, x + 1, 0, 28, '#7a4a34');
-  for (let v = 6; v < 28; v += 7) wallRect(ctx, WLf, gm - 12, gm + 13, v, v + 1, CASTLE.gold);
-  wallRect(ctx, WLf, gm - 1, gm + 1, 0, 30, '#6a3a2a');
+  if (ART_D > 1) {
+    // Planks with seams and a lit edge, gold bands with studs, a ring
+    // handle on each door.
+    for (let x = gm - 12.5; x < gm + 13; x += 2.5) {
+      wallRect(ctx, WLf, x, x + 0.5, 0, 28, '#7a4a34');
+      wallRect(ctx, WLf, x + 0.5, x + 1, 0, 28, '#b8805a');
+    }
+    for (let v = 6; v < 28; v += 7) {
+      wallRect(ctx, WLf, gm - 12, gm + 13, v, v + 1, CASTLE.gold);
+      wallRect(ctx, WLf, gm - 12, gm + 13, v + 0.5, v + 1, '#fff0a0');
+      for (let x = gm - 11; x < gm + 13; x += 3) wallRect(ctx, WLf, x, x + 0.5, v + 0.25, v + 0.75, '#a06a20');
+    }
+    wallRect(ctx, WLf, gm - 1, gm + 1, 0, 30, '#6a3a2a');
+    for (const hx of [gm - 4, gm + 3]) {
+      wallRect(ctx, WLf, hx - 1, hx + 1.5, 13, 13.5, '#e0a52a');
+      wallRect(ctx, WLf, hx - 1, hx - 0.5, 11, 13.5, '#e0a52a');
+      wallRect(ctx, WLf, hx + 1, hx + 1.5, 11, 13.5, '#e0a52a');
+      wallRect(ctx, WLf, hx - 0.5, hx + 1, 15, 16, CASTLE.gold);
+    }
+  } else {
+    for (let x = gm - 12; x < gm + 13; x += 5) wallRect(ctx, WLf, x, x + 1, 0, 28, '#7a4a34');
+    for (let v = 6; v < 28; v += 7) wallRect(ctx, WLf, gm - 12, gm + 13, v, v + 1, CASTLE.gold);
+    wallRect(ctx, WLf, gm - 1, gm + 1, 0, 30, '#6a3a2a');
+  }
   // Banners either side of the gate.
   for (const bx of [gm - 30, gm + 24]) {
     wallRect(ctx, WLf, bx, bx + 7, 10, 32, '#ff6fa8');
