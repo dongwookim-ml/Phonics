@@ -47,6 +47,11 @@ function walkable(sc, c, r) {
 // Pre-renders a static object into its own canvas. `draw(ctx)` paints in
 // world coordinates; `bounds` is the world rectangle it may touch.
 function addObject(sc, foot, bounds, draw, extra = {}) {
+  // On whole world pixels: a box starting between pixels would shift the
+  // whole picture by a fraction and blur every edge of it.
+  const x0 = Math.floor(bounds.x);
+  const y0 = Math.floor(bounds.y);
+  bounds = { x: x0, y: y0, w: Math.ceil(bounds.x + bounds.w) - x0, h: Math.ceil(bounds.y + bounds.h) - y0 };
   const cv = makeCanvas(bounds.w, bounds.h);
   const ctx = cv.getContext('2d');
   ctx.translate(-bounds.x, -bounds.y);
