@@ -982,15 +982,17 @@ function roundPt(cx, cy, r, t, h) {
 // Upright round body tapering from radius R0 at the ground to R1 at height H.
 // `colorAt(t, h)` colours it, with t across the front from -1 to 1.
 function roundBody(ctx, cx, cy, R0, R1, H, colorAt) {
-  for (let dx = -R0; dx < R0; dx++) {
+  const q = 1 / densityOf(ctx); // half-pixel columns on a dense canvas
+  const snap = v => Math.round(v / q) * q;
+  for (let dx = -R0; dx < R0; dx += q) {
     let prev = null;
     for (let h = 0; h <= H; h++) {
       const r = R0 + (R1 - R0) * h / H;
-      const t = (dx + 0.5) / r;
+      const t = (dx + q / 2) / r;
       if (Math.abs(t) >= 1) break;
-      const y = Math.round(cy - h + Math.sqrt(1 - t * t) * r / 2);
-      if (prev === null) px(ctx, cx + dx, y, 1, 2, colorAt(t, h));
-      else if (y < prev) px(ctx, cx + dx, y, 1, prev - y, colorAt(t, h));
+      const y = snap(cy - h + Math.sqrt(1 - t * t) * r / 2);
+      if (prev === null) px(ctx, cx + dx, y, q, 2, colorAt(t, h));
+      else if (y < prev) px(ctx, cx + dx, y, q, prev - y, colorAt(t, h));
       prev = prev === null ? y : Math.min(prev, y);
     }
   }
@@ -1007,16 +1009,32 @@ function roundShade(base, t) {
 // `colorAt(t, d)` gets d, the pixels up from the eave.
 function coneRoof(ctx, cx, base, R, roofH, colorAt) {
   const apex = base - roofH;
-  for (let dx = -R; dx < R; dx++) {
-    const t = (dx + 0.5) / R;
+  const q = 1 / densityOf(ctx);
+  const snap = v => Math.round(v / q) * q;
+  for (let dx = -R; dx < R; dx += q) {
+    const t = (dx + q / 2) / R;
     const e = Math.sqrt(Math.max(0, 1 - t * t)) * R / 2;
-    const bottom = Math.round(base + e + 2);
-    const top = Math.round(apex + (base - apex) * Math.abs(t));
-    for (let y = top; y < bottom; y++) px(ctx, cx + dx, y, 1, 1, colorAt(t, bottom - y, cx + dx, y));
+    const bottom = snap(base + e + 2);
+    const top = snap(apex + (base - apex) * Math.abs(t));
+    for (let y = top; y < bottom; y += q) px(ctx, cx + dx, y, q, q, colorAt(t, bottom - y, Math.floor(cx + dx), Math.floor(y)));
   }
   return apex;
 }
 function shingle(roof, t, d) {
+  if (ART_D > 1) {
+    // Rounded shingles in rows of 4, staggered, lit on top, a curved
+    // shadow under each.
+    const light = t < -0.55 ? -36 : t < -0.2 ? -20 : t < 0.15 ? -8 : t < 0.6 ? 0 : -10;
+    if (d < 1.5) return shade(roof, -62);
+    const row = Math.floor((d - 1.5) / 4);
+    const sd = (d - 1.5) - row * 4;
+    const along = (Math.asin(Math.max(-1, Math.min(1, t))) / Math.PI + 0.5) * 12 + (row % 2) * 0.5;
+    const su = along - Math.floor(along);
+    if (sd < 0.5 + 2.8 * (su - 0.5) ** 2) return shade(roof, light - 34);
+    if (sd > 3.5) return shade(roof, light + 14);
+    if (su < 0.1) return shade(roof, light - 12);
+    return shade(roof, light);
+  }
   let col = roof;
   if (t < -0.35) col = shade(roof, -34);
   else if (t < 0) col = shade(roof, -14);
@@ -1038,7 +1056,12 @@ function hipRoof(ctx, k, H, roofH, o, paint) {
   const A = { x: c.x, y: c.y - H - roofH };
   for (const [P, Q, side] of [[L, T, 'back'], [T, R, 'back'], [L, B, 'left'], [B, R, 'right']]) {
     const slope = (Q.y - P.y) / (Q.x - P.x);
-    fillPoly(ctx, [P, Q, A], (x, y) => paint(x, y, side === 'back' ? 'right' : side, P.y + (x - P.x) * slope - y));
+    // On a dense canvas paint gets half-pixel points (x, y and d may be
+    // fractions): finer rows and edges.
+    fillPoly(ctx, [P, Q, A], (x, y, fx = x, fy = y) => {
+      const [X, Y] = ART_D > 1 ? [fx + 0.25, fy + 0.25] : [x, y];
+      return paint(X, Y, side === 'back' ? 'right' : side, P.y + (X - P.x) * slope - Y);
+    });
   }
   return { L, T, R, B, A };
 }
@@ -1075,9 +1098,11 @@ function drawThatchHouse(ctx, k, style) {
     const md = ((d + 2) % 7 + 7) % 7;
     if (d < 2) return '#b07f30';
     let col = side === 'left' ? shade(straw, -18) : straw;
-    if (md === 0) col = shade(col, -26);
-    else if (md < 3) col = shade(col, 12);
-    if ((x + row * 3 + Math.floor(hash(x, row, 31) * 3)) % 4 === 0) col = shade(col, -16);
+    if (md < (ART_D > 1 ? 0.5 : 1)) col = shade(col, -26);
+    else if (md < 3) col = shade(col, ART_D > 1 && md > 2 ? 4 : 12);
+    // Straw: thin dark strands hanging down each row.
+    const sx = Math.floor(x * ART_D);
+    if (ART_D > 1 ? (sx + row * 5 + Math.floor(hash(sx, row, 31) * 4)) % 5 === 0 : (x + row * 3 + Math.floor(hash(x, row, 31) * 3)) % 4 === 0) col = shade(col, -16);
     return col;
   });
   // Flowers tucked along the eaves and a ribbon at the top.
@@ -1340,7 +1365,7 @@ function drawManor(ctx, k, style) {
     let col = side === 'left' ? shade(accent, -26) : accent;
     if (d < 2) return shade(accent, -60);
     if (((d % 5) + 5) % 5 < 1) col = shade(col, -24);
-    if (((x + row * 3) % 6 + 6) % 6 === 0) col = shade(col, -16);
+    if (((Math.floor(x) + row * 3) % 6 + 6) % 6 === 0) col = shade(col, -16);
     return col;
   });
   for (const f of [0.3, 0.72]) {
@@ -1435,7 +1460,7 @@ function drawRainbowStable(ctx, k, style) {
     if (d < 2) return '#9a88c8';
     const col = RAINBOW[Math.floor(d / 6) % RAINBOW.length];
     const c2 = side === 'left' ? shade(col, -22) : col;
-    return d % 6 === 0 ? shade(c2, -20) : c2;
+    return d % 6 < (ART_D > 1 ? 0.5 : 1) ? shade(c2, -20) : c2;
   });
   // Hay bales beside the door.
   const W = wall(k.L, k.B);
@@ -1526,7 +1551,8 @@ function drawCandyCottage(ctx, k, style) {
   });
   const frost = mix(accent, '#ffb0d0', 0.5);
   const r = hipRoof(ctx, k, H, 34, 0.16, (x, y, side, d) => {
-    if (hash(x, y, 63) < 0.05) return ['#ffffff', '#7fd4ff', '#ffe066', '#9be88a'][Math.floor(hash(x, y, 64) * 4)];
+    const [hx, hy] = [Math.floor(x * ART_D), Math.floor(y * ART_D)];
+    if (hash(hx, hy, 63) < 0.05 / ART_D) return ['#ffffff', '#7fd4ff', '#ffe066', '#9be88a'][Math.floor(hash(hx, hy, 64) * 4)];
     const col = side === 'left' ? shade(frost, -20) : frost;
     return d % 7 < 1 ? shade(col, -10) : col;
   });

@@ -859,7 +859,7 @@ function robotGrid(w = ROBOT_W, h = ROBOT_H) {
 // Paints a grid with an ink outline round the outside. Holes stay clear, and
 // flames and sparks glow without one.
 function robotInk(G, pal) {
-  const cv = makeCanvas(G.w, G.h);
+  const cv = pixelCanvas(G.w, G.h); // doubled where drawn (js/fine-hero.js)
   const ctx = cv.getContext('2d');
   const glow = new Set([pal.f, pal.F, pal.u, pal.s]);
   const solid = c => c && !glow.has(c);
