@@ -46,7 +46,7 @@ const CAR_NPCS = [
   { name: I18n.t('captain-car.mechanic'),   look: 'mechanic',     c: 9, r: 11 },
   { name: I18n.t('captain-car.zoomTheRaceCar'),   look: 'racecar',      unicorn: 'race',    c: 21, r: 13 },
   { name: I18n.t('captain-car.fuelStationHelper'),     look: 'attendant',    c: 20, r: 10 },
-  { name: I18n.t('captain-car.heaveHoTheFireEngine'),     look: 'firetruck',    unicorn: 'fire',    c: 7, r: 21 },
+  { name: I18n.t('captain-car.heaveHoTheFireEngine'),     look: 'firetruck',    unicorn: 'fire',    c: 7, r: 22 },
   { name: I18n.t('captain-car.boomTheMonsterTruck'), look: 'monstertruck', unicorn: 'monster', c: 20, r: 23 },
 ];
 
@@ -55,11 +55,11 @@ const CAR_NPCS = [
 // painted doors. Talking cars use the looks (voices) of the cars outside.
 const CAR_HOMES = [
   { id: 'garage',   scene: 'unicorn', c: 6,  r: 7,  w: 4, door: [[7, 10], [8, 10]], theme: 'garage',  color: '#3a6fd8', who: I18n.t('captain-car.garageOwner'),    look: 'mechanic' },
-  { id: 'firehall', scene: 'unicorn', c: 6,  r: 17, w: 3, door: [[7, 20]],  theme: 'fire',    color: '#ec4a3c', who: I18n.t('captain-car.honkTheFireEngine'),      look: 'firetruck', unicorn: 'fire' },
-  { id: 'carwash',  scene: 'unicorn', c: 10, r: 17, w: 3, door: [[11, 20]], theme: 'wash',    color: '#4a9ad8', who: I18n.t('captain-car.zipTheTaxi'),        look: 'racecar', unicorn: 'taxi' },
-  { id: 'gasshop',  scene: 'unicorn', c: 21, r: 4,  w: 3, door: [[22, 7]],  theme: 'gas',     color: '#ec4a3c', who: I18n.t('captain-car.fuelStationAttendant'),      look: 'attendant' },
-  { id: 'carhome1', scene: 'unicorn', c: 2,  r: 2,  w: 3, door: [[4, 5]],   theme: 'carhome', color: '#5a8fe0', who: I18n.t('captain-car.whooshTheRocketCar'), look: 'racecar', unicorn: 'rocket' },
-  { id: 'carhome2', scene: 'unicorn', c: 8,  r: 1,  w: 3, door: [[10, 4]],  theme: 'carhome', color: '#ff8a5a', who: I18n.t('captain-car.tinkerTheDumpTruck'),    look: 'monstertruck', unicorn: 'dump' },
+  { id: 'firehall', scene: 'unicorn', c: 6,  r: 18, w: 3, door: [[7, 21]],  theme: 'fire',    color: '#ec4a3c', who: I18n.t('captain-car.honkTheFireEngine'),      look: 'firetruck', unicorn: 'fire' },
+  { id: 'carwash',  scene: 'unicorn', c: 11, r: 17, w: 3, door: [[12, 20]], theme: 'wash',    color: '#4a9ad8', who: I18n.t('captain-car.zipTheTaxi'),        look: 'racecar', unicorn: 'taxi' },
+  { id: 'gasshop',  scene: 'unicorn', c: 24, r: 3,  w: 3, door: [[25, 6]],  theme: 'gas',     color: '#ec4a3c', who: I18n.t('captain-car.fuelStationAttendant'),      look: 'attendant' },
+  { id: 'carhome1', scene: 'unicorn', c: 2,  r: 1,  w: 3, door: [[4, 4]],   theme: 'carhome', color: '#5a8fe0', who: I18n.t('captain-car.whooshTheRocketCar'), look: 'racecar', unicorn: 'rocket' },
+  { id: 'carhome2', scene: 'unicorn', c: 8,  r: 2,  w: 3, door: [[10, 5]],  theme: 'carhome', color: '#ff8a5a', who: I18n.t('captain-car.tinkerTheDumpTruck'),    look: 'monstertruck', unicorn: 'dump' },
   { id: 'carhome3', scene: 'unicorn', c: 25, r: 8,  w: 3, door: [[27, 11]], theme: 'carhome', color: '#4fbf70', who: I18n.t('captain-car.patrolThePoliceCar'),    look: 'policecar', unicorn: 'police' },
 ];
 
@@ -1005,36 +1005,39 @@ function buildCarVillage() {
     for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const n = tileAt(sc, c + dc, r + dr); if (n && n.car === 'road') near = true; }
     if (near) t.car = 'walk';
   }
-  for (let r = 3; r <= 10; r++) for (let c = 17; c <= 23; c++) mark(c, r, 'apron');
+  for (let r = 3; r <= 10; r++) for (let c = 17; c <= 26; c++) mark(c, r, 'apron');
   for (let r = 17; r <= 20; r++) for (let c = 17; c <= 23; c++) mark(c, r, 'lot', { edge: r === 17 });
   for (let r = 21; r <= 24; r++) for (let c = 17; c <= 23; c++) mark(c, r, 'dirt');
-  for (const [c, r] of [[8, 10], [8, 11], [9, 10], [7, 20], [7, 21], [11, 20]]) mark(c, r, 'apron');
+  for (const home of CAR_HOMES) for (const [c, r] of home.door) mark(c, r, 'apron');
+  for (const [c, r] of [[8, 11], [9, 10], [7, 22]]) mark(c, r, 'apron');
   for (let r = 0; r <= 2; r++) for (let c = 12; c <= 17; c++) reserve(c, r);
 
   // Buildings: footprint, how tall, how to draw, a sign over the door wall.
   // Each one is a home (CAR_HOMES) with a room inside.
-  const building = (c, r, w, d, up, draw, sign) => {
+  const building = (id, d, up, draw, sign) => {
+    const home = CAR_HOMES.find(h => h.id === id);
+    const { c, r, w } = home;
     block(sc, c, r, w, d);
     for (let rr = r - 1; rr <= r + d; rr++) for (let cc = c - 1; cc <= c + w; cc++) reserve(cc, rr);
     const k = boxCorners(sc, c, r, w, d);
     const obj = addObject(sc, { c, r, w, d }, footBounds(sc, c, r, w, d, up, 12), ctx => draw(ctx, k));
-    addHomeDoors(sc, obj, homeAt('unicorn', c, r));
+    addHomeDoors(sc, obj, home);
     if (sign) {
       const p = wallPt(wall(k.L, k.B), (k.B.x - k.L.x) / 2, sign.v);
       sc.signs.push({ x: p.x, y: p.y, text: sign.text, color: sign.color, plain: sign.plain });
     }
     return { obj, k };
   };
-  building(6, 7, 4, 3, 70, drawWorkshop, { v: 50, text: I18n.t('captain-car.garage'), color: '#3a6fd8' });
-  const fs = building(6, 17, 3, 3, 70, drawFireStation, { v: 52, text: I18n.t('captain-car.fireStation'), color: '#e0503a' });
-  building(10, 17, 3, 3, 70, drawCarWash, { v: 30, text: I18n.t('captain-car.carWash'), color: '#4a9ad8' });
-  building(21, 4, 3, 3, 60, drawGasShop, { v: 40, text: I18n.t('captain-car.fuelStation'), color: '#e0503a' });
-  building(2, 2, 3, 3, 80, (ctx, k) => drawCarHome(ctx, k, { roof: '#5a8fe0' }), { v: 22, text: '🚗', color: '#5a8fe0', plain: true });
-  building(8, 1, 3, 3, 80, (ctx, k) => drawCarHome(ctx, k, { roof: '#ff8a5a' }), { v: 22, text: '🚙', color: '#ff8a5a', plain: true });
-  building(25, 8, 3, 3, 80, (ctx, k) => drawCarHome(ctx, k, { roof: '#4fbf70', wall: '#f4f8ff' }), { v: 22, text: '🚐', color: '#4fbf70', plain: true });
+  building('garage', 3, 70, drawWorkshop, { v: 50, text: I18n.t('captain-car.garage'), color: '#3a6fd8' });
+  const fs = building('firehall', 3, 70, drawFireStation, { v: 52, text: I18n.t('captain-car.fireStation'), color: '#e0503a' });
+  building('carwash', 3, 70, drawCarWash, { v: 30, text: I18n.t('captain-car.carWash'), color: '#4a9ad8' });
+  building('gasshop', 3, 60, drawGasShop, { v: 40, text: I18n.t('captain-car.fuelStation'), color: '#e0503a' });
+  building('carhome1', 3, 80, (ctx, k) => drawCarHome(ctx, k, { roof: '#5a8fe0' }), { v: 22, text: '🚗', color: '#5a8fe0', plain: true });
+  building('carhome2', 3, 80, (ctx, k) => drawCarHome(ctx, k, { roof: '#ff8a5a' }), { v: 22, text: '🚙', color: '#ff8a5a', plain: true });
+  building('carhome3', 3, 80, (ctx, k) => drawCarHome(ctx, k, { roof: '#4fbf70', wall: '#f4f8ff' }), { v: 22, text: '🚐', color: '#4fbf70', plain: true });
   // The fire station's siren.
   const sirenAt = { x: (fs.k.L.x + fs.k.R.x) / 2, y: (fs.k.L.y + fs.k.R.y) / 2 - 42 };
-  sc.objects.push({ c0: 6, r0: 17, c1: 8, r1: 19, x: sirenAt.x - 6, y: sirenAt.y - 12, w: 12, h: 14,
+  sc.objects.push({ c0: fs.obj.c0, r0: fs.obj.r0, c1: fs.obj.c1, r1: fs.obj.r1, x: sirenAt.x - 6, y: sirenAt.y - 12, w: 12, h: 14,
     animated: (ctx, t) => drawFireSiren(ctx, Math.round(sirenAt.x), Math.round(sirenAt.y), t) });
   sc.lamps.push({ x: sirenAt.x, y: sirenAt.y - 4, small: true });
 

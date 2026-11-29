@@ -323,20 +323,20 @@ const TOWN_NPCS = [
 
 // One house per letter. Each house has a resident who asks words for
 // its letter. c, r is the house's back corner; houses are 3 x 3 tiles.
-// Houses just right of the main road would hide the castle gate, so the
-// first row leaves a gap there.
+// Tall workshops are staggered around the roads so their roofs leave the
+// HQ and neighboring buildings visible in the isometric view.
 const TOWN_HOUSES = [
   { letter: 'A', c: 3,  r: 11, who: I18n.t('data.appleLady'),   look: 'farmer' },
   { letter: 'B', c: 9,  r: 11, who: I18n.t('data.mrBear'), look: 'baker' },
-  { letter: 'C', c: 13, r: 11, who: I18n.t('data.bigSisterCat'),   look: 'flower' },
-  { letter: 'D', c: 25, r: 11, who: I18n.t('data.bigBrotherDog'),   look: 'kid' },
+  { letter: 'C', c: 13, r: 18, who: I18n.t('data.bigSisterCat'),   look: 'flower' },
+  { letter: 'D', c: 25, r: 15, who: I18n.t('data.bigBrotherDog'),   look: 'kid' },
   { letter: 'F', c: 29, r: 11, who: I18n.t('data.mrFrog'), look: 'fisher' },
   { letter: 'G', c: 34, r: 11, who: I18n.t('data.giftGivingGrandma'),   look: 'granny' },
   { letter: 'H', c: 3,  r: 23, who: I18n.t('data.hatMaker'),   look: 'bard' },
   { letter: 'M', c: 9,  r: 23, who: I18n.t('data.moonLady'),     look: 'maid' },
   { letter: 'N', c: 13, r: 23, who: I18n.t('data.acornFriend'),   look: 'kid' },
   { letter: 'P', c: 22, r: 23, who: I18n.t('data.pizzaChef'),   look: 'baker' },
-  { letter: 'S', c: 26, r: 23, who: I18n.t('data.starLady'),     look: 'flower' },
+  { letter: 'S', c: 27, r: 23, who: I18n.t('data.starLady'),     look: 'flower' },
   { letter: 'T', c: 33, r: 23, who: I18n.t('data.tigerKnight'), look: 'knight' },
 ];
 
@@ -1196,7 +1196,7 @@ LOOKS.keeper = { hair: '#c04a4a', shirt: '#ff9ec4', pants: '#8fd3ff', hat: 'stra
 // Unicorns that talk have `unicorn` (their colour) instead of a villager look.
 const UNICORN_NPCS = [
   { name: I18n.t('data.rainbowUnicorn'), look: 'unicorn', unicorn: 'rainbow', c: 17, r: 7 },
-  { name: I18n.t('data.ranchHelper'),     look: 'keeper', c: 9, r: 9 },
+  { name: I18n.t('data.ranchHelper'),     look: 'keeper', c: 11, r: 9 },
   { name: I18n.t('data.candyflossUnicorn'), look: 'unicorn', unicorn: 'pink', c: 23, r: 14 },
   { name: I18n.t('data.rainbowFairy'),   look: 'fairy', c: 8, r: 19 },
   { name: I18n.t('data.cloudUnicorn'),   look: 'unicorn', unicorn: 'snow', c: 23, r: 21 },
@@ -1648,8 +1648,8 @@ const VILLAGE_HOMES = [
   { id: 'mush3', scene: 'forest',  c: 3,  r: 20, w: 2, door: [[5, 21], [4, 22]],   theme: 'mushroom', color: '#ff8fc0', who: I18n.t('data.babyFairy'),     look: 'fairy' },
   { id: 'mush4', scene: 'forest',  c: 9,  r: 9,  w: 2, door: [[11, 10], [10, 11]], theme: 'mushroom', color: '#ffb347', who: I18n.t('data.forestWizard'),   look: 'wizard' },
   { id: 'uni1',  scene: 'unicorn', c: 3,  r: 9,  w: 3, door: [[4, 12]],  theme: 'unicorn', color: '#ff9ec4', who: I18n.t('data.lavenderUnicorn'), look: 'unicorn', unicorn: 'lavender' },
-  { id: 'uni2',  scene: 'unicorn', c: 21, r: 7,  w: 3, door: [[22, 10]], theme: 'stable',  color: '#b9a0ff', who: I18n.t('data.stableHelper'),   look: 'keeper' },
-  { id: 'uni3',  scene: 'unicorn', c: 8,  r: 11, w: 3, door: [[9, 14]],  theme: 'unicorn', color: '#8fd3ff', who: I18n.t('data.skyUnicorn'),   look: 'unicorn', unicorn: 'sky' },
+  { id: 'uni2',  scene: 'unicorn', c: 21, r: 5,  w: 3, door: [[22, 8]],  theme: 'stable',  color: '#b9a0ff', who: I18n.t('data.stableHelper'),   look: 'keeper' },
+  { id: 'uni3',  scene: 'unicorn', c: 10, r: 11, w: 3, door: [[11, 14]], theme: 'unicorn', color: '#8fd3ff', who: I18n.t('data.skyUnicorn'),   look: 'unicorn', unicorn: 'sky' },
   { id: 'uni4',  scene: 'unicorn', c: 20, r: 11, w: 3, door: [[21, 14]], theme: 'unicorn', color: '#ff9ec4', who: I18n.t('data.mintUnicorn'),   look: 'unicorn', unicorn: 'mint' },
   { id: 'uni5',  scene: 'unicorn', c: 8,  r: 2,  w: 3, door: [[9, 5]],   theme: 'unicorn', color: '#b9a0ff', who: I18n.t('data.goldenUnicorn'),   look: 'unicorn', unicorn: 'gold' },
   { id: 'fae1',  scene: 'fairy',   c: 5,  r: 5,  w: 2, door: [[7, 6], [6, 7]],     theme: 'teacup', color: '#ff9ec4', who: I18n.t('data.teacupFairy'),     look: 'pixie' },

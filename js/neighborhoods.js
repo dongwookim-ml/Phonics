@@ -40,14 +40,14 @@ function neighborhoodHome(sc,h,theme,index){
   const k=boxCorners(sc,h.c,h.r,2,2), p=wallPt(wall(k.L,k.B),16,21);
   sc.signs.push({x:p.x,y:p.y,text:info.letter+info.letter.toLowerCase(),color:info.color});
 }
-function connectNeighborhoodDoors(sc){
+function connectNeighborhoodDoors(sc,type=sc.kind==='garden'?'petals':'path'){
   for(const d of sc.doors){
     const queue=[{c:d.c,r:d.r,path:[]}],seen=new Set();
     for(let i=0;i<queue.length;i++){
       const p=queue[i],t=tileAt(sc,p.c,p.r),key=`${p.c},${p.r}`;
       if(!t||t.blocked||seen.has(key))continue;seen.add(key);
       if(['path','petals','wood','road','plaza'].includes(t.type)){
-        for(const a of p.path)setTile(sc,a.c,a.r,sc.kind==='garden'?'petals':'path');break;
+        for(const a of p.path)setTile(sc,a.c,a.r,type);break;
       }
       for(const[dc,dr]of[[0,1],[1,0],[-1,0],[0,-1]])queue.push({c:p.c+dc,r:p.r+dr,path:[...p.path,{c:p.c,r:p.r}]});
     }

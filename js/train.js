@@ -190,10 +190,9 @@ const trainLook = () => isCaptain()
 
 // ---- The station in town ----------------------------------------------------
 
-// East of the castle (the HQ), a few steps from where she starts: the house
-// on columns 26-28, rows 6-7, its door facing the road, and a train parked
-// on rails along the back of town, where the trees make way.
-const TRAIN_STATION = { c: 26, r: 6, w: 3, d: 2, front: [{ c: 27, r: 8 }], rail: { r: 2, c0: 24, c1: 37 }, engine: 34 };
+// At the east end of the railway, clear of the castle/HQ silhouette and
+// nearby roofs. Its front path leads back to the town's upper street.
+const TRAIN_STATION = { c: 34, r: 4, w: 3, d: 2, front: [{ c: 35, r: 6 }], rail: { r: 2, c0: 24, c1: 37 }, engine: 34 };
 
 function addTrainStation(sc) {
   const S = TRAIN_STATION;
@@ -202,6 +201,9 @@ function addTrainStation(sc) {
   const clear = o => o.tree && o.c0 >= S.rail.c0 && o.c0 <= S.rail.c1 && o.r0 >= S.rail.r - 1 && o.r0 <= S.r + S.d + 1;
   for (const o of sc.objects.filter(clear)) tileAt(sc, o.c0, o.r0).blocked = false;
   sc.objects = sc.objects.filter(o => !clear(o));
+  const path = isCaptain() ? 'road' : 'path';
+  clearNeighborhoodPath(sc, 35, 6, 37, 6, path);
+  clearNeighborhoodPath(sc, 37, 6, 37, 14, path);
   block(sc, S.c, S.r, S.w, S.d);
   for (let c = S.engine - 1; c <= S.engine; c++) block(sc, c, S.rail.r, 1, 1);
   const paint = sc.paintGround;

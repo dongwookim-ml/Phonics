@@ -2,7 +2,7 @@
 // houses keep their familiar interiors in town and the riverside neighborhood.
 const TOWN_MARKET = {
   salon: { c: 13, r: 16, color: '#e985b2', title: 'data.hairSalon' },
-  nails: { c: 25, r: 14, color: '#a897cf', title: 'nails.title' },
+  nails: { c: 25, r: 15, color: '#a897cf', title: 'nails.title' },
   shop: { c: 15, r: 24, color: '#dfb95d', title: 'town.clothesAndGifts' },
 };
 

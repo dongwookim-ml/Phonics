@@ -7,13 +7,13 @@
 
 // ---- Robot villagers ---------------------------------------------------------
 
-// Who lives in Robot Town. Same spots as the princess villagers.
+// Workshop neighbors stand in clear spaces beside the streets.
 const ROBOT_TOWN_NPCS = [
   { name: I18n.t('captain-town.guardRobot'),     look: 'botguard',  c: 18, r: 11 },
   { name: I18n.t('captain-town.gardenRobot'),     look: 'botgarden', c: 5,  r: 17 },
   { name: I18n.t('captain-town.grandmaRobot'),   look: 'botgranny', c: 16, r: 18 },
   { name: I18n.t('captain-town.fishingRobot'),     look: 'botfisher', c: 27, r: 28 },
-  { name: I18n.t('captain-town.bakerRobot'),  look: 'botchef',   c: 12, r: 16 },
+  { name: I18n.t('captain-town.bakerRobot'),  look: 'botchef',   c: 12, r: 14 },
   { name: I18n.t('captain-town.littleRobot'),     look: 'botkid',    c: 34, r: 19 },
   { name: I18n.t('captain-town.musicRobot'),     look: 'botdj',     c: 26, r: 20 },
   { name: I18n.t('captain-town.farmerRobot'),     look: 'botfarm',   c: 9,  r: 31 },
@@ -1255,7 +1255,7 @@ function buildRobotTown() {
   sc.doors.push({ c: 19, r: 10, obj: hq, target: 'castle' });
   sc.doors.push({ c: 20, r: 10, obj: hq, target: 'castle' });
 
-  // Letter workshops.
+  // Staggered workshops leave room for the tall roofs and HQ towers.
   for (const h of TOWN_HOUSES) {
     const info = LETTERS.find(l => l.letter === h.letter);
     const shape = RT_SHOP_SHAPE[h.letter] || 'garage';
@@ -1289,6 +1289,7 @@ function buildRobotTown() {
 
   for (const n of TOWN_NPCS) reserve(n.c, n.r);
   reserve(20, 12);
+  connectNeighborhoodDoors(sc, 'road');
 
   // Trees all round, with robot things in among them in town: solar panels,
   // dish aerials, wind turbines, cogs, crates, cones and tyres.

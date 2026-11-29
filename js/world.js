@@ -921,12 +921,14 @@ function buildUnicornVillage() {
   addObject(sc, { c: 13, r: 3, w: 5, d: 5 }, { x: ac.x - 74, y: ac.y - 84, w: 148, h: 100 }, ctx => drawRainbowArch(ctx, Math.round(ac.x), Math.round(ac.y), 64),
     { react: { word: 'rainbow', fx: 'rainbow' } });
   // Unicorn homes, each one different.
-  for (const [c, r, shape, roof] of [[3, 9, 'cloud', '#ff9ec4'], [21, 7, 'stable', '#b9a0ff'], [8, 11, 'crystal', '#8fd3ff'], [20, 11, 'candy', '#ff9ec4'], [8, 2, 'star', '#b9a0ff']]) {
+  for (const [id, shape] of [['uni1', 'cloud'], ['uni2', 'stable'], ['uni3', 'crystal'], ['uni4', 'candy'], ['uni5', 'star']]) {
+    const home = VILLAGE_HOMES.find(h => h.id === id);
+    const { c, r, color: roof } = home;
     block(sc, c, r, 3, 3);
     for (let rr = r - 1; rr <= r + 3; rr++) for (let cc = c - 1; cc <= c + 3; cc++) reserve(cc, rr);
     const obj = addObject(sc, { c, r, w: 3, d: 3 }, footBounds(sc, c, r, 3, 3, houseUp(shape), 12),
       ctx => drawHouse(ctx, boxCorners(sc, c, r, 3, 3), { roof, wall: '#fffaf4', door: 'left', shape }));
-    addHomeDoors(sc, obj, homeAt('unicorn', c, r));
+    addHomeDoors(sc, obj, home);
     const k = boxCorners(sc, c, r, 3, 3);
     const sign = wallPt(wall(k.L, k.B), (k.B.x - k.L.x) / 2, 30);
     sc.signs.push({ x: sign.x, y: sign.y, text: '🦄', color: roof, plain: true });

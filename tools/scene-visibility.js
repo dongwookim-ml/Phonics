@@ -1,11 +1,11 @@
 // Shared browser-side occlusion audit, using the game's real draw order.
 // Share of each villager's sprite that objects drawn after it cover, using
 // the same order as drawScene in js/game.js.
-function hiddenVillagers() {
-  const names = ['town', 'castle', 'castle2', 'yuna', 'forest', 'unicorn', 'dungeon', 'fairy', ...TOWN_HOUSES.map(h => `house-${h.letter}`)];
+function hiddenVillagers(onlyScenes = null) {
+  const names = onlyScenes ? [...onlyScenes] : ['town', 'castle', 'castle2', 'yuna', 'forest', 'unicorn', 'dungeon', 'fairy', ...TOWN_HOUSES.map(h => `house-${h.letter}`)];
   // Scenes reached through links from these (new villages and homes), and
   // the Monster Tower's floors behind its door.
-  for (let i = 0; i < names.length; i++) {
+  for (let i = 0; !onlyScenes && i < names.length; i++) {
     for (const l of sceneFor(names[i]).links || []) if (typeof l.target === 'string' && !names.includes(l.target)) names.push(l.target);
     for (const d of sceneFor(names[i]).doors || []) if (/^tower/.test(d.target) && !names.includes(d.target)) names.push(d.target);
   }

@@ -551,7 +551,10 @@ Custom names in this audit use live speech fallback rather than requiring record
   The dock's fisherman also offers the existing phonics fishing game.
   `js/riverside-park.js` draws this scenery with the game's native pixel art.
   House IDs and existing learning progress stay stable; entering/exiting returns to the proper
-  neighborhood. Robot Town retains its existing twelve-workshop layout.
+  neighborhood. Robot Town keeps its twelve workshops, staggered so tall roofs
+  clear the HQ and one another, with short lanes connecting their doors.
+  Unicorn homes, Car Village shops and the town station also leave gaps
+  between their visible silhouettes, including rooftops and signs.
   `js/neighborhoods.js` draws the districts; `HOUSE_LETTERS` supplies all 26
   displays without changing the existing main quiz curriculum. Added homes
   use picture-word lessons and existing narrator clips, including X-ending
@@ -814,7 +817,8 @@ Custom names in this audit use live speech fallback rather than requiring record
   beside it) → Fairy Village (the unicorns' east gate) → Monster Village
   (the fairies' east gate) → Cloud Village. The free places (the riverside,
   the math village and the Word Camp) open off the town. The 🚉 station east
-  of the castle (the HQ in the captain edition), with a train parked on
+  of the castle (the HQ in the captain edition), at the east end of the railway
+  with a path to the upper town street and a train parked on
   rails behind it, and a 🚉 stop near where she comes into each village go
   anywhere on the line: tap one, she walks to its front and a card shows
   every place, the one she is in marked and the ones still shut grey with
@@ -1256,6 +1260,10 @@ The other checks, all run by
   recording.
 - `node tools/check-reach.js`: every villager, door and way out can be
   walked to, also with the ride parked.
+- `node tools/check-buildings.js`: building footprints and opaque roof/wall
+  pixels stay separate in every village, in both editions and all three seasons;
+  includes shops, tents, the fuel canopy and train stations/stops. Nearby
+  permanent villagers in the town and unicorn/car village must remain visible too.
 - `node tools/check-flows.js`: the parent panel pauses the game, its
   password messages, a broken save, the first tap after ▶, today's
   adventures played through in both editions (picked, ticked, the chest
