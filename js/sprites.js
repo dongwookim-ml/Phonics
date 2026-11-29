@@ -2006,6 +2006,25 @@ function drawFurnitureBox(ctx, k, H, side, top, front) {
   wallRect(ctx, WR, 0, WR.len, 0, H, side);
   const up = p => ({ x: p.x, y: p.y - H });
   fillPoly(ctx, [up(k.T), up(k.R), up(k.B), up(k.L)], top);
+  if (ART_D > 1 && typeof top === 'string' && H >= 3) {
+    // Half-pixel edges: a lit rim along the front of the top, a darker
+    // line where it meets the sides, a shaded foot.
+    const rim = shade(top, 18);
+    for (const [P, Q] of [[up(k.L), up(k.B)], [up(k.B), up(k.R)]]) {
+      const W = wall({ x: P.x, y: P.y + H }, { x: Q.x, y: Q.y + H });
+      wallRect(ctx, W, 0, W.len, H - 0.5, H, rim);
+    }
+    if (typeof side === 'string') {
+      wallRect(ctx, WR, 0, WR.len, H - 1, H - 0.5, shade(side, 12));
+      wallRect(ctx, WR, 0, WR.len, 0, 0.5, shade(side, -24));
+      wallRect(ctx, WR, 0, 0.5, 0, H, shade(side, 16));
+    }
+    const fr = front || (typeof side === 'string' ? shade(side, -26) : null);
+    if (typeof fr === 'string') {
+      wallRect(ctx, WL, 0, WL.len, H - 1, H - 0.5, shade(fr, 10));
+      wallRect(ctx, WL, 0, WL.len, 0, 0.5, shade(fr, -22));
+    }
+  }
   return { WL, WR };
 }
 
