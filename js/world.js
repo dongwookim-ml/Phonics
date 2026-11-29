@@ -570,13 +570,31 @@ function buildCastleUpstairs() {
   return sc;
 }
 
+// Where her room's Christmas things stand (xmRoom in js/christmas-play.js,
+// xdRoom in js/christmas-decor.js). Both editions' rooms are laid out round
+// them: the tree in the back corner, the fireplace and the sweets table on
+// the right wall, the decoration shelf and the Advent calendar (hung on
+// the wall) on the left one, the lights' stand free on the floor.
+const HER_ROOM_XMAS = {
+  tree: { c: 0, r: 0 },
+  fire: { c: 5, r: 0, w: 2, d: 0.55 },
+  table: { c: 8, r: 0, w: 2, d: 0.7 },
+  shelf: { c: 0, r: 2, w: 0.5, d: 2 },
+  calendar: { c: 0, r: 7, w: 0.2, d: 2, wall: true },
+  stand: { c: 9, r: 6, w: 1, d: 2 },
+};
+// The left wall's window sits between the vanity and the calendar.
+const HER_ROOM_WINDOW = 0.4;
+
 // The princess's bedroom with the wardrobe where her presents are kept.
 function buildYunaRoom() {
-  const sc = makeScene('room', 9, 8, 110, 50);
+  const sc = makeScene('room', 10, 10, 110, 50);
+  sc.herRoom = true;
+  sc.xmAt = HER_ROOM_XMAS;
   for (let r = 0; r < sc.D; r++) for (let c = 0; c < sc.W; c++) {
     setTile(sc, c, r, 'carpet');
     const t = tileAt(sc, c, r);
-    const inner = c >= 2 && c <= 6 && r >= 2 && r <= 5;
+    const inner = c >= 2 && c <= 7 && r >= 2 && r <= 7;
     t.color = inner ? '#ffd0e6' : '#ffe8f2';
     t.edge = inner;
   }
@@ -584,12 +602,7 @@ function buildYunaRoom() {
 
   addRoomWalls(sc, 66, '#ffe0ee', '#ffb0d2', (ctx, WA, WB) => {
     // Window with curtains on the left wall, hearts on both walls.
-    const wx = WA.len * 0.62;
-    wallArch(ctx, WA, wx - 13, wx + 13, 22, 54, '#ffffff');
-    wallArch(ctx, WA, wx - 11, wx + 11, 24, 52, '#bfe6ff');
-    wallRect(ctx, WA, wx - 1, wx + 1, 24, 52, '#ffffff');
-    wallRect(ctx, WA, wx - 17, wx - 11, 20, 56, '#ff8fc0');
-    wallRect(ctx, WA, wx + 11, wx + 17, 20, 56, '#ff8fc0');
+    const wx = WA.len * HER_ROOM_WINDOW;
     for (const W of [WA, WB]) {
       for (let x = 10; x < W.len - 6; x += 22) {
         wallRect(ctx, W, x, x + 2, 58, 60, '#ff8fc0');
@@ -597,11 +610,17 @@ function buildYunaRoom() {
         wallRect(ctx, W, x + 1, x + 4, 56, 58, '#ff8fc0');
       }
     }
+    wallArch(ctx, WA, wx - 13, wx + 13, 22, 54, '#ffffff');
+    wallArch(ctx, WA, wx - 11, wx + 11, 24, 52, '#bfe6ff');
+    wallRect(ctx, WA, wx - 1, wx + 1, 24, 52, '#ffffff');
+    wallRect(ctx, WA, wx - 17, wx - 11, 20, 56, '#ff8fc0');
+    wallRect(ctx, WA, wx + 11, wx + 17, 20, 56, '#ff8fc0');
   });
+  // Three pictures over the fireplace.
   const k = boxCorners(sc, 0, 0, sc.W, sc.D);
   const WB = wall(k.T, k.R);
   [['🦄', 'unicorn'], ['🌈', 'rainbow'], ['⭐', 'star']].forEach(([emoji, word], i) => {
-    const p = wallPt(WB, WB.len * (0.62 + i * 0.12), 40 + (i % 2) * 5);
+    const p = wallPt(WB, 78 + i * 19, 45 + (i % 2) * 4);
     sc.decor.push({ x: p.x, y: p.y, emoji, word, frame: true });
   });
 
@@ -610,11 +629,11 @@ function buildYunaRoom() {
     return addObject(sc, { c, r, w, d: Math.ceil(d) }, footBounds(sc, c, r, w, d, up, 8), draw, extra);
   };
   furn(1, 0, 2, 0.5, 64, ctx => drawWardrobe(ctx, sc, 1, 0), { kind: 'wardrobe', front: [{ c: 1, r: 1 }, { c: 2, r: 1 }] });
-  furn(0, 3, 0.5, 1, 64, ctx => drawVanity(ctx, sc, 0, 3), { kind: 'wardrobe', front: [{ c: 1, r: 3 }] });
+  furn(0, 4, 0.5, 1, 64, ctx => drawVanity(ctx, sc, 0, 4), { kind: 'wardrobe', front: [{ c: 1, r: 4 }] });
   furn(7, 0, 1, 2, 30, ctx => drawBed(ctx, sc, 7, 0, '#ff8fc0'), { react: FURNITURE.bed });
-  furn(8, 4, 1, 1, 30, ctx => drawToyChest(ctx, sc, 8, 4), { react: FURNITURE.toys });
-  furn(0, 6, 1, 1, 30, ctx => drawPlant(ctx, sc, 0, 6), { react: FURNITURE.plant });
-  furn(5, 0, 1, 1, 30, ctx => drawPlant(ctx, sc, 5, 0), { react: FURNITURE.plant });
+  furn(9, 4, 1, 1, 30, ctx => drawToyChest(ctx, sc, 9, 4), { react: FURNITURE.toys });
+  furn(0, 9, 1, 1, 30, ctx => drawPlant(ctx, sc, 0, 9), { react: FURNITURE.plant });
+  furn(4, 0, 1, 1, 30, ctx => drawPlant(ctx, sc, 4, 0), { react: FURNITURE.plant });
   // The sticker album on its desk (js/album.js).
   addAlbumDesk(sc, 3, 0);
 

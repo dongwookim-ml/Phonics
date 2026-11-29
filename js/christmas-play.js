@@ -193,7 +193,7 @@ const xmPop = (o, fx) => touchReact(o, { fx }, { x: o.x + o.w / 2, y: o.y + o.h 
 function xmPlay(sc) {
   if (sc.kind === 'town') { xmSanta(sc); xmHunt(sc); xmSnowman(sc); }
   if (sc.outdoor) xmSled(sc);
-  if (sc.kind === 'room') xmRoom(sc);
+  if (sc.herRoom) xmRoom(sc); // her own room only, never the castle's or a house's
 }
 
 // Santa and Rudolph by the big tree, facing into the square.
@@ -364,21 +364,47 @@ function xmSled(sc) {
 }
 
 // Her room: her tree (its ornaments from her answers), the fireplace with
-// her stocking, and the Advent calendar, against the back walls.
+// her stocking, and the Advent calendar, each where her room keeps a place
+// for it (HER_ROOM_XMAS in js/world.js).
 function xmRoom(sc) {
-  const outs = hwOuts(sc);
-  const spots = [];
-  for (let r = 0; r < sc.D; r++) for (let c = 0; c < sc.W; c++) {
-    const t = tileAt(sc, c, r);
-    if ((c > 0 && r > 0) || !hwFloor(t) || outs.some(o => hwNear(o, { c, r }, 1)) || (sc.start && hwNear(sc.start, { c, r }, 1))) continue;
-    if (sc.objects.some(o => (o.front || []).some(f => f.c === c && f.r === r))) continue;
-    spots.push({ c, r });
-  }
-  const place = (key, make) => hwPlace(sc, spots.slice().sort((a, b) => key(a) - key(b)), 1, 0, make);
-  place(s => s.c + s.r, s => xmRoomTree(sc, s));
-  place(s => -(s.r === 0 ? 100 + s.c : s.r), s => xmFireplace(sc, s));
-  place(s => Math.abs(s.r - sc.D / 2) + (s.c === 0 ? 0 : 50), s => xmCalendar(sc, s));
+  const at = sc.xmAt;
+  xmRoomTree(sc, at.tree);
+  xmFireplace(sc, at.fire);
+  xmCalendar(sc, at.calendar);
   xdRoom(sc); // her sweets, lights and decorations (js/christmas-decor.js)
+}
+
+// A piece of furniture on its footprint `s` ({ c, r, w, d }), drawn live
+// in world pixels by `draw(ctx, t)`, rising `up` pixels; a tap calls
+// `tap(o)`. One that hangs on the wall (`s.wall`) blocks no tiles and is
+// drawn before anyone who walks in front of it.
+function xmFurn(sc, s, up, draw, tap, extra = {}) {
+  const w = s.w || 1;
+  const d = s.d || 1;
+  const b = footBounds(sc, s.c, s.r, w, d, up, 8);
+  const o = Object.assign({ c0: s.c, r0: s.r, c1: s.c + Math.ceil(w) - 1, r1: s.r + Math.ceil(d) - 1, x: b.x, y: b.y, w: b.w, h: b.h,
+    christmas: true, xmTap: tap }, extra);
+  if (s.wall) { o.c0 = o.c1 = -1; }
+  else block(sc, s.c, s.r, Math.ceil(w), Math.ceil(d));
+  sc.hwUsed.push({ c: s.c, r: s.r });
+  o.animated = (ctx, t) => draw(ctx, t);
+  stillFrame(o);
+  sc.objects.push(o);
+  return o;
+}
+// The corners of a footprint `h` pixels up, and a point inside a footprint
+// (`fc`, `fr` from its back corner, in tiles) `h` pixels up.
+const xmLift = (k, h) => ({ T: { x: k.T.x, y: k.T.y - h }, R: { x: k.R.x, y: k.R.y - h }, B: { x: k.B.x, y: k.B.y - h }, L: { x: k.L.x, y: k.L.y - h } });
+function xmAt(sc, s, fc, fr, h = 0) {
+  const p = tileCenter(sc, s.c + fc - 0.5, s.r + fr - 0.5);
+  return { x: p.x, y: p.y - h };
+}
+// Bricks on a wall face from `v0` to `v1` pixels up.
+function xmBricks(ctx, W, v0, v1, mortar) {
+  for (let v = v0, row = 0; v < v1; v += 4, row++) {
+    wallRect(ctx, W, 0, W.len, v, v + 1, mortar);
+    for (let x = row % 2 ? 4 : 0; x < W.len; x += 8) wallRect(ctx, W, x, x + 1, v, Math.min(v + 4, v1), mortar);
+  }
 }
 
 // Her tree, three times as big as the little ones, with the ornaments and
@@ -388,6 +414,8 @@ function xmRoomTree(sc, s) {
   const scale = 3;
   const w = 92;
   const h = XM_TREE.length * scale + 16;
+  block(sc, s.c, s.r, 1, 1);
+  sc.hwUsed.push(s);
   xmThing(sc, s, w, h, (ctx, x, y, t) => xdTree(ctx, x, y, w, h, t, scale), o => {
     xmPop(o, 'xmtree');
     xdOpen('ornament');
@@ -399,22 +427,47 @@ function xmRoomTree(sc, s) {
 const xmStockingFull = () => { const x = xmState(); return x.hung.some(d => d < xmDay() && !x.got.includes(d)); };
 const xmHungToday = () => xmState().hung.includes(xmDay());
 function xmFireplace(sc, s) {
-  const scale = 2;
-  const w = XM_FIRE[0].length * scale + 4;
-  const h = XM_FIRE.length * scale + 4;
-  const o = xmThing(sc, s, w, h, (ctx, x, y, t) => {
-    xmPut(ctx, XM_FIRE, XM_FIRE_PAL, x, y + 4, scale);
-    // The fire, flickering.
-    for (let i = 0; i < 6; i++) {
-      const fh = 3 + Math.round((Math.sin(t * 9 + i * 1.9) + 1) * 2.5);
-      ctx.fillStyle = i % 2 ? '#ffd34d' : '#ff8a2a';
-      ctx.fillRect(x + 2 + 7 * scale - 6 + i * 2, y + 4 + 10 * scale - fh, 2, fh);
+  const H = 24;
+  const k = boxCorners(sc, s.c, s.r, s.w, s.d);
+  const WL = wall(k.L, k.B);
+  const fire = wallPt(WL, WL.len / 2, 6);
+  xmFurn(sc, s, 44, (ctx, t) => {
+    // A hearth stone in front, then the brick chimney breast.
+    const hearth = boxCorners(sc, s.c + 0.1, s.r + s.d - 0.05, s.w - 0.2, 0.4);
+    fillPoly(ctx, [hearth.T, hearth.R, hearth.B, hearth.L], '#c8bcc8');
+    fillPoly(ctx, [hearth.L, hearth.B, { x: hearth.B.x, y: hearth.B.y + 1 }, { x: hearth.L.x, y: hearth.L.y + 1 }], '#9a8ea0');
+    const { WR } = drawFurnitureBox(ctx, k, H, '#9a3a2a', '#7a2a20', '#c0503a');
+    xmBricks(ctx, WL, 0, H, '#8a3022');
+    xmBricks(ctx, WR, 0, H, '#6a2418');
+    // The opening with logs and a flickering fire.
+    const x0 = Math.round(WL.len * 0.24);
+    const x1 = Math.round(WL.len * 0.76);
+    wallArch(ctx, WL, x0 - 2, x1 + 2, 0, 19, '#e8dcc8');
+    wallArch(ctx, WL, x0, x1, 0, 17, '#2a1a1e');
+    wallRect(ctx, WL, x0 + 3, x1 - 3, 1, 3, '#6a4026');
+    wallRect(ctx, WL, x0 + 5, x1 - 5, 3, 4, '#8a5a32');
+    for (let x = x0 + 4, i = 0; x < x1 - 4; x += 2, i++) {
+      const fh = 4 + Math.round((Math.sin(t * 9 + i * 1.9) + 1) * 2.5) - Math.abs(x - (x0 + x1) / 2) / 4;
+      if (fh <= 0) continue;
+      wallRect(ctx, WL, x, x + 2, 3, 3 + fh, i % 2 ? '#ffb02a' : '#ff6a2a');
+      wallRect(ctx, WL, x, x + 1, 3, 3 + fh * 0.5, '#ffe07a');
     }
+    // The wooden mantel on top, with holly along its front.
+    const m = xmLift(boxCorners(sc, s.c - 0.08, s.r, s.w + 0.16, s.d + 0.14), H);
+    const { WL: ML } = drawFurnitureBox(ctx, m, 4, '#8a5a3c', '#e8b07a', '#a8704a');
+    for (let x = 1; x < ML.len - 1; x++) {
+      const p = wallPt(ML, x, 0);
+      px(ctx, Math.round(p.x), Math.round(p.y) - 1, 1, 2, x % 3 ? '#3f9f58' : '#2a6e40');
+      if (x % 7 === 3) px(ctx, Math.round(p.x), Math.round(p.y), 1, 1, '#ff4a5a');
+    }
+    // Her stocking, hung from the mantel once she has hung it.
     const full = xmStockingFull();
-    if (full || xmHungToday()) xmPut(ctx, full ? XM_SOCK_FULL : XM_SOCK, XM_PAL, x + 2 + 2 * scale, y + 4 + 2 * scale - (full ? 2 : 0));
+    if (full || xmHungToday()) {
+      const p = wallPt(ML, ML.len - 6, 0);
+      xmPut(ctx, full ? XM_SOCK_FULL : XM_SOCK, XM_PAL, p.x - 4, p.y - (full ? 2 : 0));
+    }
   }, o => xmStocking(o), { xmFireplace: true });
-  const p = tileCenter(sc, s.c, s.r);
-  sc.lamps.push({ x: p.x, y: o.y + h - 6, christmas: true });
+  sc.lamps.push({ x: fire.x, y: fire.y, christmas: true });
 }
 function xmStocking(o) {
   const x = xmState();
@@ -447,31 +500,30 @@ function xmCoins(key, coins) {
 
 // The Advent calendar: a little wooden house with 24 doors, one to open a day.
 const xmDoorsOpen = () => xmThis(xmState().advent).length;
+// The Advent calendar hangs on the left wall: a little house with 24 doors.
 function xmCalendar(sc, s) {
-  const w = 26;
-  const h = 34;
-  xmThing(sc, s, w, h, (ctx, x, y, t) => {
-    ctx.fillStyle = 'rgba(40,30,70,0.22)';
-    ctx.beginPath();
-    ctx.ellipse(x + w / 2, y + h - 1, 11, 2.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-    // Roof, board and feet.
-    for (let i = 0; i < 6; i++) px(ctx, x + 7 - i, y + 1 + i, 12 + 2 * i, 1, i % 2 ? '#c02a3a' : '#ff4a5a');
-    px(ctx, x + 1, y + 7, 24, 24, '#3a2a44');
-    px(ctx, x + 2, y + 8, 22, 22, '#8a5a2a');
-    px(ctx, x + 12, y - 1, 2, 2, '#ffd34d');
+  const k = boxCorners(sc, s.c, s.r, 1, s.d);
+  const W = wall(k.L, k.T);
+  const v0 = 14;
+  xmFurn(sc, s, 70, (ctx, t) => {
+    const x0 = 2;
+    const x1 = W.len - 2;
+    // Its roof, then the board.
+    for (let i = 0; i < 7; i++) wallRect(ctx, W, x0 - 1 + i * 1.2, x1 + 1 - i * 1.2, v0 + 34 + i, v0 + 35 + i, i % 2 ? '#c02a3a' : '#ff4a5a');
+    wallRect(ctx, W, (x0 + x1) / 2 - 1, (x0 + x1) / 2 + 1, v0 + 41, v0 + 43, '#ffd34d');
+    wallRect(ctx, W, x0, x1, v0, v0 + 34, '#3a2a44');
+    wallRect(ctx, W, x0 + 1, x1 - 1, v0 + 1, v0 + 33, '#8a5a2a');
     const open = xmDoorsOpen();
     const today = !xmState().advent.includes(xmDay()) && open < ADVENT_WORDS.length;
+    const cw = (x1 - x0 - 4) / 6;
     for (let i = 0; i < 24; i++) {
-      const dx = x + 3 + (i % 4) * 5;
-      const dy = y + 9 + Math.floor(i / 4) * 3.5;
+      const dx = x0 + 2 + (i % 6) * cw;
+      const dv = v0 + 27 - Math.floor(i / 6) * 7;
       const next = today && i === open;
-      const col = i < open ? '#3a2a44' : next && Math.sin(t * 6) > 0 ? '#fff6c0' : ['#ff4a5a', '#3f9f58', '#ffd34d', '#6fb7ff'][(i + Math.floor(i / 4)) % 4];
-      px(ctx, Math.round(dx), Math.round(dy), 4, 3, col);
-      if (i < open) px(ctx, Math.round(dx) + 1, Math.round(dy) + 1, 2, 1, '#ffd34d');
+      const col = i < open ? '#3a2a44' : next && Math.sin(t * 6) > 0 ? '#fff6c0' : ['#ff4a5a', '#3f9f58', '#ffd34d', '#6fb7ff'][(i + Math.floor(i / 6)) % 4];
+      wallRect(ctx, W, dx, dx + cw - 1, dv, dv + 5, col);
+      if (i < open) wallRect(ctx, W, dx + 1, dx + 2, dv + 2, dv + 3, '#ffd34d');
     }
-    px(ctx, x + 3, y + 30, 3, 2, '#5e3a1e');
-    px(ctx, x + 20, y + 30, 3, 2, '#5e3a1e');
   }, o => xmAdvent(o), { xmCalendar: true });
 }
 function xmAdvent(o) {
@@ -515,7 +567,7 @@ function christmasGround(ctx, sc, now) {
     }
   }
   const p = tileCenter(sc, at.c, at.r);
-  xmPut(ctx, XM_SLED, XM_PAL, p.x - 9, p.y - 6, 1);
+  xmPut(ctx, XM_SLED, XM_PAL, p.x - 13, p.y - 9, 1);
   sled.x = p.x;
   sled.y = p.y;
 }
