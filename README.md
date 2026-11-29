@@ -1211,6 +1211,8 @@ body text and bold buttons/headings. English learning text keeps Baloo 2,
 also bundled locally; mixed Korean/English labels use the same Korean
 fallback in the DOM and canvas. Both variable fonts and their OFL licenses
 are in `fonts/`, so the interface needs no external font service.
+Illustrated story paragraphs leave vertical space for the font's painted
+glyphs, avoiding unnecessary scrollbars on otherwise fitting text.
 
 Text in a box on the canvas (house and room signs, the bubbles over
 villagers, the library's shelf hints, the cave's speech bubbles, the 🎣

@@ -14,6 +14,7 @@ const root = path.join(__dirname, '..');
       page.on('pageerror', e => errors.push(e.message));
       await page.route(/^https?:/, route => route.abort());
       await page.goto(`file://${path.join(root, 'index.html')}?guest&language=${language}&edition=${edition}`, { waitUntil: 'domcontentloaded' });
+      await page.evaluate(() => document.fonts.ready);
       await page.evaluate(() => {
         ui.start.classList.add('hidden');
         Sound.say = () => {};
