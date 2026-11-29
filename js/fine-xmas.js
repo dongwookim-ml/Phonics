@@ -213,7 +213,6 @@ const FINE_PROPS = new Map([
   [XM_TREE, fxTree],
   [XM_GIFTS, fxGifts],
   [XM_CANE, fxCane],
-  [XM_SLED, fxSled],
   [XM_REINDEER, fxReindeer],
 ]);
 

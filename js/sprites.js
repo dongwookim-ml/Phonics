@@ -358,7 +358,12 @@ function makeTree(variant, k = 1) {
   px(ctx, tx - 2, Math.round(40 * k), tw + 4, 2, '#8a5a3c');
   const blobs = [[17, 15, 12], [10, 21, 8], [24, 21, 8], [17, 8, 8], [17, 24, 8]].map(([x, y, r]) => [x * k, y * k, r * k]);
   const inside = (x, y) => blobs.some(([bx, by, br]) => (x - bx) ** 2 + (y - by) ** 2 <= br * br);
-  for (let y = 0; y < 34 * k; y++) {
+  if (ART_D > 1) {
+    fineBlob(ctx, W, 34 * k, inside, pal, 17 * k, 14 * k, 12 * k, 11);
+    // Bark: a dark crack or two down the trunk.
+    px(ctx, tx + 1.5, Math.round(35 * k), 0.5, Math.round(3 * k), '#6b4228');
+    px(ctx, tx + 2.5, Math.round(38 * k), 0.5, Math.round(2 * k), '#6b4228');
+  } else for (let y = 0; y < 34 * k; y++) {
     for (let x = 0; x < W; x++) {
       if (!inside(x + 0.5, y + 0.5)) continue;
       const edge = !inside(x - 0.5, y + 0.5) || !inside(x + 1.5, y + 0.5) || !inside(x + 0.5, y - 0.5) || !inside(x + 0.5, y + 1.5);
@@ -397,7 +402,7 @@ function drawPath(ctx, ox, oy) {
 
 // Wooden gate post wrapped in vines, for the forest entrance.
 function makeGatePost() {
-  const cv = makeCanvas(14, 50);
+  const cv = pixelCanvas(14, 50);
   const ctx = cv.getContext('2d');
   ctx.fillStyle = 'rgba(40,30,60,0.18)';
   ctx.beginPath();
@@ -463,7 +468,7 @@ function drawWallDoor(ctx, W, x, color) {
 }
 
 function makeLamp() {
-  const cv = makeCanvas(12, 34);
+  const cv = pixelCanvas(12, 34);
   const ctx = cv.getContext('2d');
   ctx.fillStyle = 'rgba(40,30,60,0.18)';
   ctx.beginPath();
@@ -524,7 +529,8 @@ function plantShadow(ctx, cx, cy, rx) {
 }
 
 // Shades a filled shape: `inside(x, y)` decides the pixels, light from top-left.
-function shadeBlob(ctx, W, H, inside, pal, cx, cy, R, salt) {
+function shadeBlob(ctx, W, H, inside, pal, cx, cy, R, salt, leafy = true) {
+  if (densityOf(ctx) > 1) return fineBlob(ctx, W, H, inside, pal, cx, cy, R, salt, leafy);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     if (!inside(x + 0.5, y + 0.5)) continue;
     const edge = !inside(x - 0.5, y + 0.5) || !inside(x + 1.5, y + 0.5) || !inside(x + 0.5, y - 0.5) || !inside(x + 0.5, y + 1.5);
@@ -535,6 +541,44 @@ function shadeBlob(ctx, W, H, inside, pal, cx, cy, R, salt) {
     else if (l < -0.35) col = pal.dark;
     if (pal.sparks && hash(x, y, salt + 1) < pal.sparks) col = pal.spark;
     px(ctx, x, y, 1, 1, col);
+  }
+}
+
+// The same blob on a dense canvas, in half pixels: a thin outline, and
+// (when `leafy`) the light falling over little round clumps of leaves,
+// each lit on its upper left and shaded on its lower right, so a tree
+// reads as leaves rather than a smooth ball.
+function fineBlob(ctx, W, H, inside, pal, cx, cy, R, salt, leafy = true) {
+  const q = 0.5;
+  const C = 4.4; // clump size, world pixels
+  for (let y = 0; y < H; y += q) for (let x = 0; x < W; x += q) {
+    const mx = x + q / 2;
+    const my = y + q / 2;
+    if (!inside(mx, my)) continue;
+    const edge = !inside(mx - q, my) || !inside(mx + q, my) || !inside(mx, my - q) || !inside(mx, my + q);
+    if (edge) { px(ctx, x, y, q, q, pal.line); continue; }
+    let l = (-(mx - cx) * 0.6 - (my - cy) * 0.8) / R;
+    if (leafy) {
+      // Clumps on a staggered grid, jittered a little.
+      const row = Math.floor(my / C);
+      const off = (row % 2) * C / 2;
+      const col = Math.floor((mx + off) / C);
+      const ux = (mx + off) - (col + 0.5) * C + (hash(col, row, salt + 5) - 0.5) * 1.6;
+      const uy = my - (row + 0.5) * C + (hash(col, row, salt + 6) - 0.5) * 1.2;
+      const r = C * 0.62;
+      const r2 = (ux * ux + uy * uy) / (r * r);
+      // A round clump: lit toward the top left, the space round it shaded.
+      if (r2 <= 1) l += 0.12 - (ux + uy) / r * 0.28;
+      else l -= 0.32;
+    }
+    l += (hash(Math.floor(mx * 2), Math.floor(my * 2), salt) - 0.5) * 0.18;
+    let colr = pal.mid;
+    if (l > 0.5) colr = pal.light;
+    else if (l > 0.3 && leafy) colr = mix(pal.mid, pal.light, 0.5);
+    else if (l < -0.45) colr = pal.dark;
+    else if (l < -0.2 && leafy) colr = mix(pal.mid, pal.dark, 0.5);
+    if (pal.sparks && hash(Math.floor(mx * 2), Math.floor(my * 2), salt + 1) < pal.sparks * 0.6) colr = pal.spark;
+    px(ctx, x, y, q, q, colr);
   }
 }
 
@@ -584,7 +628,7 @@ function makeBirch() {
 function makePalm() {
   const W = 40;
   const H = 52;
-  const cv = makeCanvas(W, H);
+  const cv = pixelCanvas(W, H);
   const ctx = cv.getContext('2d');
   plantShadow(ctx, 20, 48, 9);
   for (let i = 0; i < 32; i++) {
@@ -631,7 +675,7 @@ function makeBush(cols, dots, hearts) {
 function makeFlowerClump(cols) {
   const W = 26;
   const H = 26;
-  const cv = makeCanvas(W, H);
+  const cv = pixelCanvas(W, H);
   const ctx = cv.getContext('2d');
   plantShadow(ctx, 13, 21, 9);
   const stems = [[6, 13], [10, 9], [13, 14], [16, 8], [20, 12], [9, 15], [18, 15]];
@@ -651,7 +695,7 @@ function makeFlowerClump(cols) {
 function makeLollipopTree() {
   const W = 30;
   const H = 46;
-  const cv = makeCanvas(W, H);
+  const cv = pixelCanvas(W, H);
   const ctx = cv.getContext('2d');
   plantShadow(ctx, 15, 42, 8);
   for (let y = 22; y < 42; y++) px(ctx, 14, y, 3, 1, (y >> 1) % 2 ? '#ff6f8a' : '#ffffff');
@@ -3288,7 +3332,7 @@ function unicornSprite(key, frame) {
     const x0 = 3 + Math.round(Math.sin(y / 2.2) * 1.5);
     rect(x0, Y + 10 + y, 4 - (y > 8 ? 1 : 0), 1, col);
   }
-  const cv = makeCanvas(W, H);
+  const cv = pixelCanvas(W, H);
   const ctx = cv.getContext('2d');
   // Outline: ink wherever an empty pixel touches the unicorn.
   const ink = '#4a2c4f';
@@ -3585,7 +3629,7 @@ function monsterSprite(key, frame) {
   m.rows.forEach((row, j) => {
     for (let i = 0; i < bw; i++) if (pal[row[i]]) grid[y0 + j][x0 + i] = pal[row[i]];
   });
-  const cv = makeCanvas(W, H);
+  const cv = pixelCanvas(W, H);
   const ctx = cv.getContext('2d');
   const ink = '#4a2c4f';
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -3690,7 +3734,7 @@ function drawStalagmite(ctx, cx, cy) {
 
 // Torch on a pole with a happy orange flame.
 function makeTorch() {
-  const cv = makeCanvas(12, 34);
+  const cv = pixelCanvas(12, 34);
   const ctx = cv.getContext('2d');
   ctx.fillStyle = 'rgba(30,20,70,0.22)';
   ctx.beginPath();
@@ -3797,7 +3841,7 @@ function fairySprite(key, frame) {
   set(6, 9, '#ffe3d0');
   set(8, 9, '#ffe3d0');
   set(7, 0, '#ffe066');
-  const cv = makeCanvas(W, H);
+  const cv = pixelCanvas(W, H);
   const ctx = cv.getContext('2d');
   const near = (grid, x, y, test) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => grid[y + dy] && test(grid[y + dy][x + dx]));
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {

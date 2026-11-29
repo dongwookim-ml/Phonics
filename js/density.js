@@ -70,6 +70,13 @@ if (typeof CanvasRenderingContext2D !== 'undefined') (() => {
   // A dense canvas is drawn at its world size; a source rectangle is in
   // world pixels.
   P.drawImage = function (img, ...a) {
+    // A picture drawn in whole world pixels (pixelCanvas) is drawn by its
+    // doubled copy (finePixels in js/fine-hero.js), made the first time.
+    // (Onto another whole-pixel canvas it is drawn as it is.)
+    if (img && img._pix && ART_D === 2 && k(this) > 1 && typeof finePixels === 'function') {
+      if (!img._fine) img._fine = finePixels(img);
+      img = img._fine;
+    }
     const s = img && img._d;
     if (!s) return draw.call(this, img, ...a);
     if (a.length === 2) return draw.call(this, img, a[0], a[1], img.width, img.height);

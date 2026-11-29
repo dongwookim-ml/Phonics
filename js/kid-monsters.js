@@ -769,7 +769,7 @@ function kidPaint(art, frame) {
   const at = (x, y) => (rows[y - 1] || '')[x - 1] || '.';
   const coloured = (x, y) => { const ch = at(x, y); return ch !== '.' && ch !== 'o'; };
   // A pixel of room all round for the outline.
-  const cv = makeCanvas(rows[0].length + 2, rows.length + 2);
+  const cv = pixelCanvas(rows[0].length + 2, rows.length + 2);
   const ctx = cv.getContext('2d');
   for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) {
     const ch = at(x, y);

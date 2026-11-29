@@ -121,7 +121,7 @@ function droneGrid(W, H, paint) {
     }
   };
   paint(g);
-  const cv = makeCanvas(W, H);
+  const cv = pixelCanvas(W, H);
   const ctx = cv.getContext('2d');
   const near = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => body[y + dy] && body[y + dy][x + dx]);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {

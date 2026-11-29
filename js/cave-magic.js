@@ -302,7 +302,7 @@ function magicBitmap(shape, pal) {
   const key = `${shape}|${pal.o}|${pal.b}`;
   if (!magicBitmapCache[key]) {
     const rows = MAGIC_SHAPES[shape];
-    const cv = makeCanvas(rows[0].length, rows.length);
+    const cv = pixelCanvas(rows[0].length, rows.length);
     drawBitmap(cv.getContext('2d'), rows, pal, 0, 0);
     magicBitmapCache[key] = cv;
   }

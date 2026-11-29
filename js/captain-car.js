@@ -887,7 +887,7 @@ function drawTrafficLight(ctx, cx, cy, t, offset = 0) {
 
 // An orange traffic cone.
 function makeCone() {
-  const cv = makeCanvas(10, 14);
+  const cv = pixelCanvas(10, 14);
   const ctx = cv.getContext('2d');
   px(ctx, 0, 11, 10, 2, '#e05a2a');
   px(ctx, 0, 12, 10, 1, '#b8401a');
@@ -901,7 +901,7 @@ function makeCone() {
 
 // A stack of tyres.
 function makeTyres(n = 3) {
-  const cv = makeCanvas(14, 6 + n * 4);
+  const cv = pixelCanvas(14, 6 + n * 4);
   const ctx = cv.getContext('2d');
   ctx.fillStyle = 'rgba(40,30,70,0.18)';
   ctx.beginPath();
@@ -920,7 +920,7 @@ function makeTyres(n = 3) {
 
 // An oil drum.
 function makeDrum(col) {
-  const cv = makeCanvas(10, 16);
+  const cv = pixelCanvas(10, 16);
   const ctx = cv.getContext('2d');
   px(ctx, 0, 2, 10, 13, CAR_INK);
   px(ctx, 1, 2, 8, 12, col);

@@ -770,7 +770,7 @@ function rtProp(kind) {
   const make = {
     // Solar panel on a post, tilted to the sun.
     solar: () => {
-      const cv = makeCanvas(32, 34);
+      const cv = pixelCanvas(32, 34);
       const ctx = cv.getContext('2d');
       plantShadow(ctx, 16, 30, 10);
       px(ctx, 15, 16, 3, 14, '#8a94a8');
@@ -783,7 +783,7 @@ function rtProp(kind) {
     },
     // White wind turbine.
     turbine: () => {
-      const cv = makeCanvas(36, 70);
+      const cv = pixelCanvas(36, 70);
       const ctx = cv.getContext('2d');
       plantShadow(ctx, 18, 66, 7);
       for (let y = 18; y < 66; y++) {
@@ -805,7 +805,7 @@ function rtProp(kind) {
     },
     // A dish aerial on a little box.
     dish: () => {
-      const cv = makeCanvas(32, 40);
+      const cv = pixelCanvas(32, 40);
       const ctx = cv.getContext('2d');
       plantShadow(ctx, 16, 35, 9);
       drawFurnitureBox(ctx, rtBox(16, 34, 7), 8, '#dfe6f2', '#f4f8ff', '#b8c2d4');
@@ -814,7 +814,7 @@ function rtProp(kind) {
     },
     // A yellow cog standing in a flower bed.
     gear: () => {
-      const cv = makeCanvas(36, 40);
+      const cv = pixelCanvas(36, 40);
       const ctx = cv.getContext('2d');
       plantShadow(ctx, 18, 34, 12);
       drawFurnitureBox(ctx, rtBox(18, 33, 12), 4, '#a8704a', '#7fcf6a', '#8a5a3c');
@@ -824,7 +824,7 @@ function rtProp(kind) {
     },
     // Two stacked crates of spare parts.
     crates: () => {
-      const cv = makeCanvas(34, 40);
+      const cv = pixelCanvas(34, 40);
       const ctx = cv.getContext('2d');
       plantShadow(ctx, 17, 34, 12);
       for (const [x, y, s, col] of [[17, 33, 11, '#ffb347'], [16, 21, 8, '#6fa8ff']]) {
@@ -840,7 +840,7 @@ function rtProp(kind) {
     },
     // A pair of traffic cones.
     cones: () => {
-      const cv = makeCanvas(30, 24);
+      const cv = pixelCanvas(30, 24);
       const ctx = cv.getContext('2d');
       plantShadow(ctx, 15, 20, 11);
       for (const [x, y, h] of [[9, 19, 14], [20, 21, 12]]) {
@@ -856,7 +856,7 @@ function rtProp(kind) {
     },
     // A stack of old tyres with a flower growing out of the top.
     tires: () => {
-      const cv = makeCanvas(30, 34);
+      const cv = pixelCanvas(30, 34);
       const ctx = cv.getContext('2d');
       plantShadow(ctx, 15, 30, 11);
       for (let i = 0; i < 3; i++) {
@@ -877,7 +877,7 @@ function rtProp(kind) {
     },
     // Street lamp with a round glowing bulb.
     lamp: () => {
-      const cv = makeCanvas(14, 36);
+      const cv = pixelCanvas(14, 36);
       const ctx = cv.getContext('2d');
       plantShadow(ctx, 7, 33, 5);
       px(ctx, 6, 9, 2, 24, '#7d889c');
@@ -894,7 +894,7 @@ function rtProp(kind) {
     },
     // Gate pylon: a blue post with warning stripes and a glowing orb.
     post: () => {
-      const cv = makeCanvas(16, 52);
+      const cv = pixelCanvas(16, 52);
       const ctx = cv.getContext('2d');
       plantShadow(ctx, 8, 49, 6);
       px(ctx, 4, 10, 8, 39, '#5a8af0');

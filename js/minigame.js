@@ -697,7 +697,7 @@ function miniFishSprite(color, frame) {
     if (x >= 15 && x <= 21 && y >= 0 && y <= 2 && y >= 2 - (x - 14) / 2.2) return 'fin';
     return null;
   };
-  const cv = makeCanvas(W, H);
+  const cv = pixelCanvas(W, H);
   const g = cv.getContext('2d');
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const k = kind(x, y);
@@ -725,7 +725,7 @@ function miniBoxSprite() {
   if (miniBoxCanvas) return miniBoxCanvas;
   const W = 26;
   const H = 20;
-  const cv = makeCanvas(W, H);
+  const cv = pixelCanvas(W, H);
   const g = cv.getContext('2d');
   px(g, 0, 0, W, H, '#3a3550');
   px(g, 1, 1, W - 2, H - 2, '#d8a060');

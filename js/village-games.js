@@ -91,7 +91,7 @@ function vgSprite(W, H, paint, grey) {
     if (x >= 0 && y >= 0 && x < W && y < H) grid[y][x] = grey ? vgGrey(c) : c;
   };
   paint(set);
-  const cv = makeCanvas(W, H);
+  const cv = pixelCanvas(W, H);
   const g = cv.getContext('2d');
   const ink = grey ? vgGrey(VG_INK) : VG_INK;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {

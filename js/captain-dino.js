@@ -140,7 +140,7 @@ function dinoFolkSprite(kind, frame) {
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     if (out[y][x]) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
   }
-  const cv = makeCanvas(x1 - x0 + 1, y1 - y0 + 1);
+  const cv = pixelCanvas(x1 - x0 + 1, y1 - y0 + 1);
   const ctx = cv.getContext('2d');
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (out[y][x]) px(ctx, x - x0, y - y0, 1, 1, out[y][x]);
   const sprite = { canvas: cv, ax: 22 - x0, ay: FY - y0 };
@@ -594,7 +594,7 @@ function drawVillainCaveMouth(ctx, cx, cy) {
 function makeCycad() {
   const W = 46;
   const H = 54;
-  const cv = makeCanvas(W, H);
+  const cv = pixelCanvas(W, H);
   const ctx = cv.getContext('2d');
   const cx = 23;
   plantShadow(ctx, cx, 49, 10);
@@ -631,7 +631,7 @@ function makeCycad() {
 function makeFernClump() {
   const W = 30;
   const H = 24;
-  const cv = makeCanvas(W, H);
+  const cv = pixelCanvas(W, H);
   const ctx = cv.getContext('2d');
   plantShadow(ctx, 15, 20, 11);
   for (const [ang, len] of [[-2.8, 13], [-0.35, 13], [-2.2, 11], [-0.9, 11], [-1.55, 10]]) {
@@ -658,7 +658,7 @@ function makeBoulder() {
   const pal = { dark: '#9a8a7a', mid: '#bcae9c', light: '#e0d6c8', line: '#6a5a4c', spark: '#7fcf58', sparks: 0.05 };
   const blobs = [[13, 12, 8], [7, 15, 5], [19, 15, 5]];
   const inside = (x, y) => blobs.some(([bx, by, br]) => (x - bx) ** 2 + ((y - by) * 1.2) ** 2 <= br * br) && y < 19;
-  shadeBlob(ctx, W, H, inside, pal, 13, 11, 9, 21);
+  shadeBlob(ctx, W, H, inside, pal, 13, 11, 9, 21, false);
   return { canvas: cv, ax: 13, ay: 18 };
 }
 

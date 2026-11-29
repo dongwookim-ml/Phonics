@@ -11,7 +11,7 @@ const TOWN_MARKET = {
 const townProductCache = {};
 function townProduct(kind) {
   if (townProductCache[kind]) return townProductCache[kind];
-  const cv = makeCanvas(34, 34), g = cv.getContext('2d');
+  const cv = pixelCanvas(34, 34), g = cv.getContext('2d');
   const ink = '#674761';
   if (kind === 'salon') {
     g.lineWidth = 3; g.strokeStyle = ink;

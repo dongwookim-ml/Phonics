@@ -138,3 +138,43 @@ function finePerson(cv, face, faceRows) {
   if (face && face.h) fineHair(g, face.h);
   return g.sprite();
 }
+
+// A canvas of w x h world pixels for art drawn in whole world pixels: it
+// stays one pixel to a world pixel (its alpha map, getImageData and so on
+// read it as drawn), but wherever it is drawn its doubled copy is used
+// (js/density.js): Scale2x, with its outline thinned to one cell.
+function pixelCanvas(w, h) {
+  const cv = makeCanvas(w, h, 1);
+  cv._pix = true;
+  return cv;
+}
+
+// The darkest colour that most often borders the empty space: the outline.
+function inkOf(cells, w, h) {
+  const count = new Map();
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const c = cells[y * w + x];
+      if (!c) continue;
+      const edge = x === 0 || y === 0 || x === w - 1 || y === h - 1 || !cells[y * w + x - 1] || !cells[y * w + x + 1] || !cells[(y - 1) * w + x] || !cells[(y + 1) * w + x];
+      if (edge) count.set(c, (count.get(c) || 0) + 1);
+    }
+  }
+  let best = null;
+  let most = 0;
+  for (const [c, n] of count) {
+    const [r, g, b, a] = fineRGB(c);
+    if (a < 250 || r * 0.3 + g * 0.59 + b * 0.11 > 95) continue;
+    if (n > most) { most = n; best = c; }
+  }
+  return best;
+}
+
+// The doubled copy of a pixelCanvas.
+function finePixels(cv) {
+  const cells = fineCells(cv);
+  const g = scale2x(cells, cv.width, cv.height);
+  const ink = inkOf(cells, cv.width, cv.height);
+  if (ink) thinInk(g, new Set([ink]));
+  return g.sprite();
+}

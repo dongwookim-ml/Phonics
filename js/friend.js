@@ -69,7 +69,7 @@ function friendSprite(key, frame, stage = friendStage(key)) {
   const pal = { y: '#ffd34d', Y: '#e0a52a', p: '#ff6fa8', m: '#9aa4b8', l: frame ? '#ff8fb0' : '#fff27a' };
   const ink = isCaptain() ? '#33304f' : '#4a2c4f';
   const W = base.canvas.width;
-  const cv = makeCanvas(W, base.canvas.height + 3);
+  const cv = pixelCanvas(W, base.canvas.height + 3);
   const ctx = cv.getContext('2d');
   ctx.drawImage(base.canvas, 0, 3);
   const x0 = base.ax - 2;

@@ -868,7 +868,7 @@ const caveBitmapCache = {};
 function caveBitmap(key) {
   if (!caveBitmapCache[key]) {
     const b = CAVE_BITMAPS[key];
-    const cv = makeCanvas(Math.max(...b.rows.map(r => r.length)), b.rows.length);
+    const cv = pixelCanvas(Math.max(...b.rows.map(r => r.length)), b.rows.length);
     drawBitmap(cv.getContext('2d'), b.rows, b.pal, 0, 0);
     caveBitmapCache[key] = cv;
   }
