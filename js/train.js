@@ -60,6 +60,15 @@ function trainBox(ctx, sc, c0, r0, w, d, h, col, top) {
   fillPoly(ctx, [a, b, up(b), up(a)], shade(col, -10));
   fillPoly(ctx, [b, e, up(e), up(b)], shade(col, -28));
   fillPoly(ctx, [up(a), up(b), up(e), up(f)], top || mix(col, '#ffffff', 0.25));
+  if (ART_D > 1 && h >= 4) {
+    // Half-pixel edges: a lit rim round the top, a dark seam at the foot.
+    const rim = shade(top || mix(col, '#ffffff', 0.25), 16);
+    const seg = (P, Q, dy, colr) => fillPoly(ctx, [{ x: P.x, y: P.y + dy }, { x: Q.x, y: Q.y + dy }, { x: Q.x, y: Q.y + dy + 0.5 }, { x: P.x, y: P.y + dy + 0.5 }], colr);
+    seg(up(a), up(b), 0, rim);
+    seg(up(b), up(e), 0, rim);
+    seg(a, b, -0.5, shade(col, -34));
+    seg(b, e, -0.5, shade(col, -48));
+  }
   return { a, b, e, f, up };
 }
 
@@ -127,6 +136,15 @@ function drawParkedTrain(ctx, sc, c, r, t, look) {
 // The station house: brick walls, a red roof, a big door and a clock.
 function drawStation(ctx, sc, S, look) {
   const base = trainBox(ctx, sc, S.c, S.r, S.w, S.d, 30, look.wall);
+  if (ART_D > 1) {
+    // Faint brick courses on the front wall.
+    const W = wall(base.a, base.b);
+    wallTex(ctx, W, 0, W.len, 0, 30, (u, v) => {
+      const row = Math.floor(v / 3);
+      const bu = ((u + (row % 2) * 4) % 8 + 8) % 8;
+      return v - row * 3 < 0.5 || bu < 0.5 ? shade(look.wall, -14) : null;
+    });
+  }
   // Door in the middle of the near-left wall, windows either side.
   const along = (s, dy) => ({ x: base.a.x + (base.b.x - base.a.x) * s, y: base.a.y + (base.b.y - base.a.y) * s - dy });
   const quad = (s0, s1, y0, y1, col) => fillPoly(ctx, [along(s0, y0), along(s1, y0), along(s1, y1), along(s0, y1)], col);
