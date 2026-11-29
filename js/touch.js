@@ -143,7 +143,7 @@ function touchMove(thing, now) {
 function drawTouchShows(now) {
   const s = state.scale;
   const ctx = sctx;
-  const font = '"Baloo 2", "Trebuchet MS", sans-serif';
+  const font = LABEL_FONT;
   for (let i = touchShows.length - 1; i >= 0; i--) {
     const w = touchShows[i];
     const k = Math.max(0.01, (now - w.t0) / (w.pop ? 1100 : 1600));

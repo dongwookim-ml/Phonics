@@ -631,6 +631,19 @@ function xmTownTree(sc) {
 
 // The big tree, drawn every frame (its lights twinkle and its star pulses).
 const XM_TIERS = [[-12, 36, 30], [-32, 31, 28], [-52, 25, 25], [-70, 19, 22], [-86, 13, 20], [-100, 8, 16]]; // [base y, half width, height]
+const xmFirLayers = new Map();
+function xmFirLayer(half, height) {
+  const key = `${half}:${height}`;
+  if (xmFirLayers.has(key)) return xmFirLayers.get(key);
+  const skirt = half * 0.18;
+  const cv = makeCanvas(half * 2 + 4, Math.ceil(height + skirt + 3));
+  const g = new Grid(cv.width * ART_D, cv.height * ART_D);
+  fxFirTier(g, (half + 2) * ART_D, ART_D, (height + 1) * ART_D, half * ART_D, skirt * ART_D, 2 * ART_D, true);
+  g.outline('#284b3c').draw(cv.getContext('2d'), 0, 0);
+  xmFirLayers.set(key, cv);
+  return cv;
+}
+
 function xmBigTree(ctx, cx, cy, t) {
   ctx.fillStyle = 'rgba(40,30,70,0.18)';
   ctx.beginPath();
@@ -641,22 +654,11 @@ function xmBigTree(ctx, cx, cy, t) {
   let n = 0;
   for (const [by, hw, h] of XM_TIERS) {
     const y0 = cy + by;
-    const tip = { x: cx, y: y0 - h };
-    fillPoly(ctx, [{ x: cx - hw, y: y0 }, tip, { x: cx + hw, y: y0 }], (x, y) => (x < cx - hw * 0.3 ? '#2a7a44' : x < cx + hw * 0.2 ? '#3f9f58' : '#57b866'));
-    // The outline on its two sides and snow along its scalloped edge.
-    for (let i = 0; i <= h; i++) {
-      const w = (hw * i) / h;
-      px(ctx, Math.round(cx - w) - 1, y0 - h + i, 1, 1, '#1e4a2e');
-      px(ctx, Math.round(cx + w), y0 - h + i, 1, 1, '#1e4a2e');
-    }
-    for (let x = cx - hw; x < cx + hw; x++) {
-      const k = Math.abs(((x - cx) % 6 + 6) % 6 - 3);
-      px(ctx, x, y0 - 2 + Math.round(k / 2), 1, 2, k < 2 ? '#ffffff' : '#dce8f8');
-      px(ctx, x, y0 + Math.round(k / 2), 1, 1, '#1e4a2e');
-    }
+    const layer = xmFirLayer(hw, h);
+    ctx.drawImage(layer, cx - hw - 2, y0 - h - 1);
     // A gold garland across it.
     for (let x = -hw + 4; x < hw - 4; x++) {
-      const y = y0 - h * 0.45 + (x / hw) * 5 + Math.sin(x / 3) * 0.6;
+      const y = y0 - h * 0.5 + Math.sqrt(Math.max(0, 1 - (x / hw) ** 2)) * hw * 0.16;
       if (Math.abs(x) < hw * (1 - (y0 - y) / h) - 1) px(ctx, cx + x, Math.round(y), 1, 1, x % 2 ? '#ffd34d' : '#e0a52a');
     }
     // Baubles and lights.

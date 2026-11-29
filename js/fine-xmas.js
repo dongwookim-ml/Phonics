@@ -108,27 +108,65 @@ function fxSnowman(g, x0, y0, W, H) {
   g.line(cx + 4.4 * u, y0 + 10 * u, cx + 5.6 * u, y0 + 7.6 * u, '#7a4a22');
 }
 
+// A conical branch tier with an elliptical skirt. The front bows down
+// toward the viewer, with a dark underside and light across its round face.
+function fxFirTier(g, cx, tip, base, radius, skirt, unit, snow = false) {
+  const shades = ['#25563f', '#326d4c', '#42855a', '#559b68', '#71ad79'];
+  for (let x = Math.floor(cx - radius); x <= Math.ceil(cx + radius); x++) {
+    const nx = (x + 0.5 - cx) / radius;
+    if (Math.abs(nx) > 1) continue;
+    const curve = Math.sqrt(1 - nx * nx);
+    const top = tip + (base - tip) * Math.abs(nx);
+    const bottom = base + skirt * curve;
+    for (let y = Math.ceil(top); y < bottom; y++) {
+      const width = Math.max(unit, radius * Math.min(1, (y - tip) / (base - tip)));
+      const side = Math.max(-1, Math.min(1, (x + 0.5 - cx) / width));
+      const light = Math.sqrt(Math.max(0, 1 - side * side)) * 2 - side * 1.6;
+      let col = shades[Math.max(0, Math.min(4, Math.round(light + 1)))];
+      if (y > bottom - unit * 0.65) col = '#234f3c';
+      else if (snow && y > bottom - unit * 1.15) col = nx < 0.3 ? '#f3f4e7' : '#c6d8dc';
+      else if (Math.floor((y - tip) / unit + nx * 2) % 4 === 0) col = shade(col, -8);
+      g.px(x, y, col);
+    }
+  }
+}
+
 function fxTree(g, x0, y0, W, H) {
   const u = W / 13;
   const cx = x0 + W / 2;
-  const green = (x, y) => {
-    const t = (x + 0.5 - cx) / (W / 2);
-    return t < -0.3 ? '#5cc070' : t < 0.35 ? '#3f9f58' : '#2a6e40';
-  };
-  g.rect(cx - 1 * u, y0 + 13.5 * u, 2 * u, 2.5 * u, '#7a4a22');
-  for (const [top, bot, half] of [[3, 7.5, 3], [5.5, 10.5, 4.6], [8, 13.6, 6.3]]) {
-    g.poly([[cx, y0 + top * u], [cx + half * u, y0 + bot * u], [cx - half * u, y0 + bot * u]], green);
-    // Snow along the bottom of each tier.
-    for (let x = -half + 0.5; x < half; x += 1) g.px(cx + x * u, y0 + bot * u - 0.5 - ((x * 7) % 2 ? 0 : 1), '#f4f8ff');
+  // A round pot, its lip and the trunk under the lowest branches.
+  g.disc(cx, y0 + 16.1 * u, 2 * u, 0.6 * u, '#98664c');
+  g.rect(cx - 2 * u, y0 + 14.8 * u, 4 * u, 1.3 * u,
+    (x) => x < cx - 0.5 * u ? '#c29169' : x < cx + u ? '#b07d58' : '#875b43');
+  g.disc(cx, y0 + 14.8 * u, 2.2 * u, 0.65 * u, '#d9b082');
+  g.disc(cx, y0 + 14.8 * u, 1.7 * u, 0.4 * u, '#65513b');
+  g.rect(cx - 0.6 * u, y0 + 12.8 * u, 1.2 * u, 2.1 * u, '#a77d4e');
+  // Back-to-front tiers: a smaller tier overlaps the rounded one below.
+  for (const [top, bot, half, rim] of [[7.5, 12.6, 6.2, 1.3], [5, 9.5, 4.7, 1.05], [3.1, 6.7, 3.1, 0.8]]) {
+    fxFirTier(g, cx, y0 + top * u, y0 + bot * u, half * u, rim * u, u);
+    // A curved gold thread wraps around the front, rather than crossing
+    // the tree as a straight stripe.
+    const rx = half * u * 0.69;
+    let last;
+    for (let dx = -rx; dx <= rx; dx++) {
+      const yy = y0 + (bot - 1) * u + Math.sqrt(Math.max(0, 1 - (dx / rx) ** 2)) * rim * u * 0.7;
+      if (last) g.line(last[0], last[1], cx + dx, yy, dx < 0 ? '#dfc682' : '#bb9b5f');
+      last = [cx + dx, yy];
+    }
   }
   // Baubles and a garland.
   const balls = [[-1.2, 6.6, '#ff4a5a'], [1.6, 8.6, '#ffd34d'], [-2.4, 10.4, '#5aa6f0'], [2.6, 11.8, '#ff4a5a'], [-0.2, 12.2, '#ff9ab8'], [0.4, 9.6, '#5aa6f0']];
-  for (const [bx, by, col] of balls) { g.disc(cx + bx * u, y0 + by * u, 0.7 * u, 0.7 * u, col); g.px(cx + bx * u - 0.3 * u, y0 + by * u - 0.3 * u, '#ffffff'); }
+  for (const [bx, by, col] of balls) {
+    g.disc(cx + bx * u + 0.2 * u, y0 + by * u + 0.2 * u, 0.75 * u, 0.75 * u, '#234f3c');
+    g.disc(cx + bx * u, y0 + by * u, 0.65 * u, 0.65 * u, fxRound(col, cx + bx * u, y0 + by * u, u, 25));
+    g.disc(cx + (bx - 0.2) * u, y0 + (by - 0.2) * u, 0.18 * u, 0.18 * u, '#fff7da');
+  }
   // The star.
   const sy = y0 + 1.7 * u;
   g.poly([[cx, sy - 1.6 * u], [cx + 0.5 * u, sy - 0.4 * u], [cx + 1.7 * u, sy - 0.3 * u], [cx + 0.7 * u, sy + 0.5 * u], [cx + 1.1 * u, sy + 1.7 * u],
     [cx, sy + 1 * u], [cx - 1.1 * u, sy + 1.7 * u], [cx - 0.7 * u, sy + 0.5 * u], [cx - 1.7 * u, sy - 0.3 * u], [cx - 0.5 * u, sy - 0.4 * u]], '#ffd34d');
-  g.px(cx, sy, '#fff6c0');
+  g.poly([[cx, sy - 1.6 * u], [cx, sy], [cx - 1.7 * u, sy - 0.3 * u], [cx - 0.5 * u, sy - 0.4 * u]], '#fff0b0');
+  g.poly([[cx, sy], [cx + 1.7 * u, sy - 0.3 * u], [cx + 0.7 * u, sy + 0.5 * u], [cx + 1.1 * u, sy + 1.7 * u]], '#c59643');
 }
 
 function fxGifts(g, x0, y0, W, H) {

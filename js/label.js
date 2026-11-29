@@ -13,7 +13,7 @@
 // are scanned, so the box follows what the browser actually draws. The text
 // is then always drawn left-aligned from that same measured start.
 
-const LABEL_FONT = '"Baloo 2", "Trebuchet MS", sans-serif';
+const LABEL_FONT = '"Baloo 2", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
 const LABEL_REF = 48;
 const labelInkCache = new Map();
 

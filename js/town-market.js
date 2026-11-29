@@ -11,28 +11,65 @@ const TOWN_MARKET = {
 const townProductCache = {};
 function townProduct(kind) {
   if (townProductCache[kind]) return townProductCache[kind];
-  const cv = pixelCanvas(34, 34), g = cv.getContext('2d');
-  const ink = '#674761';
+  // Paint at the native art density: no antialiased curves or upscaled
+  // low-resolution icon. Every edge is an opaque pixel on the same grid.
+  const d = ART_D, g = new Grid(34 * d, 34 * d), ink = '#493b52';
+  const rect = (x,y,w,h,c) => g.rect(x*d,y*d,w*d,h*d,c);
+  const disc = (x,y,rx,ry,c) => g.disc(x*d,y*d,rx*d,ry*d,c);
+  const poly = (p,c) => g.poly(p.map(([x,y])=>[x*d,y*d]),c);
+  const line = (x,y,u,v,c,w=1) => g.line(x*d,y*d,u*d,v*d,c,w*d);
   if (kind === 'salon') {
-    g.lineWidth = 3; g.strokeStyle = ink;
-    for (const x of [9, 25]) { g.beginPath(); g.ellipse(x, 24, 5, 6, 0, 0, Math.PI * 2); g.stroke(); }
-    g.strokeStyle = '#e5edf7'; g.lineWidth = 5;
-    g.beginPath(); g.moveTo(12, 20); g.lineTo(26, 3); g.moveTo(22, 20); g.lineTo(8, 3); g.stroke();
-    g.strokeStyle = '#7f7396'; g.lineWidth = 1;
-    g.beginPath(); g.moveTo(12, 20); g.lineTo(26, 3); g.moveTo(22, 20); g.lineTo(8, 3); g.stroke();
-    px(g, 15, 15, 4, 4, '#ffd370');
+    // Steel blades with dark edges, pink loop handles and a brass pivot.
+    poly([[6,2],[9,3],[23,20],[20,23],[6,5]],ink);
+    poly([[7.5,4],[9,4.5],[21,20],[20,21]],'#b7c8d9');
+    line(8,4.5,19.5,18.5,'#f6ffff',1.5);
+    poly([[28,2],[28,5],[14,23],[11,20],[25,3]],ink);
+    poly([[26.5,4],[25,4.5],[13,20],[14,21]],'#8b9fb8');
+    line(26,4.5,14,19.5,'#effbff',1.5);
+    for(const x of [9,25]) {
+      disc(x,25,6,7.5,ink);
+      disc(x-.5,24.5,4.5,6,'#c8588c');
+      disc(x-1,23.5,3.5,4.5,'#f3a3c1');
+      disc(x,25,2.5,4,ink);
+      disc(x,24.5,1.5,3,'#fff8ec');
+      rect(x-3,21,1,3,'#ffe1ee');
+    }
+    disc(17,17.5,3,3,ink);
+    disc(17,17,2,2,'#e8ac46');
+    rect(16,16,1.5,1,'#fff1b1');
+    rect(17,17,1,1,'#8b613f');
   } else if (kind === 'nails') {
-    px(g, 7, 13, 20, 19, ink); px(g, 9, 14, 16, 16, '#de78aa');
-    px(g, 12, 1, 10, 13, ink); px(g, 14, 3, 3, 8, '#a38bb0');
-    px(g, 12, 17, 3, 9, '#ffe7f1'); px(g, 22, 24, 2, 3, '#f3b6d6');
-    px(g, 28, 11, 2, 6, '#fff1a4'); px(g, 26, 13, 6, 2, '#fff1a4');
+    poly([[9,12],[23,12],[26,15],[26,30],[24,32],[8,32],[6,30],[6,15]],ink);
+    rect(8,16,16,13,'#b93f7d');
+    rect(9,14,13,15,'#e76ba4');
+    rect(10,15,8,13,'#ef8cbb');
+    rect(9,29,14,1.5,'#ffbfd7');
+    rect(11,17,2,9,'#fff2f6');
+    rect(14,17,1,4,'#ffcfe5');
+    rect(12,21,8,6,'#ffe7ec');
+    disc(16,24,1.5,1.5,'#be477c');
+    rect(11,1,11,12,ink);
+    rect(12,2,8,9,'#705b88');
+    rect(13,2,2,9,'#c2a8d8');
+    rect(17,2,1,9,'#9380b1');
+    rect(12,11,9,2,'#e6bc70');
+    poly([[29,8],[30,11],[33,12],[30,13],[29,16],[28,13],[25,12],[28,11]],'#9c732a');
+    line(29,10,29,14,'#ffe6a0');
+    line(27,12,31,12,'#fff5cf');
   } else {
-    fillPoly(g, [{x:12,y:3},{x:22,y:3},{x:23,y:13},{x:31,y:30},{x:3,y:30},{x:11,y:13}], ink);
-    fillPoly(g, [{x:14,y:5},{x:20,y:5},{x:21,y:14},{x:27,y:28},{x:7,y:28},{x:13,y:14}], '#c49ce6');
-    px(g, 12, 13, 10, 3, '#ffe08c'); px(g, 15, 3, 4, 4, '#fff7e8');
-    px(g, 9, 23, 2, 4, '#e6d2fa'); px(g, 22, 23, 2, 4, '#e6d2fa');
+    poly([[11,2],[14,2],[15,6],[19,6],[20,2],[23,2],[24,13],[32,29],[30,32],[4,32],[2,29],[10,13]],ink);
+    poly([[12,3],[13,3],[14,8],[20,8],[21,3],[22,3],[22,13],[28,28],[26,30],[7,30],[5,28],[12,13]],'#a06bcc');
+    poly([[13,9],[20,9],[21,13],[26,29],[8,29],[13,13]],'#c58ae5');
+    poly([[13,16],[15,16],[13,29],[9,29]],'#eac1ff');
+    poly([[18,16],[20,16],[24,29],[20,29]],'#8b56b2');
+    line(16,17,16,28,'#dfa8f4');
+    rect(11,13,12,2.5,'#f7cb6d');
+    rect(12,13,10,1,'#fff1b6');
+    poly([[17,14],[14,12],[14,17],[17,15],[20,17],[20,12]],'#ffe4a0');
+    rect(16,14,2,2,'#bb7a3b');
+    line(7,29,27,29,'#f6ddff');
   }
-  return townProductCache[kind] = cv;
+  return townProductCache[kind] = g.sprite();
 }
 
 function drawTownStore(ctx, k, kind) {
@@ -83,8 +120,12 @@ function drawTownStore(ctx, k, kind) {
   // Large, literal product icon on a cream-backed rooftop board.
   const mid = houseMid(k);
   px(ctx, mid.x - 2, mid.y - 54, 4, 18, shade(color, -35));
-  ctx.fillStyle = '#fff8ec'; ctx.strokeStyle = shade(color, -25); ctx.lineWidth = 2;
-  roundRect(ctx, mid.x - 20, mid.y - 83, 40, 37, 7); ctx.fill(); ctx.stroke();
+  // A stepped pixel border and a visible bottom/right edge give the sign
+  // thickness without soft strokes around its silhouette.
+  const x = Math.round(mid.x - 20), y = Math.round(mid.y - 83);
+  for (const [dx,dy,w,h,c] of [[2,2,40,37,shade(color,-55)],[0,2,40,33,shade(color,-45)],
+    [2,0,36,37,shade(color,-45)],[2,2,36,33,'#fff8ec'],[4,1,32,1,'#fff5db'],[1,4,1,29,'#fff5db'],
+    [3,34,34,1,shade(color,15)],[37,4,1,30,shade(color,15)]]) px(ctx,x+dx,y+dy,w,h,c);
   ctx.drawImage(townProduct(kind), Math.round(mid.x - 17), Math.round(mid.y - 82));
 }
 

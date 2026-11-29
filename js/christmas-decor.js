@@ -5,7 +5,7 @@
 // game, and it goes up in her room (the captain's room too):
 //
 // - ornaments hang on her tree and toys sit under it (xmRoomTree, js/christmas-play.js),
-// - sweets stand on a little table, lights on a stepped stand (they glow
+// - sweets stand on a little table, lights on a low console (they glow
 //   in the evening), and the other decorations on a shelf.
 //
 // Tapping any of them opens the decoration box: a page for each kind with
@@ -251,7 +251,7 @@ function xdTree(ctx, x, y, w, h, t, scale) {
   });
 }
 
-// Sweets on a table with a cake stand, lights on a stepped stand and the
+// Sweets on a table with a cake stand, lights on a low console and the
 // other decorations on a shelf, each where her room keeps a place for it
 // (HER_ROOM_XMAS in js/world.js): the table on the right wall, the shelf
 // on the left one, the stand free on the floor.
@@ -307,62 +307,114 @@ function xdTable(sc, s) {
   });
 }
 
-// Three steps along the floor, each one higher and further back, with
-// 4, 3 and 3 lights along their fronts; they glow in the evening.
+// A low console for her lights, with an open lower shelf and a tabletop.
+// It remains a recognizable piece of furniture before she earns a light.
 function xdStand(sc, s) {
-  const STEP = 8;
-  xdThing(sc, s, 'light', 3 * STEP + 22, (ctx, t, owned, items) => {
-    const night = xmNightNow();
-    const lit = [];
-    let i = 0;
-    [4, 3, 3].forEach((n, step) => {
-      const deep = s.w - step * 0.3;
-      const k = xmLift(boxCorners(sc, s.c, s.r, deep, s.d), step * STEP);
-      const { WL, WR } = drawFurnitureBox(ctx, k, STEP, '#8a5a2a', '#c8803a', '#a86a32');
-      for (const W of [WL, WR]) wallRect(ctx, W, 0, W.len, STEP - 2, STEP - 1, '#e0a83a');
-      for (let j = 0; j < n; j++, i++) {
-        const it = items[i];
-        if (it && owned.has(it.id)) lit.push([xmAt(sc, s, deep - 0.14, 0.25 + (s.d - 0.5) * (n === 1 ? 0.5 : j / (n - 1)), (step + 1) * STEP), i]);
-      }
-    });
-    lit.sort((a, b) => a[0].y - b[0].y);
-    for (const [p, k] of lit) xdPut(ctx, items[k].id, p.x, p.y);
-    for (const [p, k] of lit) {
-      const cy = p.y - 6;
-      const a = (night ? 0.32 : 0.14) + Math.sin(t * 4 + k * 1.3) * 0.06;
-      const g = ctx.createRadialGradient(p.x, cy, 0, p.x, cy, night ? 9 : 6);
-      g.addColorStop(0, `rgba(255,230,140,${a})`);
+  const H = 19;
+  xdThing(sc, s, 'light', H + 20, (ctx, t, owned, items) => {
+    const night = xmNightNow(), lit = [];
+    const k = boxCorners(sc, s.c, s.r, s.w, s.d);
+    for (const [fc, fr] of [[0.1,0.1],[s.w-0.2,0.1],[0.1,s.d-0.2],[s.w-0.2,s.d-0.2]])
+      drawFurnitureBox(ctx, boxCorners(sc, s.c + fc, s.r + fr, 0.1, 0.1), 7, '#93694c', '#c89e70');
+    const { WR } = drawSlab(ctx, k, 5, H - 2, '#a17a56', '#d6b385', '#895f44');
+    wallRect(ctx, WR, 2, WR.len - 2, 7, H - 3, '#705741');
+    wallRect(ctx, WR, 2, WR.len - 6, 10, H - 3, '#80664e');
+    fillPoly(ctx, [[2,7],[WR.len-2,7],[WR.len-6,10],[2,10]].map(([u,v])=>wallPt(WR,u,v)), '#c39969');
+    wallRect(ctx, WR, 2, WR.len - 2, H - 4, H - 3, '#523e31');
+    const slot = (WR.len - 6) / 5;
+    const put = (i, height) => {
+      const it = items[i];
+      if (!it || !owned.has(it.id)) return;
+      const p = wallPt(WR, 3 + (i % 5 + 0.5) * slot, height);
+      const scale = Math.min(1, Math.floor(slot) / xdSprite(it.id).width);
+      xdPut(ctx, it.id, p.x - 2, p.y - 1, scale);
+      lit.push([p, i]);
+    };
+    for (let i = 5; i < 10; i++) put(i, 7);
+    wallRect(ctx, WR, 1, WR.len - 1, 5, 7, '#ad835c');
+    wallRect(ctx, WR, 1, WR.len - 1, 6.5, 7, '#e1bb87');
+    // A substantial top with a light linen inset, not three rising steps.
+    drawSlab(ctx, k, H - 2, H, '#b28b61', '#e1c398', '#c49a70');
+    const mat = xmLift(boxCorners(sc, s.c + 0.14, s.r + 0.12, s.w - 0.28, s.d - 0.24), H + 0.5);
+    fillPoly(ctx, [mat.T, mat.R, mat.B, mat.L], '#f0e5ce');
+    for (let i = 0; i < 5; i++) put(i, H + 0.5);
+    for (const [p, i] of lit) {
+      const cy = p.y - 3;
+      const alpha = (night ? 0.24 : 0.1) + Math.sin(t * 4 + i * 1.3) * 0.03;
+      const g = ctx.createRadialGradient(p.x - 2, cy, 0, p.x - 2, cy, 6);
+      g.addColorStop(0, `rgba(255,230,140,${alpha})`);
       g.addColorStop(1, 'rgba(255,230,140,0)');
       ctx.fillStyle = g;
-      ctx.fillRect(p.x - 10, cy - 10, 20, 20);
+      ctx.fillRect(p.x - 8, cy - 6, 12, 12);
     }
   });
 }
 
-// A tall shelf against the left wall with three rows (4, 3 and 3).
+// An open cabinet against the left wall, with three recessed shelves.
 const XD_ROWS = [[4, 38], [3, 20], [3, 3]];
 function xdShelf(sc, s) {
   const H = 58;
   xdThing(sc, s, 'decor', H + 8, (ctx, t, owned, items) => {
     const k = boxCorners(sc, s.c, s.r, s.w, s.d);
     const { WR, WL } = drawFurnitureBox(ctx, k, H, '#9a6440', '#c8905a', '#7a4a30');
-    wallRect(ctx, WR, 2, WR.len - 2, 2, H - 3, '#b89473');
-    wallRect(ctx, WR, 3, WR.len - 3, 3, H - 4, '#cbae8b');
-    wallRect(ctx, WR, 0, WR.len, H - 2, H - 1, '#e8c89b');
-    wallRect(ctx, WR, 2, 3, 2, H - 3, '#d8c09a');
     wallRect(ctx, WL, 0, WL.len, H - 3, H, '#6f4430');
+    const left = 2, right = WR.len - 2;
+    // The rear panel is five pixels behind the opening, toward -c.
+    // Projected onto this wall that moves it left and raises its lower
+    // edge by the same amount. The right reveal and shelf floor are
+    // separate planes, clipped to the opening by their polygon corners.
+    const depth = Math.min(5, k.R.x - k.T.x - 2);
+    const plane = (points, color) => fillPoly(ctx, points.map(([u, v]) => wallPt(WR, u, v)), color);
     let i = 0;
-    for (const [n, base] of XD_ROWS) {
-      wallRect(ctx, WR, 2, WR.len - 2, base + 2, base + 4, '#a48264');
-      wallRect(ctx, WR, 1, WR.len - 1, base, base + 2, '#8a6145');
-      wallRect(ctx, WR, 1, WR.len - 1, base + 1.5, base + 2, '#e2be8b');
+    for (const [row, [n, base]] of XD_ROWS.entries()) {
+      const low = base + 2, high = row === 0 ? H - 3 : XD_ROWS[row - 1][1] - 0.5;
+      wallRect(ctx, WR, left, right, low, high, '#795c46');
+      // Subtle rear-panel joints and the shadow under the shelf above.
+      for (let u = left + 5; u < right - depth; u += 8) {
+        wallRect(ctx, WR, u, u + 0.5, low + depth, high, '#6c503e');
+        wallRect(ctx, WR, u + 0.5, u + 1, low + depth, high, '#84634a');
+      }
+      plane([[right, low], [right, high], [right - depth, high], [right - depth, low + depth]], '#a47c56');
+      plane([[left, low], [right, low], [right - depth, low + depth], [left, low + depth]], '#c99b68');
+      wallRect(ctx, WR, left, right - depth, low + depth, low + depth + 0.5, '#5e4434');
+      wallRect(ctx, WR, right - depth, right - depth + 0.5, low + depth, high, '#6a4d38');
+      wallRect(ctx, WR, left, right, high - 1, high, '#533e32');
+      wallRect(ctx, WR, left, left + 0.5, low, high, '#604331');
       for (let j = 0; j < n; j++, i++) {
         const it = items[i];
         if (!it || !owned.has(it.id)) continue;
-        const p = wallPt(WR, (j + 0.5) * WR.len / n, base + 2);
-        xdPut(ctx, it.id, p.x - 1, p.y);
+        const slot = (right - left - 2) / n;
+        const scale = Math.min(1, Math.floor(slot) / xdSprite(it.id).width);
+        const sprite = xdSprite(it.id, scale);
+        const u = left + 1 + (j + 0.5) * slot;
+        // Center the top row by the actual rendered height. Small risers
+        // support the shorter pieces instead of leaving them at the lip.
+        const rise = row === 0 ? Math.max(0, (high - low - sprite.height) / 2 + scale - 0.5) : 0;
+        const p = wallPt(WR, u, low + rise);
+        if (rise > 0.5) {
+          const half = Math.max(1.5, (sprite.width - 2) / 2);
+          plane([[u-half-1,low+0.5],[u+half-1,low+0.5],[u+half-1,low+rise],[u-half-1,low+rise]], '#a9845f');
+          plane([[u-half-1,low+rise],[u+half-1,low+rise],[u+half-2,low+rise+1],[u-half-2,low+rise+1]], '#e2c698');
+        }
+        // Stand a little behind the lip, inside the opening, without
+        // overlapping the next collected decoration or the side posts.
+        fillPoly(ctx, [{ x: p.x - slot / 2, y: p.y - 0.5 }, { x: p.x - 1, y: p.y - 1.5 },
+          { x: p.x + slot / 2 - 2, y: p.y - 0.5 }, { x: p.x - 1, y: p.y + 0.5 }], '#46312840');
+        xdPut(ctx, it.id, p.x - 1, p.y - 0.5, scale);
       }
+      // The thick front edge occludes the very foot of a decoration.
+      wallRect(ctx, WR, 1, WR.len - 1, base, low, '#a77950');
+      wallRect(ctx, WR, 1, WR.len - 1, low - 0.5, low, '#e7bd84');
+      wallRect(ctx, WR, 1, WR.len - 1, base - 0.5, base, '#674833');
     }
+    // Uprights and cornice sit in front of the recessed compartments.
+    wallRect(ctx, WR, 0, left, 1, H - 1, '#ae8258');
+    wallRect(ctx, WR, right, WR.len, 1, H - 1, '#b88c60');
+    wallRect(ctx, WR, left - 0.5, left, 2, H - 2, '#e3bb84');
+    wallRect(ctx, WR, right, right + 0.5, 2, H - 2, '#e3bb84');
+    wallRect(ctx, WR, 0, WR.len, H - 3, H - 1, '#b4875b');
+    wallRect(ctx, WR, 0, WR.len, H - 1, H, '#edc68d');
+    wallRect(ctx, WR, 0, WR.len, 0, 2, '#795139');
     // A sprig of holly on top.
     const top = xmLift(k, H);
     const m = { x: (top.T.x + top.B.x) / 2, y: (top.T.y + top.B.y) / 2 };

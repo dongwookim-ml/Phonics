@@ -533,7 +533,9 @@ Custom names in this audit use live speech fallback rather than requiring record
 - **Default town square**: the fountain faces a pedestrian shopping square
   below the castle. Pink hair salon (scissors), lavender nail salon (polish
   bottle), and gold clothes/gifts shop (dress) share low shopfronts, striped
-  awnings and display windows. Tap a building, shop sign or keeper to visit.
+  awnings and display windows. The rooftop scissors, polish bottle and dress
+  are native-density pixel art, with solid outlines, material highlights and
+  thick framed boards. Tap a building, shop sign or keeper to visit.
   The clothes shop uses the existing coin inventory and village unlock rules;
   the forest shop remains available. `js/town-market.js` holds shop lots/art.
   Twelve alphabet homes (A–L) sit around the central town's outer streets. The
@@ -711,8 +713,8 @@ Custom names in this audit use live speech fallback rather than requiring record
   (`HER_ROOM_XMAS` in `js/world.js`): the tree in the back corner, the
   brick fireplace (drawn in 3D like the other furniture, with the pictures
   over it) and the sweets table on the right wall, the decoration shelf and
-  the Advent calendar (hung on the wall) on the left one, the lights' stand
-  free on the floor; the vanity's mirror stays clear of the window
+  the Advent calendar (hung on the wall) on the left one, the low console
+  for lights free on the floor; the vanity's mirror stays clear of the window
   (`HER_ROOM_WINDOW`). In the **evening** (17:00 to 6:00 on
   the tablet's clock, `xmNightNow`; `?night=1` or `?night=0` for a visit)
   the villages turn dark blue, house windows light up and the northern
@@ -730,9 +732,19 @@ Custom names in this audit use live speech fallback rather than requiring record
   horse, unicorn and music box, or robot, rocket, race car and dinosaur),
   drawn in code with an outline (`XD_ART`). In her room the ornaments hang
   on her tree and the toys pile up at its foot (`xdTree`), the sweets
-  stand on a table with a cake stand, the lights on a stepped stand (they
-  glow, more in the evening) and the rest on a shelf (`xdRoom`, at the
-  places `HER_ROOM_XMAS` keeps for them). Tapping the tree or a stand opens the **decoration
+  stand on a table with a cake stand, the lights on a low console with a
+  tabletop and an open lower shelf (they glow, more in the evening) and
+  the rest on a shelf (`xdRoom`, at the
+  places `HER_ROOM_XMAS` keeps for them). The decoration cabinet has three
+  open compartments: recessed rear panels, visible inner side walls and
+  shelf floors, and thick front edges. Collected decorations stand inside
+  each opening with room between them; an empty shelf still shows its depth.
+  Top-row pieces are vertically centered by their rendered height, with
+  small display risers beneath the shorter decorations.
+  Small Christmas trees and the town square tree have rounded branch tiers
+  with elliptical lower edges, shaded undersides and wrapping garlands
+  (`fxFirTier`); their ornaments and collection rules stay the same.
+  Tapping the tree or a stand opens the **decoration
   box** (`xdOpen`): a tab per kind, the ten things in colour once she has
   them (tap one to hear its English word, recorded like the Advent
   words) and grey until then. They are saved in `xmas.orn` as
@@ -1193,6 +1205,12 @@ phone held upright (390 x 844, 375 x 667, 360 x 640) every word tile of
 her books and the end card's buttons are on the page and take a tap; on a
 very small one (320 x 568) the page may scroll, as long as each comes into
 reach.
+
+Korean interface text uses locally bundled Pretendard, with medium-weight
+body text and bold buttons/headings. English learning text keeps Baloo 2,
+also bundled locally; mixed Korean/English labels use the same Korean
+fallback in the DOM and canvas. Both variable fonts and their OFL licenses
+are in `fonts/`, so the interface needs no external font service.
 
 Text in a box on the canvas (house and room signs, the bubbles over
 villagers, the library's shelf hints, the cave's speech bubbles, the 🎣
