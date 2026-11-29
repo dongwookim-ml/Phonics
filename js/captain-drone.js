@@ -663,7 +663,7 @@ function buildDroneVillage() {
   const key = (c, r) => r * N + c;
   const reserve = (c, r) => reserved.add(key(c, r));
   // Runways from the gate and up to Dr. Gizmo's lab, round an apron.
-  for (let c = 0; c <= 22; c++) for (const r of [12, 13]) setTile(sc, c, r, 'dronetarmac');
+  for (let c = 0; c < N; c++) for (const r of [12, 13]) setTile(sc, c, r, 'dronetarmac');
   for (let r = 2; r <= 22; r++) for (const c of [12, 13]) setTile(sc, c, r, 'dronetarmac');
   const onApron = (c, r) => (c - 12.5) ** 2 + (r - 12.5) ** 2 <= 10;
   for (let r = 8; r <= 17; r++) for (let c = 8; c <= 17; c++) if (onApron(c, r)) setTile(sc, c, r, 'droneapron');
@@ -767,6 +767,7 @@ function buildDroneVillage() {
   stillFrame(hop).react = { word: 'drone', fx: 'hop' };
   for (const n of FAIRY_NPCS) reserve(n.c, n.r);
   for (let r = 10; r <= 15; r++) for (let c = 0; c <= 3; c++) reserve(c, r);
+  for (let r = 10; r <= 15; r++) for (let c = N - 4; c < N; c++) reserve(c, r);
 
   // Runway paint, landing pads and blue edge lights.
   sc.paintGround = g => {
@@ -785,7 +786,7 @@ function buildDroneVillage() {
         px(g, Math.round(p.x), Math.round(p.y), 2, 1, '#ffe066');
       }
     };
-    for (let c = 0; c < 22; c += 1) if (!onApron(c, 12.5) && !onApron(c + 1, 12.5)) dash(corner(c + 0.15, 13), corner(c + 0.6, 13));
+    for (let c = 0; c < N - 1; c += 1) if (!onApron(c, 12.5) && !onApron(c + 1, 12.5)) dash(corner(c + 0.15, 13), corner(c + 0.6, 13));
     for (let r = 2; r < 22; r += 1) if (!onApron(12.5, r) && !onApron(12.5, r + 1)) dash(corner(13, r + 0.15), corner(13, r + 0.6));
     for (const p of pads) {
       const q = tileCenter(sc, p.c, p.r);
@@ -842,16 +843,17 @@ function buildDroneVillage() {
     Object.assign(npc, { level: 5, gives: n.gives, badge: '⚡' });
     sc.npcs.push(npc);
   }
-  // Gate back to town on the west edge: a racing gate over the runway.
+  // Gate back to the Car Village on the west edge: a racing gate over the runway.
   for (const r of [11, 14]) block(sc, 1, r, 1, 1);
   for (let r = 12; r <= 13; r++) for (const c of [0, 1]) tileAt(sc, c, r).mat = '#4fa8ff';
   const ga = tileCenter(sc, 1, 14);
   const gb = tileCenter(sc, 1, 11);
-  sc.links = [12, 13].map(r => ({ c: 0, r, target: 'town', at: { c: 37, r: r + 14 }, icon: '🤖', style: 'gate' }));
+  sc.links = [12, 13].map(r => ({ c: 0, r, target: 'unicorn', at: UNICORN_FAIRY_GATE.back(r), icon: '🚗', style: 'gate' }));
   const gate = addObject(sc, { c: 1, r: 11, w: 1, d: 4 }, { x: ga.x - 8, y: gb.y - 54, w: gb.x - ga.x + 16, h: ga.y - gb.y + 62 }, ctx => drawDroneGate(ctx, ga, gb), { links: sc.links });
   gate.animated = (ctx, t) => drawDroneGate(ctx, ga, gb, t);
   const tg = tileCenter(sc, 1, 12.5);
-  sc.signs.push({ x: tg.x, y: tg.y - 64, text: place('town'), color: '#4fa8ff', links: sc.links });
+  sc.signs.push({ x: tg.x, y: tg.y - 64, text: place('unicorn'), color: '#4fa8ff', links: sc.links });
+  addFairyMonsterGate(sc, rtAddSideGate); // js/monster-village.js
   sc.start = { c: 2, r: 12 };
   renderGround(sc);
   return sc;

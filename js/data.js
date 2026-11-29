@@ -537,6 +537,9 @@ LINES.ask2 = [
 ];
 LINES.forest = ['Welcome to the Starlight Forest!', 'Wow, the forest is sparkling!', 'Look at all the fireflies!'];
 LINES.locked = ['Collect {stars} stars to open this gate!', 'This gate opens with {stars} stars. Keep going!'];
+// The train (js/train.js): its card opening, and a ride starting.
+LINES.trainHello = ['Where shall we go? Pick a stop!', 'Choo choo! Where to today?'];
+LINES.trainGo = ['All aboard! Choo choo!', 'Next stop, here we come! Choo choo!'];
 
 // ---- Progress she can see (js/album.js) -------------------------------------
 
@@ -682,8 +685,10 @@ LINES.levelUp = ['Level up!', 'Wow, level up!'];
 
 // ---- Unicorn Village (level 3) ----------------------------------------------
 
-// The Unicorn Village lies past the Starlight Forest and opens with more stars.
-const UNICORN_STARS = 25;
+// The Unicorn Village lies past the Starlight Forest (its south gate). The
+// villages open in the order their questions get harder: forest, unicorns,
+// the cave beside them, fairies, monsters, clouds.
+const UNICORN_STARS = 20;
 
 // Sentence questions. {} is the blank. `alike` are words that sound close to
 // the answer (she has to listen to the sentence); `other` are pictures that
@@ -1210,8 +1215,8 @@ Object.assign(PERSONA, {
 
 // ---- Crystal Cave (level 4) and the shop ------------------------------------
 
-// The Crystal Cave opens from the west end of the Starlight Forest path.
-const DUNGEON_STARS = 30;
+// The Crystal Cave opens from a rocky hill on the Unicorn Village's west edge.
+const DUNGEON_STARS = 25;
 
 // Cute cave monsters ask sentence questions like the unicorns. Answering
 // right "catches" one: it goes poof and leaves 1 to `coins` coins behind.
@@ -1296,8 +1301,12 @@ Object.assign(HAND_ITEMS, {
 
 // ---- Fairy Village (level 5) ------------------------------------------------
 
-// The Fairy Village opens from the east end of town's lower road.
-const FAIRY_STARS = 15;
+// The Fairy Village opens from the Unicorn Village's east gate. It opened at
+// 15 stars before the villages were put in order of their questions; a child
+// who has already spelled there (a 'spell' answer in her history) keeps it
+// open at that (villageStars in js/train.js).
+const FAIRY_STARS = 30;
+const FAIRY_STARS_BEFORE = 15;
 
 // Little fairies that fly along above the hero's head. These only come from
 // the Fairy Village (or the shop). `dress`, `wing`, `hair` and `glow` colour the sprite.
@@ -1450,7 +1459,7 @@ LINES.questChest = isCaptain() ? ['Mission complete! Coins for you!'] : ['You fo
 
 // ---- Monster Village and the Monster Tower (both editions) -------------------
 
-// The Monster Village opens from the west end of the town's upper road, in
+// The Monster Village opens from the Fairy Village's east gate, in
 // both editions alike. Its people ask the next step after short vowels:
 // long vowels, the ones that say their name (QUIZ_TYPES.monster). In the
 // middle stands the Monster Tower, two floors of them. Everyone there is

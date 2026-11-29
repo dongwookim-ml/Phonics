@@ -741,7 +741,8 @@ CAPTAIN_SCENES.forest = function buildDinoVillage() {
       { react: { word: 'egg', fx: 'hop' } });
   }
 
-  const cave = addDinoCave(sc);
+  // The train stop at the west end of the cross path (js/train.js); the
+  // Villain Cave is in the Car Village now.
   reserveBox(0, 12, 3, 20);
   const shop = addDinoShop(sc);
   reserveBox(7, 12, 12, 17);
@@ -812,15 +813,14 @@ CAPTAIN_SCENES.forest = function buildDinoVillage() {
   addGate(sc, [14, 17], 28, '#ffd34d', toCars);
   const ug = tileCenter(sc, 15.5, 28);
   sc.signs.push({ x: ug.x, y: ug.y - 64, text: place('unicorn'), color: '#ff8a3a', needStars: UNICORN_STARS, links: toCars });
-  sc.links.push(...cave);
   sc.npcs.push(shop.keeper);
   sc.start = { c: 14, r: 1 };
   renderGround(sc);
   return sc;
 };
 
-// The Villain Cave doorway on the west edge, where the forest had its
-// Crystal Cave (same tiles and links). Returns the links.
+// The Villain Cave doorway on the Car Village's west edge, where the Unicorn
+// Village has its Crystal Cave (same tiles and links). Returns the links.
 function addDinoCave(sc) {
   for (let c = 2; c <= 4; c++) tileAt(sc, c, 17).dirt = true;
   tileAt(sc, 2, 16).dirt = true;

@@ -977,7 +977,13 @@ function buildCarVillage() {
   const vRoad = (c0, r0, r1) => { for (let r = r0; r <= r1; r++) for (const c of [c0, c0 + 1]) road(c, r, 'v', c0 + 1); };
   const hRoad = (r0, c0, c1) => { for (let c = c0; c <= c1; c++) for (const r of [r0, r0 + 1]) road(c, r, 'h', r0 + 1); };
   vRoad(14, 0, 27);
-  hRoad(14, 3, 26);
+  hRoad(14, 3, N - 1); // on east to the Drone Village's gate
+  // The Villain Cave's hill on the west edge (js/captain-dino.js), a dirt
+  // track from the road to its doorway.
+  const cave = addDinoCave(sc);
+  for (const [c, r] of [[2, 16], [2, 17]]) mark(c, r, 'dirt');
+  for (let r = 13; r <= 19; r++) for (let c = 0; c <= 2; c++) reserve(c, r);
+  for (let r = 12; r <= 17; r++) for (let c = N - 4; c < N; c++) reserve(c, r);
   vRoad(3, 14, 27);
   vRoad(25, 14, 27);
   hRoad(26, 3, 26);
@@ -1119,6 +1125,8 @@ function buildCarVillage() {
   addGate(sc, [13, 16], 1, '#9fb4d8', sc.links);
   const fg = tileCenter(sc, 14.5, 1);
   sc.signs.push({ x: fg.x, y: fg.y - 64, text: place('forest'), color: '#4f9f58', links: sc.links });
+  sc.links.push(...cave);
+  addUnicornFairyGate(sc, rtAddSideGate, '#9fd8ff', '🛸', '#3f8fd8'); // js/world.js
   sc.start = { c: 14, r: 1 };
   sc.paintGround = g => paintCarGround(sc, g);
   renderGround(sc);

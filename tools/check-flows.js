@@ -402,7 +402,8 @@ async function quests(browser, edition) {
       settle();
     };
     const go = target => {
-      for (const n of ['town', 'forest']) {
+      // The village whose gate leads there (the villages lie one after another).
+      for (const n of ['town', 'forest', 'unicorn']) {
         const l = (sceneFor(n).links || []).find(x => x.target === target);
         if (!l) continue;
         changeScene(n);
