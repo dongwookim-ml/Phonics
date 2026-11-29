@@ -191,9 +191,9 @@ function questPicture(kind) {
     const s = friendSprite(key, 0);
     const cv = document.createElement('canvas');
     cv.className = 'ic';
-    cv.width = s.canvas.width;
-    cv.height = s.canvas.height;
-    cv.getContext('2d').drawImage(s.canvas, 0, 0);
+    cv.width = s.canvas.realWidth || s.canvas.width;
+    cv.height = s.canvas.realHeight || s.canvas.height;
+    cv.getContext('2d').drawImage(s.canvas, 0, 0, cv.width, cv.height);
     return cv;
   }
   const el = document.createElement('span');

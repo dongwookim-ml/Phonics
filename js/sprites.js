@@ -31,11 +31,13 @@ function mix(hexA, hexB, t) {
   return '#' + ((ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).padStart(6, '0');
 }
 
-function makeCanvas(w, h) {
+// A canvas of w x h world pixels, ART_D canvas pixels to each (js/density.js);
+// `d` = 1 for an ordinary one.
+function makeCanvas(w, h, d = ART_D) {
   const c = document.createElement('canvas');
   c.width = Math.max(1, Math.ceil(w));
   c.height = Math.max(1, Math.ceil(h));
-  return c;
+  return makeDense(c, d);
 }
 
 // Fills a convex polygon column by column so edges stay pixel-crisp.
@@ -47,8 +49,12 @@ function fillPoly(ctx, pts, color) {
     minX = Math.min(minX, Math.floor(p.x));
     maxX = Math.max(maxX, Math.ceil(p.x));
   }
-  for (let x = minX; x < maxX; x++) {
-    const cx = x + 0.5;
+  // On a dense canvas, one column per canvas pixel: smoother slopes.
+  const s = densityOf(ctx);
+  const step = 1 / s;
+  const snap = v => Math.round(v * s) / s;
+  for (let x = minX; x < maxX; x += step) {
+    const cx = x + step / 2;
     let y0 = Infinity;
     let y1 = -Infinity;
     for (let i = 0; i < pts.length; i++) {
@@ -62,10 +68,10 @@ function fillPoly(ctx, pts, color) {
       }
     }
     if (y0 > y1) continue;
-    const ya = Math.round(y0);
-    const yb = Math.round(y1);
-    if (typeof color === 'string') px(ctx, x, ya, 1, Math.max(1, yb - ya), color);
-    else for (let y = ya; y < Math.max(ya + 1, yb); y++) px(ctx, x, y, 1, 1, color(x, y));
+    const ya = snap(y0);
+    const yb = snap(y1);
+    if (typeof color === 'string') px(ctx, x, ya, step, Math.max(step, yb - ya), color);
+    else for (let y = ya; y < Math.max(ya + step, yb); y += step) px(ctx, x, y, step, step, color(Math.floor(x), Math.floor(y), x, y));
   }
 }
 

@@ -3,7 +3,7 @@
 
 const screen = document.getElementById('game');
 const sctx = screen.getContext('2d');
-const view = document.createElement('canvas');
+const view = makeDense(document.createElement('canvas'));
 const vctx = view.getContext('2d');
 
 const ui = {
@@ -1184,10 +1184,10 @@ function heroPortrait(outfit, riding, room = outfit.fairy !== 'none', frame = 0)
 
 function drawPortrait(cv, sprite) {
   const ctx = cv.getContext('2d');
-  cv.width = sprite.canvas.width;
-  cv.height = sprite.canvas.height;
+  cv.width = sprite.canvas.realWidth || sprite.canvas.width;
+  cv.height = sprite.canvas.realHeight || sprite.canvas.height;
   ctx.clearRect(0, 0, cv.width, cv.height);
-  ctx.drawImage(sprite.canvas, 0, 0);
+  ctx.drawImage(sprite.canvas, 0, 0, cv.width, cv.height);
 }
 
 function renderStars(pop) {
@@ -1511,7 +1511,7 @@ function trimBox(cv) {
 function crispCopy(src, [x, y, w, h], maxW, maxH) {
   const dpr = Math.min(3, Math.round(window.devicePixelRatio || 1));
   const k = Math.max(1, Math.min(6 * dpr, Math.floor(Math.min(maxW * dpr / w, maxH * dpr / h))));
-  const cv = makeCanvas(w * k, h * k);
+  const cv = makeCanvas(w * k, h * k, 1);
   cv.className = 'pic';
   const ctx = cv.getContext('2d');
   ctx.imageSmoothingEnabled = false;
@@ -2038,7 +2038,9 @@ function resize() {
   screenBox.k = box.height ? screen.height / box.height : dpr;
   screenBox.hud = (document.querySelector('.hud').getBoundingClientRect().bottom - box.top) * screenBox.k;
   // Integer zoom keeps the pixels square; aim for ~270 world pixels tall.
-  state.scale = Math.max(2, Math.round(Math.min(screen.height / 270, screen.width / 300)));
+  // A world pixel is ART_D canvas pixels of the view (js/density.js), each a
+  // whole number of screen pixels.
+  state.scale = ART_D * Math.max(ART_D === 1 ? 2 : 1, Math.round(Math.min(screen.height / 270, screen.width / 300) / ART_D));
   view.width = Math.ceil(screen.width / state.scale);
   view.height = Math.ceil(screen.height / state.scale);
   if (state.scene) snapCamera();
