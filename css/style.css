@@ -2519,3 +2519,42 @@ body.captain .start.xm { background: radial-gradient(circle at 50% 38%, #ffffff,
 .xd-fly .tag { font-size: 15px; font-weight: 800; color: #c02a3a; white-space: nowrap; }
 .xd-fly canvas { width: 70px; height: 70px; image-rendering: pixelated; }
 .xd-fly .w { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 20px; color: var(--ink); white-space: nowrap; }
+
+/* The train card (js/train.js): a button per place on the line. */
+.train {
+  position: fixed; left: 50%; top: calc(50% + (var(--hud) - 4px) / 2); z-index: 20;
+  transform: translate(-50%, -50%); width: min(760px, calc(100vw - 24px));
+  max-height: calc(100dvh - var(--hud) - 20px); overflow-y: auto;
+  display: flex; flex-direction: column; gap: 10px; padding: 12px 16px 16px;
+  background: radial-gradient(circle at 50% 30%, #fffdf2, #e6f4ff);
+  border: 4px solid var(--ink); border-radius: 26px;
+  box-shadow: 0 0 0 5px var(--gold) inset, 0 10px 0 rgba(74,44,79,.25); animation: rise .3s ease;
+}
+.train.hidden, .train-ride.hidden { display: none; }
+.tr-head { position: relative; display: flex; align-items: center; min-height: 64px; padding: 0 72px 0 4px; }
+.tr-title { font-size: 26px; line-height: 1.15; }
+.tr-close { position: absolute; top: 0; right: 0; width: 64px; height: 64px; font-size: 28px; background: #fff; border: 3px solid var(--ink); border-radius: 50%; box-shadow: 0 4px 0 rgba(74,44,79,.25); cursor: pointer; }
+.tr-stops { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.tr-stop {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 104px; padding: 8px 6px; font-family: var(--ui-font); color: var(--ink); cursor: pointer;
+  background: #fff; border: 3px solid var(--ink); border-radius: 20px; box-shadow: 0 4px 0 rgba(74,44,79,.2);
+}
+.tr-stop .ic { font-size: 40px; line-height: 1.1; }
+.tr-stop .nm { font-size: 16px; font-weight: 800; line-height: 1.2; text-align: center; }
+.tr-stop .st { font-size: 13px; line-height: 1.2; min-height: 16px; }
+.tr-stop.here { background: #fff4c8; border-color: #e0a52a; }
+.tr-stop.locked { background: #eeeaf2; color: #8a7f96; box-shadow: none; }
+.tr-stop.locked .ic { filter: grayscale(1); opacity: .6; }
+.tr-stop.wiggle { animation: wiggle .45s ease; }
+.train-ride {
+  position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: rgba(74,44,79,.35);
+}
+.train-ride canvas { width: min(640px, calc(100vw - 32px)); aspect-ratio: 320 / 120; image-rendering: pixelated; border: 4px solid var(--ink); border-radius: 22px; background: #fff; }
+.train-ride .tr-to { font-size: 26px; font-weight: 800; color: #fff; text-shadow: 0 2px 0 var(--ink); }
+@media (max-width: 600px) {
+  .tr-stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tr-stop { min-height: 88px; }
+  .tr-stop .ic { font-size: 32px; }
+}

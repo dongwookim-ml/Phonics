@@ -440,7 +440,7 @@ Custom names in this audit use live speech fallback rather than requiring record
   boy, a glowing mushroom and an acorn. Word families live in
   `WORD_FAMILIES` in `js/data.js`.
 - **Unicorn Village (level 3)**: a gate at the south end of the forest path
-  opens at 25 stars. The unicorns and their friends (♥ bubble) ask sentence
+  opens at 20 stars (`UNICORN_STARS`). The unicorns and their friends (♥ bubble) ask sentence
   questions: hear "The cow says moo." and pick *cow* from words that sound
   alike, or hear "I eat a red, hmm hmm." and pick the word that makes sense.
   Sentences live in `SENTENCES_L1`, `SENTENCES_L2` (easier) and `SENTENCES`
@@ -450,8 +450,8 @@ Custom names in this audit use live speech fallback rather than requiring record
   rainbow marble and a unicorn plush). Tap 🦄 (top right) or the waiting unicorn to ride, which is
   faster than walking. She gets off at the door of a house or the castle and
   the unicorn waits outside. Pick which unicorn to ride in the wardrobe.
-- **Crystal Cave (level 4)**: a rocky hill at the west end of the forest's
-  cross path opens at 30 stars (`DUNGEON_STARS`). Cute monsters (◆ bubble:
+- **Crystal Cave (level 4)**: a rocky hill on the Unicorn Village's west
+  edge, by its rainbow loop, opens at 25 stars (`DUNGEON_STARS`). Cute monsters (◆ bubble:
   slimes, a bat, a ghost, a baby dragon, a mushroom) ask the same sentence
   questions as the Unicorn Village. A right answer catches the monster: it
   goes poof and drops 1–3 🪙 coins instead of a star and a present. Caught
@@ -731,8 +731,11 @@ Custom names in this audit use live speech fallback rather than requiring record
   as sets and older versions keep it. The coins for a door or a stocking
   are counted once per day across tablets (keyed like the daily chest).
   `ONLY=christmasPlay node tools/check-flows.js` checks it all.
-- **Fairy Village (level 5)**: a gate at the east end of town's lower road
-  opens at 15 stars (`FAIRY_STARS`). Giant flowers and toadstools, teacup
+- **Fairy Village (level 5)**: a gate on the Unicorn Village's east edge, at
+  the end of a branch of its rainbow road, opens at 30 stars (`FAIRY_STARS`).
+  A child who has already spelled there (a `spell` answer in her history)
+  keeps it open at its old 15 (`FAIRY_STARS_BEFORE`, `villageStars` in
+  `js/train.js`). Giant flowers and toadstools, teacup
   and tulip cottages and a lily pond. The fairies (✨ bubble) ask spelling
   questions: hear "cat", see 🐱 and three blanks, and tap the letter tiles
   c, a, t in order (each tap says the letter's sound; a keyboard works too).
@@ -742,7 +745,7 @@ Custom names in this audit use live speech fallback rather than requiring record
   game's own short words where every letter says its sound (`spell` in
   `js/quiz.js`). Between spelling questions the fairies also ask the
   easier reading and sound-blending ones.
-- **Monster Village (level 6)**: a gate at the west end of town's upper road
+- **Monster Village (level 6)**: a gate on the Fairy Village's east edge
   opens at 40 stars (`MONSTER_STARS`), the same village in both editions.
   Lavender grass at dusk, glowing mushrooms, crystals and lanterns. Out in
   the village, six of the monsters the child drew herself (🖍️ bubble,
@@ -781,6 +784,22 @@ Custom names in this audit use live speech fallback rather than requiring record
   to find nor one on a card. Once she has mastered the Monster Village's
   long vowels, its monsters ask these too (`NEXT_STAGE.monster`). Built in
   `js/word-villages.js`.
+- **The village road and the train**: walking, the villages come one after
+  another in the order their questions get harder: town → Starlight Forest
+  (south gate) → Unicorn Village (the forest's south gate; the Crystal Cave
+  beside it) → Fairy Village (the unicorns' east gate) → Monster Village
+  (the fairies' east gate) → Cloud Village. The free places (the riverside,
+  the math village and the Word Camp) open off the town. The 🚉 station east
+  of the castle (the HQ in the captain edition), with a train parked on
+  rails behind it, and a 🚉 stop near where she comes into each village go
+  anywhere on the line: tap one, she walks to its front and a card shows
+  every place, the one she is in marked and the ones still shut grey with
+  🔒⭐ and the stars they need (a tap says so). A pick plays a short ride, a
+  little train puffing past hills, and she gets off at that place's stop.
+  The stop goes on a free tile near the way in that leaves every door, gate
+  and villager reachable (`trainDress`). When a gate opens, its sparkle
+  trail leads to the station if the gate isn't in that scene. All in
+  `js/train.js`; the lines are `LINES.trainHello` and `LINES.trainGo`.
 - **Word Camp (sight words)**: a gate at the east end of town's upper road,
   open from the start in both editions, leads to a campsite: three tents
   round a campfire, logs and pines. Its four campers (⛺ bubble,
@@ -1346,7 +1365,8 @@ These win over the Polly recordings; any missing file falls back to them.
 - `js/game.js`: game loop, camera, input, dialogs, presents, the wardrobe and the shop (tabs and pictures)
 - `js/album.js`: the sticker album, the gift and next-gate meters, medals, cheers and their celebrations
 - `js/cave-magic.js`: the Crystal Cave monsters' idle moves and their magic, and hers (princess edition)
-- `js/monster-village.js`: the Monster Village, its tower and the gate to it in town (both editions)
+- `js/monster-village.js`: the Monster Village, its tower and the gate to it in the Fairy Village (both editions)
 - `js/word-villages.js`: the Cloud Village (letter teams) and the Word Camp (sight words), with the gates to them (both editions)
+- `js/train.js`: the train station in town, a stop in each village, the train card and the ride (both editions); `villageStars`, the stars each village needs
 - `js/kid-monsters.js`: the monsters she drew herself: their pixel art, voices and hellos, how they move, and her drawing in their dialog
 - `img/monsters/`: photos of her drawings, made by `tools/kid-drawings.py`

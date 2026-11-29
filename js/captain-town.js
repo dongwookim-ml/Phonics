@@ -1346,17 +1346,11 @@ function buildRobotTown() {
   rtAddGate(sc, [18, 21], 38, '#9fe0a0', toDino);
   const gp = tileCenter(sc, 19.5, 38);
   sc.signs.push({ x: gp.x, y: gp.y - 64, text: place('forest'), color: '#4fa35a', needStars: FOREST_STARS, links: toDino });
-  // Gate to the Drone Village at the east end of the lower road.
-  for (const [c, r] of [[37, 27], [38, 26], [38, 27], [39, 26], [39, 27]]) setTile(sc, c, r, 'road');
-  sc.objects = sc.objects.filter(o => !(o.tree && o.c0 >= 37 && o.r0 >= 26 && o.r0 <= 29));
-  for (let r = 26; r <= 29; r++) for (let c = 37; c <= 39; c++) tileAt(sc, c, r).blocked = false;
-  const toDrones = [26, 27].map(r => ({ c: 39, r, target: 'fairy', at: { c: 2, r: r - 14 }, icon: '🛸', style: 'gate', needStars: FAIRY_STARS }));
-  sc.links.push(...toDrones);
-  rtAddSideGate(sc, 38, [25, 28], '#9fd8ff', [38, 39], toDrones);
-  const dp = tileCenter(sc, 39, 25.5);
-  sc.signs.push({ x: dp.x, y: dp.y - 64, text: place('fairy'), color: '#3f8fd8', needStars: FAIRY_STARS, links: toDrones });
-  addTownMonsterGate(sc, rtAddSideGate); // js/monster-village.js, the same in both editions
+  // The Drone Village is past the Car Village now, and the Monster Village
+  // past it (the villages in the order their questions get harder); the
+  // train goes to any that is open (js/train.js).
   addTownCampGate(sc, rtAddSideGate); // js/word-villages.js
+  addTrainStation(sc); // js/train.js
   addMathVillageGate(sc);
   renderGround(sc);
   return sc;

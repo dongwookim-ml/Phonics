@@ -12,7 +12,7 @@ const MONSTER_TOWER_DOOR = [[12, 13], [13, 13]];
 // ---- The village ----------------------------------------------------------------
 
 // Lavender grass, a stone square round the tower and a path to the gate on
-// the east edge (back to town), glowing mushrooms, crystals and lanterns,
+// the east edge (back to the Fairy Village), glowing mushrooms, crystals and lanterns,
 // purple trees round the edge.
 function buildMonsterVillage() {
   const sc = makeScene('monster', MONSTER_N, MONSTER_N, 160, 60);
@@ -124,13 +124,13 @@ function buildMonsterVillage() {
   }
 
   for (const n of MONSTER_NPCS) sc.npcs.push(kidVillager(n));
-  // Gate back to town on the east edge.
-  // She comes out in town just past the gate's mat (a tap there goes back).
-  const toTown = [11, 12].map(r => ({ c: N - 1, r, target: 'town', at: { c: 2, r: r + 3 }, icon: isCaptain() ? '🤖' : '🌸', style: 'gate' }));
-  sc.links = [...toTown];
-  addSideGate(sc, N - 2, [10, 13], '#c8b8ff', [N - 2, N - 1], toTown);
+  // Gate back to the Fairy Village (the drone town) on the east edge.
+  // She comes out there just past the gate's mat (a tap there goes back).
+  const toFairy = [11, 12].map(r => ({ c: N - 1, r, target: 'fairy', at: { c: FAIRY_N - 3, r: r + 1 }, icon: isCaptain() ? '🛸' : '🧚', style: 'gate' }));
+  sc.links = [...toFairy];
+  addSideGate(sc, N - 2, [10, 13], '#c8b8ff', [N - 2, N - 1], toFairy);
   const tg = tileCenter(sc, N - 2, 11.5);
-  sc.signs.push({ x: tg.x, y: tg.y - 64, text: place('town'), color: isCaptain() ? '#3f8fd8' : '#ff8fc0', links: toTown });
+  sc.signs.push({ x: tg.x, y: tg.y - 64, text: place('fairy'), color: isCaptain() ? '#3f8fd8' : '#e070a8', links: toFairy });
   addCloudGate(sc); // js/word-villages.js
   sc.start = { c: N - 3, r: 11 };
   renderGround(sc);
@@ -408,20 +408,19 @@ function buildMonsterTower2() {
   return sc;
 }
 
-// ---- The gate in town ------------------------------------------------------------------
+// ---- The gate in the Fairy Village --------------------------------------------
 
-// At the west end of the town's upper road, in both editions: the road runs
-// on through the ring of trees, which make way. `sideGate` is the edition's
-// own (addSideGate, rtAddSideGate).
-function addTownMonsterGate(sc, sideGate) {
-  for (const [c, r] of [[0, 14], [0, 15], [1, 14], [1, 15], [2, 15]]) setTile(sc, c, r, 'road');
-  const gone = o => o.tree && o.c0 <= 2 && o.r0 >= 12 && o.r0 <= 17;
+// On the Fairy Village's (the drone town's) east edge, at the end of its
+// path across: the villages open in the order their questions get harder.
+// `sideGate` is the edition's own (addSideGate, rtAddSideGate).
+function addFairyMonsterGate(sc, sideGate) {
+  const E = sc.W - 1;
+  const gone = o => o.tree && o.c0 >= E - 2 && o.r0 >= 10 && o.r0 <= 15;
   for (const o of sc.objects.filter(gone)) tileAt(sc, o.c0, o.r0).blocked = false;
   sc.objects = sc.objects.filter(o => !gone(o));
-  for (let r = 13; r <= 16; r++) for (let c = 0; c <= 2; c++) tileAt(sc, c, r).blocked = false;
-  const links = [14, 15].map(r => ({ c: 0, r, target: 'monster', at: { c: MONSTER_N - 3, r: r - 3 }, icon: '👾', style: 'gate', needStars: MONSTER_STARS }));
+  const links = [12, 13].map(r => ({ c: E, r, target: 'monster', at: { c: MONSTER_N - 3, r: r - 1 }, icon: '👾', style: 'gate', needStars: MONSTER_STARS }));
   sc.links.push(...links);
-  sideGate(sc, 1, [13, 16], '#c8b8ff', [0, 1], links);
-  const gp = tileCenter(sc, 1, 14.5);
+  sideGate(sc, E - 1, [11, 14], '#c8b8ff', [E - 1, E], links);
+  const gp = tileCenter(sc, E - 1, 12.5);
   sc.signs.push({ x: gp.x, y: gp.y - 64, text: place('monster'), color: '#8f5ad8', needStars: MONSTER_STARS, links });
 }

@@ -317,9 +317,9 @@ function buildVillainCave() {
     sc.npcs.push(npc);
   }
   sc.caught = [];
-  // Back out to the Dinosaur Village (the forest) through the mat at the front.
+  // Back out to the Car Village (the unicorns') through the mat at the front.
   for (const c of [7, 8]) tileAt(sc, c, sc.D - 1).mat = '#ffd34d';
-  sc.links = [7, 8].map(c => ({ c, r: sc.D - 1, target: 'forest', at: { c: 3, r: 16 + (c - 7) }, icon: '🦖' }));
+  sc.links = [7, 8].map(c => ({ c, r: sc.D - 1, target: 'unicorn', at: { c: 3, r: 16 + (c - 7) }, icon: '🚗' }));
   sc.start = { c: 7, r: sc.D - 2 };
   renderGround(sc);
   return sc;

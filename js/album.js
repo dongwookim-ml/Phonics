@@ -270,8 +270,8 @@ function renderGiftMeter(pop) {
 
 // The gates in the order they open: { key (the scene behind it), stars }.
 function albumGates() {
-  return [['forest', FOREST_STARS], ['fairy', FAIRY_STARS], ['unicorn', UNICORN_STARS], ['dungeon', DUNGEON_STARS], ['monster', MONSTER_STARS], ['cloud', CLOUD_STARS]]
-    .map(([key, stars]) => ({ key, stars })).sort((a, b) => a.stars - b.stars);
+  return ['forest', 'fairy', 'unicorn', 'dungeon', 'monster', 'cloud']
+    .map(key => ({ key, stars: villageStars(key) })) // js/train.js.sort((a, b) => a.stars - b.stars);
 }
 const GATE_LINES = { forest: 'openForest', fairy: 'openFairy', unicorn: 'openUnicorn', dungeon: 'openDungeon', monster: 'openMonster', cloud: 'openCloud' };
 
@@ -327,7 +327,7 @@ function gateFanfare(g) {
 // party would make it stutter).
 let gateTrail = null;
 const TRAIL_MS = 90000;
-const GATE_HOME = { forest: 'town', fairy: 'town', unicorn: 'forest', dungeon: 'forest', cloud: 'monster' };
+const GATE_HOME = { forest: 'town', unicorn: 'forest', dungeon: 'unicorn', fairy: 'unicorn', monster: 'fairy', cloud: 'monster' };
 function startGateTrail(g) {
   const built = Object.keys(state.scenes).find(n => (state.scenes[n].links || []).some(l => l.needStars === g.stars));
   const home = built || GATE_HOME[g.key];
@@ -342,6 +342,8 @@ function drawGateTrail(now) {
   const links = sc.links || [];
   let goals = links.filter(l => l.needStars === t.stars);
   if (!goals.length) goals = links.filter(l => l.target === t.home);
+  // Or to the train (js/train.js), which goes to any village that is open.
+  if (!goals.length && sc.trainStop) goals = sc.trainStop.front;
   if (!goals.length) { t.last = 0; return; }
   t.left -= t.last ? Math.min(100, now - t.last) : 0;
   t.last = now;

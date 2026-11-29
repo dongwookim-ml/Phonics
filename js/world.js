@@ -260,29 +260,13 @@ function buildTown() {
   addGate(sc, [18, 21], 38, '#b8a0e8', toForest);
   const gp = tileCenter(sc, 19.5, 38);
   sc.signs.push({ x: gp.x, y: gp.y - 64, text: place('forest'), color: '#8f70e0', needStars: FOREST_STARS, links: toForest });
-  addTownFairyGate(sc);
-  addTownMonsterGate(sc, addSideGate); // js/monster-village.js
   addTownCampGate(sc, addSideGate); // js/word-villages.js
+  addTrainStation(sc); // js/train.js
   addNeighborhoodEntrances(sc);
   addMathVillageGate(sc);
   placeTownVillagers(sc);
   renderGround(sc);
   return sc;
-}
-
-// Gate to the Fairy Village at the east end of the lower road. The road
-// runs on through the ring of trees, which are cleared out of its way.
-function addTownFairyGate(sc) {
-  for (const [c, r] of [[37, 27], [38, 26], [38, 27], [39, 26], [39, 27]]) setTile(sc, c, r, 'road');
-  // Trees on the road or right in front of the gate make way.
-  sc.objects = sc.objects.filter(o => !(o.tree && o.c0 >= 37 && o.r0 >= 26 && o.r0 <= 29));
-  for (let r = 26; r <= 29; r++) for (let c = 37; c <= 39; c++) tileAt(sc, c, r).blocked = false;
-  const links = [26, 27].map(r => ({ c: 39, r, target: 'fairy', at: { c: 2, r: r - 14 }, icon: '🧚', style: 'gate', needStars: FAIRY_STARS }));
-  sc.links.push(...links);
-  addSideGate(sc, 38, [25, 28], '#ffb0d8', [38, 39], links);
-  // The sign hangs a little toward the far post so it clears the T house sign.
-  const gp = tileCenter(sc, 39, 25.5);
-  sc.signs.push({ x: gp.x, y: gp.y - 64, text: place('fairy'), color: '#e070a8', needStars: FAIRY_STARS, links });
 }
 
 // Like addGate, for a gate on the left or right edge: the posts stand at
@@ -812,8 +796,8 @@ function buildForest() {
     sc.signs.push({ x: m.x, y: m.y - 21, text: '🍄', color: cap, plain: true });
     sc.lamps.push({ x: m.x + 15, y: m.y - 17 });
   }
-  // The Crystal Cave at the west end of the cross path, and the shop beside it.
-  const cave = addForestCave(sc);
+  // The train stop at the west end of the cross path (js/train.js), and the
+  // shop beside it. The Crystal Cave is in the Unicorn Village now.
   for (let r = 12; r <= 20; r++) for (let c = 0; c <= 3; c++) reserve(c, r);
   const shop = addForestShop(sc);
   for (let r = 12; r <= 17; r++) for (let c = 7; c <= 12; c++) reserve(c, r);
@@ -871,7 +855,6 @@ function buildForest() {
   addGate(sc, [14, 17], 28, '#ff9ec4', toUnicorn);
   const ug = tileCenter(sc, 15.5, 28);
   sc.signs.push({ x: ug.x, y: ug.y - 64, text: place('unicorn'), color: '#ff6fa8', needStars: UNICORN_STARS, links: toUnicorn });
-  sc.links.push(...cave);
   sc.npcs.push(shop.keeper);
   sc.start = { c: 14, r: 1 };
   renderGround(sc);
@@ -900,6 +883,9 @@ function buildUnicornVillage() {
   for (let c = 5; c <= 25; c++) lay(c, 16);
   for (let r = 16; r <= 26; r++) { lay(5, r); lay(25, r); }
   for (let c = 5; c <= 25; c++) lay(c, 26);
+  // A branch off the loop east to the Fairy Village's gate.
+  for (let c = 25; c < N; c++) lay(c, 15);
+  for (let c = 26; c < N; c++) lay(c, 14);
   // Crystal lake.
   for (let r = 18; r <= 24; r++) for (let c = 13; c <= 22; c++) {
     if (((c - 17.5) / 4) ** 2 + ((r - 21) / 2.6) ** 2 <= 1) setTile(sc, c, r, 'water');
@@ -951,6 +937,11 @@ function buildUnicornVillage() {
   }
   for (const n of UNICORN_NPCS) reserve(n.c, n.r);
   for (let r = 0; r <= 2; r++) for (let c = 13; c <= 17; c++) reserve(c, r);
+  // The Crystal Cave's hill on the west edge, by the loop, and the gate to
+  // the Fairy Village on the east edge.
+  const cave = addCaveHill(sc);
+  for (let r = 13; r <= 19; r++) for (let c = 0; c <= 4; c++) reserve(c, r);
+  for (let r = 12; r <= 17; r++) for (let c = N - 4; c < N; c++) reserve(c, r);
 
   // Cotton candy trees.
   const trees = [makeTree('cotton'), makeTree('candy'), makeTree('blossom'), makeTree('cotton'), makePlant('mintPine'), makePlant('lollipop'), makePlant('heartBush'), makePlant('tulips')];
@@ -983,6 +974,8 @@ function buildUnicornVillage() {
   addGate(sc, [13, 16], 1, '#b8a0e8', sc.links);
   const fg = tileCenter(sc, 14.5, 1);
   sc.signs.push({ x: fg.x, y: fg.y - 64, text: place('forest'), color: '#8f70e0', links: sc.links });
+  sc.links.push(...cave);
+  addUnicornFairyGate(sc, addSideGate, '#ffd0ec', '🧚', '#e070a8');
   sc.start = { c: 14, r: 1 };
   renderGround(sc);
   return sc;
@@ -990,9 +983,9 @@ function buildUnicornVillage() {
 
 // ---- Crystal Cave ------------------------------------------------------------
 
-// A rocky hill on the forest's west edge whose doorway leads into the cave.
-// Returns the links for the doorway tiles.
-function addForestCave(sc) {
+// A rocky hill on the Unicorn Village's west edge whose doorway leads into
+// the cave. Returns the links for the doorway tiles.
+function addCaveHill(sc) {
   for (let c = 2; c <= 4; c++) setTile(sc, c, 17, 'path');
   setTile(sc, 2, 16, 'path');
   block(sc, 0, 15, 2, 4);
@@ -1003,6 +996,19 @@ function addForestCave(sc) {
   sc.lamps.push({ x: m.x, y: m.y - 8 });
   sc.signs.push({ x: m.x, y: m.y - 70, text: place('dungeon'), color: '#8f70e0', needStars: DUNGEON_STARS, links });
   return links;
+}
+
+// The gate on the Unicorn Village's (the car town's) east edge, at the end
+// of the road's branch, to the Fairy Village (the drone town) and back from
+// its west gate. `sideGate` is the edition's own (addSideGate, rtAddSideGate).
+const UNICORN_FAIRY_GATE = { rows: [14, 15], back: r => ({ c: UNICORN_N - 3, r: r + 2 }) };
+function addUnicornFairyGate(sc, sideGate, mat, icon, color) {
+  const E = sc.W - 1;
+  const links = UNICORN_FAIRY_GATE.rows.map(r => ({ c: E, r, target: 'fairy', at: { c: 2, r: r - 2 }, icon, style: 'gate', needStars: villageStars('fairy') }));
+  sc.links.push(...links);
+  sideGate(sc, E - 1, [13, 16], mat, [E - 1, E], links);
+  const gp = tileCenter(sc, E - 1, 14.5);
+  sc.signs.push({ x: gp.x, y: gp.y - 64, text: place('fairy'), color, needStars: links[0].needStars, links });
 }
 
 // The Starlight Shop: a golden cottage on the cross path, its keeper outside.
@@ -1109,9 +1115,9 @@ function buildDungeon() {
     sc.npcs.push(npc);
   }
   sc.caught = [];
-  // Back out to the forest through the glowing mat at the front.
+  // Back out to the Unicorn Village through the glowing mat at the front.
   for (const c of [7, 8]) tileAt(sc, c, sc.D - 1).mat = '#bfefff';
-  sc.links = [7, 8].map(c => ({ c, r: sc.D - 1, target: 'forest', at: { c: 3, r: 16 + (c - 7) }, icon: '🌲' }));
+  sc.links = [7, 8].map(c => ({ c, r: sc.D - 1, target: 'unicorn', at: { c: 3, r: 16 + (c - 7) }, icon: '🦄' }));
   sc.start = { c: 7, r: sc.D - 2 };
   renderGround(sc);
   return sc;
@@ -1134,8 +1140,8 @@ function buildFairyVillage() {
   const reserved = new Set();
   const key = (c, r) => r * N + c;
   const reserve = (c, r) => reserved.add(key(c, r));
-  // Petal paths: one from the gate, one north to the queen, round a plaza.
-  for (let c = 0; c <= 22; c++) for (const r of [12, 13]) setTile(sc, c, r, 'petals');
+  // Petal paths: one across from gate to gate, one north to the queen, round a plaza.
+  for (let c = 0; c < N; c++) for (const r of [12, 13]) setTile(sc, c, r, 'petals');
   for (let r = 2; r <= 22; r++) for (const c of [12, 13]) setTile(sc, c, r, 'petals');
   for (let r = 8; r <= 17; r++) for (let c = 8; c <= 17; c++) if ((c - 12.5) ** 2 + (r - 12.5) ** 2 <= 10) setTile(sc, c, r, 'petals');
   // Lily pond.
@@ -1203,6 +1209,7 @@ function buildFairyVillage() {
   }
   for (const n of FAIRY_NPCS) reserve(n.c, n.r);
   for (let r = 10; r <= 15; r++) for (let c = 0; c <= 3; c++) reserve(c, r);
+  for (let r = 10; r <= 15; r++) for (let c = N - 4; c < N; c++) reserve(c, r);
 
   // Fairy rings of tiny glowing mushrooms on the lawn.
   sc.paintGround = g => {
@@ -1243,11 +1250,13 @@ function buildFairyVillage() {
     Object.assign(npc, { level: 5, gives: n.gives, badge: '✨' });
     sc.npcs.push(npc);
   }
-  // Gate back to town on the west edge.
-  sc.links = [12, 13].map(r => ({ c: 0, r, target: 'town', at: { c: 37, r: r + 14 }, icon: '🌸', style: 'gate' }));
+  // Gate back to the Unicorn Village on the west edge, on to the Monster
+  // Village on the east edge.
+  sc.links = [12, 13].map(r => ({ c: 0, r, target: 'unicorn', at: UNICORN_FAIRY_GATE.back(r), icon: '🦄', style: 'gate' }));
   addSideGate(sc, 1, [11, 14], '#ffd0ec', [0, 1], sc.links);
   const tg = tileCenter(sc, 1, 12.5);
-  sc.signs.push({ x: tg.x, y: tg.y - 64, text: place('town'), color: '#ff8fc0', links: sc.links });
+  sc.signs.push({ x: tg.x, y: tg.y - 64, text: place('unicorn'), color: '#ff6fa8', links: sc.links });
+  addFairyMonsterGate(sc, addSideGate); // js/monster-village.js
   sc.start = { c: 2, r: 12 };
   renderGround(sc);
   return sc;

@@ -332,7 +332,7 @@ function setPaused(on) {
 // js/cave-magic.js). Every close sets state.busy from this, so closing one
 // thing never frees the game under another, nor leaves it stuck with
 // nothing open.
-const BUSY_CARDS = ['dialog', 'reward', 'wardrobe', 'shop', 'salon', 'nail-salon', 'library', 'reader', 'feed', 'mini', 'sleep', 'album', 'quests', 'magic', 'math-ride'];
+const BUSY_CARDS = ['dialog', 'reward', 'wardrobe', 'shop', 'salon', 'nail-salon', 'library', 'reader', 'feed', 'mini', 'sleep', 'album', 'quests', 'magic', 'math-ride', 'train', 'train-ride'];
 function busyNow() {
   const shown = id => { const el = document.getElementById(id); return !!el && !el.classList.contains('hidden'); };
   return BUSY_CARDS.some(shown) || ui.fade.classList.contains('on') || !!document.querySelector('.parent-panel') || guide.asleep || caveFighting();
@@ -365,6 +365,7 @@ function sceneFor(target) {
     else return sceneFor('town');
     halloweenDress(state.scenes[target]); // js/halloween.js: only while it is Halloween
     christmasDress(state.scenes[target]); // js/christmas.js: only while it is Christmas
+    trainDress(state.scenes[target]); // js/train.js: a village's train stop
     // Back-to-front order for static objects; room walls go first.
     state.scenes[target].objects.sort((a, b) => (a.background ? -1 : 0) - (b.background ? -1 : 0) || (a.c0 + a.c1 + a.r0 + a.r1) - (b.c0 + b.c1 + b.r0 + b.r1));
   }
@@ -1630,8 +1631,7 @@ function shopPrice(slot, item) {
 
 // A village's own friends and treasures wait for her there until its gate
 // is open: fishing coins come long before, and the village gives them first.
-const VILLAGE_STARS = { forest: FOREST_STARS, unicorn: UNICORN_STARS, fairy: FAIRY_STARS };
-const notYet = item => Object.entries(VILLAGE_STARS).some(([k, stars]) => item[k] && starsEarned() < stars);
+const notYet = item => ['forest', 'unicorn', 'fairy'].some(k => item[k] && starsEarned() < villageStars(k));
 
 // Everything she doesn't own yet, shop treasures first (hairstyles are the salon's).
 function shopItems() {
@@ -2663,6 +2663,7 @@ function onPointer(e) {
 function tapObject(o, wx, wy, front) {
   const sc = state.scene;
   if(o.mathTrain){MathTrain.requestRide();return true;}
+  if (o.train) { trainTap(o); return true; } // the station or a village's stop (js/train.js)
   if (o.xmTap) { Sound.tap(); o.xmTap(o); return true; } // Christmas things to play with (js/christmas-play.js)
   if(o.mathHost){Sound.tap();talkTo(o.mathHost);return true;}
   // A staircase walks her to its foot and up (or down); any part of a
@@ -2712,7 +2713,7 @@ function tapOverlay(sc, wx, wy) {
     return true;
   }
   for (const sg of sc.signs) {
-    if (!sg.links && !sg.poster && !sg.react && !sg.shop && !sg.mathHost) continue;
+    if (!sg.links && !sg.poster && !sg.react && !sg.shop && !sg.mathHost && !sg.train) continue;
     if (sg.shown) {
       // A room's sign may be drawn pulled in from the edge (drawOverlay):
       // the tap counts where she sees it, with a little room around it.
@@ -2724,6 +2725,7 @@ function tapOverlay(sc, wx, wy) {
       if (Math.abs(wx - sg.x) > box.w / 2 + 4 || Math.abs(wy - sg.y) > Math.max(box.h / 2, sg.big ? 13 : 8)) continue;
     }
     if (sg.mathHost) talkTo(sg.mathHost);
+    else if (sg.train) trainTap(sg.train);
     else if (sg.shop) talkTo(sg.shop.keeper);
     else if (sg.links) goLink(sg.links, true);
     else if (sg.poster) touchPoster(sg);
@@ -2804,6 +2806,7 @@ const OUTSIDE_CARDS = [
   { id: 'library', close: () => { Sound.tap(); closeLibrary(); } },
   { id: 'album', close: closeAlbum, skip: e => albumUi.skipped === e },
   { id: 'quests', close: closeQuests, skip: e => questUi.skipped === e },
+  { id: 'train', close: () => { Sound.tap(); closeTrain(); } },
 ];
 let outsideAt = -Infinity; // when the last tap outside a card came (its click presses nothing)
 
