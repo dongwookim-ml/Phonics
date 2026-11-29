@@ -355,16 +355,20 @@ const XM_CANE = [
   'wwWwwWw',
 ];
 
-// A red sled with gold runners.
+// A wooden sled on red runners that curl up at the front.
 const XM_SLED = [
-  '.oooooooooooo..',
-  'orrrrrrrrrrrRo.',
-  'oRRRRRRRRRRRRo.',
-  '.oooooooooooo..',
-  '..y....y...y...',
-  'oyyyyyyyyyyyyyo',
-  '.ooooooooooooyo',
-  '.............o.',
+  '..................ooo...',
+  '.................orrRo..',
+  '.....oooooooooooorooRo..',
+  '....oaaacaaacaaacoo.oRo.',
+  '...oaaacaaacaaacao...oRo',
+  '..oaaacaaacaaacao....oRo',
+  '..ottttttttttttto...oRo.',
+  '..ooooooooooooooo..oRRo.',
+  '...oRo....oRo.....oRRo..',
+  '.oorrrrrrrrrrrrrrrRRo...',
+  'orRRRRRRRRRRRRRRRRRo....',
+  '.ooooooooooooooooooo....',
 ];
 
 // A penguin with an orange beak and feet.
@@ -848,7 +852,7 @@ function xmCap(src) {
 function xmIndoors(sc) {
   const cave = sc.kind === 'dungeon' || sc.caveWalls;
   if (sc.wallH && !cave) xmWalls(sc, sc.wallH);
-  if (sc.kind === 'room') return; // her own tree instead (xmRoom in js/christmas-play.js)
+  if (sc.herRoom) return; // her own tree instead (xmRoom in js/christmas-play.js)
   const spots = hwSpots(sc, (t, c, r) => c <= 1 || r <= 1);
   hwPlace(sc, spots, 1, 3, s => xmProp(sc, s, hwSprite(XM_TREE, XM_PAL), { word: 'tree', fx: 'xmtree' }, 1));
   if (sc.W * sc.D >= 70) hwPlace(sc, spots, 1, 3, s => xmProp(sc, s, hwSprite(XM_GIFTS, XM_PAL), { word: 'present', fx: 'gift' }));
