@@ -88,11 +88,11 @@ const XM_SANTA_PAL = { o: '#3a2a44', r: '#e8404a', R: '#b02838', w: '#ffffff', s
 function xmSantaSprite(lookKey, frame) {
   const key = `xmsanta|${frame}`;
   if (villagerCache.has(key)) return villagerCache.get(key);
-  const cv = makeCanvas(20, 34);
+  const cv = makeCanvas(20, 34, 1);
   const ctx = cv.getContext('2d');
   const rows = frame === 1 ? XM_SANTA.slice(0, -2).concat(['...okkko..okkko.', '..okkkko..okkkko']) : XM_SANTA;
   drawBitmap(ctx, rows, XM_SANTA_PAL, 2, 34 - rows.length);
-  const sprite = { canvas: cv, ax: 10, ay: 33 };
+  const sprite = { canvas: finePerson(cv, XM_SANTA_PAL, [34 - rows.length + 7, 34 - rows.length + 10]), ax: 10, ay: 33 };
   villagerCache.set(key, sprite);
   return sprite;
 }

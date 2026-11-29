@@ -634,6 +634,8 @@ function hwSprite(rows, pal, shadow = true, scale = 1) {
   const own = hwSprites.get(rows) || hwSprites.set(rows, new Map()).get(rows);
   const key = `${scale}|${shadow}`;
   if (own.has(key)) return own.get(key);
+  const fine = fineProp(rows, pal, shadow, scale); // js/fine-xmas.js: redrawn at full density
+  if (fine) { own.set(key, fine); return fine; }
   const w = Math.max(...rows.map(r => r.length)) * scale;
   const h = rows.length * scale;
   const cv = makeCanvas(w + 4, h + 2 * scale);

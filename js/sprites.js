@@ -129,20 +129,34 @@ function drawDiamond(ctx, ox, oy, color) {
   fillPoly(ctx, diamondPts(ox, oy), color);
 }
 
+// On a dense canvas (js/density.js) the ground patterns below get each
+// half-pixel (fx, fy) as well as the whole one (x, y) and draw finer
+// detail with it; fine(…) is the half-pixel cell as whole numbers.
+const fineCell = (x, y, fx, fy) => [Math.floor((fx === undefined ? x : fx) * 2), Math.floor((fy === undefined ? y : fy) * 2)];
+
 function drawGrass(ctx, ox, oy, c, r, flowers) {
-  fillPoly(ctx, diamondPts(ox, oy), (x, y) => {
-    const n = hash(x, y, 1);
-    if (n < 0.05) return '#b4ef8a';
-    if (n < 0.09) return '#79c96a';
-    const band = (x + y * 2 + Math.floor(hash(c, r, 2) * 6)) % 23 < 2;
-    return band ? '#95dc78' : ((c * 7 + r * 3) % 5 === 0 ? '#9be47d' : '#98e07b');
+  fillPoly(ctx, diamondPts(ox, oy), (x, y, fx, fy) => {
+    const [X, Y] = fineCell(x, y, fx, fy);
+    const n = hash(X, Y, 1);
+    if (n < 0.025) return '#b8f290';
+    if (n < 0.05) return '#7cca6c';
+    // Soft light and dark patches drifting over the lawn, and diagonal
+    // mowing bands.
+    const patch = hash(Math.floor(X / 9), Math.floor(Y / 5), 3);
+    const band = (X + Y * 2 + Math.floor(hash(c, r, 2) * 12)) % 46 < 3;
+    if (band) return '#93da77';
+    if (patch < 0.18) return '#a2e684';
+    if (patch > 0.86) return '#8fd474';
+    return (c * 7 + r * 3) % 5 === 0 ? '#9be47d' : '#98e07b';
   });
-  // Grass tufts.
-  for (let i = 0; i < 3; i++) {
-    const tx = ox + 8 + Math.floor(hash(c, r, 30 + i) * 16);
-    const ty = oy + 4 + Math.floor(hash(c, r, 40 + i) * 8);
-    px(ctx, tx, ty, 1, 2, '#6fbf5f');
-    px(ctx, tx + 2, ty + 1, 1, 1, '#6fbf5f');
+  // Grass tufts: a few blades, light on the left, dark on the right.
+  for (let i = 0; i < 4; i++) {
+    const tx = ox + 8 + Math.floor(hash(c, r, 30 + i) * 32) / 2;
+    const ty = oy + 4 + Math.floor(hash(c, r, 40 + i) * 16) / 2;
+    px(ctx, tx, ty, 0.5, 1.5, '#6fbf5f');
+    px(ctx, tx - 0.5, ty + 0.5, 0.5, 1, '#86d26e');
+    px(ctx, tx + 0.5, ty - 0.5, 0.5, 2, '#5aa850');
+    px(ctx, tx + 1, ty + 0.5, 0.5, 1, '#6fbf5f');
   }
   if (flowers) {
     const colors = ['#ff7fb4', '#ffe066', '#ffffff', '#c7a4ff', '#ff9e7a'];
@@ -151,29 +165,51 @@ function drawGrass(ctx, ox, oy, c, r, flowers) {
       const fx = ox + 7 + Math.floor(hash(c, r, 10 + i) * 18);
       const fy = oy + 3 + Math.floor(hash(c, r, 20 + i) * 10);
       const col = colors[Math.floor(hash(c, r, 50 + i) * colors.length)];
-      px(ctx, fx, fy + 1, 1, 2, '#4f9f48');
-      px(ctx, fx - 1, fy, 3, 1, col);
-      px(ctx, fx, fy - 1, 1, 3, col);
-      px(ctx, fx, fy, 1, 1, '#fff6b0');
+      // A stem with a leaf, five round petals and a yellow middle.
+      px(ctx, fx + 0.25, fy + 1, 0.5, 2, '#4f9f48');
+      px(ctx, fx + 0.75, fy + 2, 0.5, 0.5, '#6fbf5f');
+      px(ctx, fx - 0.5, fy - 0.5, 1, 1, col);
+      px(ctx, fx + 0.5, fy - 0.5, 1, 1, col);
+      px(ctx, fx - 0.75, fy + 0.25, 1, 0.75, col);
+      px(ctx, fx + 0.75, fy + 0.25, 1, 0.75, col);
+      px(ctx, fx, fy - 1, 1, 0.75, col);
+      px(ctx, fx, fy, 1, 0.5, '#fff6b0');
+      px(ctx, fx, fy, 0.5, 0.5, '#ffd34d');
     }
   }
 }
 
-// Cobblestones laid out in world space so the pattern runs across tiles.
+// Cobblestones laid out in world space so the pattern runs across tiles;
+// on a dense canvas each stone gets a thin lit edge, a shaded edge and
+// a few specks.
 function stonePattern(base, mortar, variants, size) {
-  return (x, y) => {
-    const u = x / 2 + y;
-    const v = y - x / 2;
+  return (x, y, fx, fy) => {
+    const X = fx === undefined ? x : fx;
+    const Y = fy === undefined ? y : fy;
+    const u = X / 2 + Y;
+    const v = Y - X / 2;
     const cu = Math.floor(u / size);
     const cv = Math.floor((v + (cu % 2) * size / 2) / size);
     const mu = ((u % size) + size) % size;
     const mv = (((v + (cu % 2) * size / 2) % size) + size) % size;
-    if (mu < 1 || mv < 1) return mortar;
+    const fine = fx !== undefined && densityStep > 0;
+    const edge = fine ? 0.5 : 1;
+    if (mu < edge || mv < edge) return mortar;
     const n = hash(cu, cv, 7);
-    if (mu < 2 && mv > 1) return shade(variants[Math.floor(n * variants.length)], 16);
-    return variants[Math.floor(n * variants.length)] || base;
+    const col = variants[Math.floor(n * variants.length)] || base;
+    if (fine) {
+      if (mu < 1.5 && mv > 0.5) return shade(col, 14);
+      if (mv > size - 1) return shade(col, -14);
+      const [A, B] = fineCell(x, y, fx, fy);
+      if (hash(A, B, 8) < 0.04) return shade(col, -18);
+      return col;
+    }
+    if (mu < 2 && mv > 1) return shade(col, 16);
+    return col;
   };
 }
+// Whether patterns may draw half-pixels (set while the town is dense).
+const densityStep = ART_D > 1 ? 1 : 0;
 
 function drawRoad(ctx, ox, oy) {
   fillPoly(ctx, diamondPts(ox, oy), stonePattern('#f2dccb', '#d8b9a6', ['#f5e2d2', '#f0d6c4', '#f8e8da', '#ecd0c0'], 6));
@@ -183,20 +219,29 @@ function drawPlaza(ctx, ox, oy) {
 }
 function drawWood(ctx, ox, oy, tint) {
   const base = tint || '#e0a878';
-  fillPoly(ctx, diamondPts(ox, oy), (x, y) => {
-    const u = x / 2 + y;           // along the planks
-    const v = y - x / 2;           // across the planks
+  fillPoly(ctx, diamondPts(ox, oy), (x, y, fx = x, fy = y) => {
+    const u = fx / 2 + fy;           // along the planks
+    const v = fy - fx / 2;           // across the planks
     const plank = Math.floor(v / 5);
     const mv = ((v % 5) + 5) % 5;
-    if (mv < 1) return shade(base, -40);
-    const seam = ((u + plank * 11) % 24 + 24) % 24 < 1;
+    const line = ART_D > 1 ? 0.5 : 1;
+    if (mv < line) return shade(base, -40);
+    if (ART_D > 1 && mv < 1) return shade(base, 14); // the lit edge of a plank
+    const seam = ((u + plank * 11) % 24 + 24) % 24 < line;
     if (seam) return shade(base, -30);
-    return shade(base, (hash(plank, 0, 3) - 0.5) * 24 + (hash(x, y, 9) < 0.04 ? -12 : 0));
+    const tone = (hash(plank, 0, 3) - 0.5) * 24;
+    // Grain: thin wavy darker lines along each plank, and a knot now and then.
+    const grain = ART_D > 1 && Math.abs(Math.sin(u * 0.35 + plank * 2.1) * 1.4 + 2.5 - mv) < 0.3 ? -10 : 0;
+    const [A, B] = fineCell(x, y, fx, fy);
+    return shade(base, tone + grain + (hash(A, B, 9) < 0.02 ? -12 : 0));
   });
 }
 function drawCarpet(ctx, ox, oy, color, edge) {
-  fillPoly(ctx, diamondPts(ox, oy), (x, y) => {
-    if (edge && hash(x, y, 4) < 0.08) return shade(color, 18);
+  fillPoly(ctx, diamondPts(ox, oy), (x, y, fx = x, fy = y) => {
+    const [X, Y] = fineCell(x, y, fx, fy);
+    if (edge && hash(X, Y, 4) < 0.05) return shade(color, 18);
+    // A woven pile: fine diagonal ridges.
+    if (ART_D > 1) return (X + Y) % 12 === 0 ? shade(color, -12) : (X - Y + 1200) % 12 === 0 ? shade(color, 8) : color;
     return (x + y) % 6 === 0 ? shade(color, -12) : color;
   });
 }
@@ -219,8 +264,8 @@ function drawDoormat(ctx, ox, oy, color) {
 }
 
 function drawWaterTile(ctx, ox, oy, c, r, t) {
-  fillPoly(ctx, diamondPts(ox, oy), (x, y) => {
-    const w = Math.sin(x * 0.31 + y * 0.9 - t * 2.1) + Math.sin(x * 0.13 - y * 0.4 + t * 1.3);
+  fillPoly(ctx, diamondPts(ox, oy), (x, y, fx = x, fy = y) => {
+    const w = Math.sin(fx * 0.31 + fy * 0.9 - t * 2.1) + Math.sin(fx * 0.13 - fy * 0.4 + t * 1.3);
     if (w > 1.75) return '#e6fbff';
     if (w > 1.3) return '#a8e6ff';
     if (w < -1.5) return '#4fa3e0';
@@ -2801,7 +2846,7 @@ function villagerSprite(lookKey, frame) {
   if (look.monster) return monsterSprite(look.monster, frame);
   if (look.draw) return look.draw(lookKey, frame);
   if (look.dino) return dinoFolkSprite(look.dino, frame);
-  const cv = makeCanvas(20, 34);
+  const cv = makeCanvas(20, 34, 1); // made fine below (js/fine-hero.js)
   const ctx = cv.getContext('2d');
   const OXv = 2;
   const OYv = 8;
@@ -2828,7 +2873,7 @@ function villagerSprite(lookKey, frame) {
   // at Christmas a Santa hat, an elf hat or antlers (js/christmas.js).
   const hat = halloweenHat(lookKey, look) || christmasHat(lookKey, look) || HATS[look.hat];
   if (hat) drawBitmap(ctx, hat.rows, hat.pal ? Object.assign({}, pal, hat.pal) : pal, OXv + hat.x, OYv + hat.y);
-  const sprite = { canvas: cv, ax: OXv + 8, ay: OYv + rows.length - 1 };
+  const sprite = { canvas: finePerson(cv, pal, [OYv + 3, OYv + 13]), ax: OXv + 8, ay: OYv + rows.length - 1 };
   villagerCache.set(key, sprite);
   return sprite;
 }

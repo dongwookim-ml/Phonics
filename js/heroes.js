@@ -127,7 +127,7 @@ function kitSprite(kit, look, outfit, frame) {
   const H = 34;
   const OXp = 2;
   const OYp = 5;
-  const cv = makeCanvas(W, H);
+  const cv = makeCanvas(W, H, 1); // made fine below (js/fine-hero.js)
   const ctx = cv.getContext('2d');
   const base = (kit.base && kit.base[look]) || {};
   const pal0 = heroPalette(outfit, look);
@@ -152,7 +152,7 @@ function kitSprite(kit, look, outfit, frame) {
   if (head) drawBitmap(ctx, head.rows, Object.assign({}, pal, head.pal), OXp + head.x, OYp + head.y);
   const hand = handArt(outfit.hand, look);
   if (hand) drawBitmap(ctx, hand.rows, Object.assign({}, pal, hand.pal), OXp + hand.x, OYp + hand.y);
-  const sprite = { canvas: cv, ax: OXp + 9, ay: OYp + 28, pal, ride: shape.ride };
+  const sprite = { canvas: finePerson(cv, pal, [OYp + 4, OYp + 13]), ax: OXp + 9, ay: OYp + 28, pal, ride: shape.ride };
   kitCache.set(key, sprite);
   return sprite;
 }
