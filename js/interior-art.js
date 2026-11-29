@@ -10,7 +10,12 @@ function drawWallPosterLetters(ctx, W, x, v, letter, color) {
   let pixels = WALL_LETTER_CACHE.get(key);
   if (!pixels) {
     const cv = makeCanvas(32, 28, 1), g = cv.getContext('2d');
-    drawLabel(g, 16, 14, letter + letter.toLowerCase(), { size: 20, ink: shade(color, -60), box: false });
+    const text = letter + letter.toLowerCase();
+    const look = { size: 20, ink: shade(color, -60), box: false, padX: 0, padY: 0 };
+    const box = labelBox(text, look);
+    // Wide pairs such as Mm and Ww need a little more room than Aa.
+    look.size = Math.floor(20 * Math.min(1, 28 / box.w, 24 / box.h));
+    drawLabel(g, 16, 14, text, look);
     const data = g.getImageData(0, 0, 32, 28).data;
     pixels = [];
     for (let y = 0; y < 28; y++) for (let u = 0; u < 32; u++) {

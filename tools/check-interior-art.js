@@ -50,6 +50,10 @@ const { launch } = require('./browser');
           drawWallPicture(ctx, wall({x:20,y:70},{x:80,y:70+60*slope}), 30, 25, word);
           if (!ctx.getImageData(0,0,100,100).data.some((v,i) => i%4===3 && v)) failures.push(`${word}: empty painting`);
         }
+        for (const [letter, pixels] of WALL_LETTER_CACHE) {
+          if (!pixels.length || pixels.some(([x,y]) => x < 1 || x > 30 || y < 1 || y > 26))
+            failures.push(`${letter}: poster lettering reaches the canvas edge`);
+        }
         return { frames, words: words.size, failures };
       });
       assert.deepEqual(errors, []);
