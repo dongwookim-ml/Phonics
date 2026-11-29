@@ -92,8 +92,8 @@ function buildCloudVillage() {
 }
 
 function drawCloudGround(ctx, ox, oy, c, r) {
-  fillPoly(ctx, diamondPts(ox, oy), (x, y) => {
-    const n = hash(x, y, 181);
+  fillPoly(ctx, diamondPts(ox, oy), (x, y, fx = x, fy = y) => {
+    const n = hash(Math.floor(fx * ART_D), Math.floor(fy * ART_D), 181); // specks in half pixels on a dense canvas
     if (n < 0.06) return '#ffffff';
     if (n < 0.12) return '#cfe3fb';
     if (n < 0.125) return hash(c, r, 182) < 0.5 ? '#ffe9a0' : '#ffd0ea';

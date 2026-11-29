@@ -368,16 +368,16 @@ if (isCaptain()) droneHats();
 
 // Mown airfield lawn in light and dark stripes.
 function drawDroneTurf(ctx, ox, oy, c, r) {
-  fillPoly(ctx, diamondPts(ox, oy), (x, y) => {
-    const n = hash(x, y, 5);
+  fillPoly(ctx, diamondPts(ox, oy), (x, y, fx = x, fy = y) => {
+    const n = hash(Math.floor(fx * ART_D), Math.floor(fy * ART_D), 5); // specks in half pixels on a dense canvas
     if (n < 0.04) return '#b8f090';
     if (n < 0.08) return '#6cbc5c';
     return (c + r) % 2 ? '#8ed872' : '#84cf68';
   });
 }
 function drawDroneTarmac(ctx, ox, oy) {
-  fillPoly(ctx, diamondPts(ox, oy), (x, y) => {
-    const n = hash(x, y, 6);
+  fillPoly(ctx, diamondPts(ox, oy), (x, y, fx = x, fy = y) => {
+    const n = hash(Math.floor(fx * ART_D), Math.floor(fy * ART_D), 6); // specks in half pixels on a dense canvas
     return n < 0.06 ? '#9aa2b4' : n < 0.11 ? '#727a8e' : '#848ca0';
   });
 }

@@ -380,8 +380,8 @@ function makeTree(variant, k = 1) {
 }
 
 function drawMoss(ctx, ox, oy, c, r, flowers) {
-  fillPoly(ctx, diamondPts(ox, oy), (x, y) => {
-    const n = hash(x, y, 1);
+  fillPoly(ctx, diamondPts(ox, oy), (x, y, fx = x, fy = y) => {
+    const n = hash(Math.floor(fx * ART_D), Math.floor(fy * ART_D), 1); // specks in half pixels on a dense canvas
     if (n < 0.05) return '#8fe0b0';
     if (n < 0.09) return '#3f8f78';
     return (c + r) % 2 ? '#5fb894' : '#58b08c';
@@ -3499,8 +3499,8 @@ TREE_PALETTES.cotton = { dark: '#e890c0', mid: '#ffc0e0', light: '#fff0f8', spar
 TREE_PALETTES.candy = { dark: '#70a8e8', mid: '#a8d8ff', light: '#e8f6ff', spark: '#ffd0f0', line: '#4878b0', sparks: 0.08 };
 
 function drawMeadow(ctx, ox, oy, c, r, flowers) {
-  fillPoly(ctx, diamondPts(ox, oy), (x, y) => {
-    const n = hash(x, y, 1);
+  fillPoly(ctx, diamondPts(ox, oy), (x, y, fx = x, fy = y) => {
+    const n = hash(Math.floor(fx * ART_D), Math.floor(fy * ART_D), 1); // specks in half pixels on a dense canvas
     if (n < 0.05) return '#e8fff0';
     if (n < 0.08) return '#a8e8c0';
     return (c * 3 + r) % 4 === 0 ? '#c4f4d0' : '#c0f0cc';
@@ -3914,8 +3914,8 @@ function drawFlying(ctx, sprite, x, y, flip) {
 
 // Soft pastel lawn with clover and tiny petals.
 function drawFairyGrass(ctx, ox, oy, c, r, flowers) {
-  fillPoly(ctx, diamondPts(ox, oy), (x, y) => {
-    const n = hash(x, y, 2);
+  fillPoly(ctx, diamondPts(ox, oy), (x, y, fx = x, fy = y) => {
+    const n = hash(Math.floor(fx * ART_D), Math.floor(fy * ART_D), 2); // specks in half pixels on a dense canvas
     if (n < 0.04) return '#f4ecff';
     if (n < 0.08) return '#a8e0b8';
     return (c * 5 + r * 3) % 7 === 0 ? '#c4eed0' : '#bfeacb';

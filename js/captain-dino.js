@@ -315,8 +315,8 @@ const DINO_DRAW = {
 
 // Bright jungle grass, with tropical flowers on some tiles.
 function drawJungleGrass(ctx, ox, oy, c, r, flowers) {
-  fillPoly(ctx, diamondPts(ox, oy), (x, y) => {
-    const n = hash(x, y, 5);
+  fillPoly(ctx, diamondPts(ox, oy), (x, y, fx = x, fy = y) => {
+    const n = hash(Math.floor(fx * ART_D), Math.floor(fy * ART_D), 5); // specks in half pixels on a dense canvas
     if (n < 0.05) return '#c4f590';
     if (n < 0.09) return '#58b048';
     return (c + r) % 2 ? '#86d25e' : '#7ecb58';
@@ -345,8 +345,8 @@ function drawJungleGrass(ctx, ox, oy, c, r, flowers) {
 
 // Sandy dirt path with pebbles, and now and then a big three-toed footprint.
 function drawDinoDirt(ctx, ox, oy, c, r) {
-  fillPoly(ctx, diamondPts(ox, oy), (x, y) => {
-    const n = hash(x, y, 6);
+  fillPoly(ctx, diamondPts(ox, oy), (x, y, fx = x, fy = y) => {
+    const n = hash(Math.floor(fx * ART_D), Math.floor(fy * ART_D), 6); // specks in half pixels on a dense canvas
     if (n < 0.04) return '#d8a860';
     if (n < 0.08) return '#fff2c8';
     if (hash(x >> 1, y >> 1, 7) < 0.03) return '#c8b8a0';

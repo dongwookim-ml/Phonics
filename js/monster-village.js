@@ -138,8 +138,8 @@ function buildMonsterVillage() {
 }
 
 function drawMonsterGrass(ctx, ox, oy, c, r) {
-  fillPoly(ctx, diamondPts(ox, oy), (x, y) => {
-    const n = hash(x, y, 81);
+  fillPoly(ctx, diamondPts(ox, oy), (x, y, fx = x, fy = y) => {
+    const n = hash(Math.floor(fx * ART_D), Math.floor(fy * ART_D), 81); // specks in half pixels on a dense canvas
     if (n < 0.05) return '#c8bcf4';
     if (n < 0.1) return '#8a7cc8';
     if (n < 0.12) return hash(c, r, 82) < 0.5 ? '#bfefff' : '#ffd0f0';
