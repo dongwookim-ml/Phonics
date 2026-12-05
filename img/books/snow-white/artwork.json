@@ -1,0 +1,46 @@
+{
+  "id": "snow-white",
+  "status": "Pending. Pages show their emoji picture until illustrations are added.",
+  "style": "Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio.",
+  "source": "Brothers Grimm, Little Snow-White (1812)",
+  "adaptation": "Original English retelling of the public-domain tale for listeners aged 5-7, one or two short sentences a page. No film scripts, songs or film-only characters.",
+  "encoding": {
+    "format": "WebP",
+    "maxWidth": 1280,
+    "quality": 82
+  },
+  "assets": [
+    {
+      "file": "page-01.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 1 of 8, Snow White, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: Snow White was a kind princess with hair as black as night. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-02.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 2 of 8, Snow White, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: The queen had a magic mirror. \"Who is the fairest of them all?\" she asked. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-03.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 3 of 8, Snow White, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: \"Snow White is!\" said the mirror. The queen was very angry. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-04.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 4 of 8, Snow White, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: Snow White ran into the forest. She found a tiny house with seven little beds. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-05.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 5 of 8, Snow White, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: Seven dwarfs lived there. \"Stay with us,\" they said. \"We will keep you safe.\" Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-06.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 6 of 8, Snow White, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: One day, the queen came dressed as an old woman. She gave Snow White a shiny red apple. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-07.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 7 of 8, Snow White, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: Snow White took one bite and fell into a deep, deep sleep. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-08.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 8 of 8, Snow White, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: A prince came to help. The bit of apple popped out, and Snow White woke up! Everyone cheered. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    }
+  ]
+}

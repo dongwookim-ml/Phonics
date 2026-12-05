@@ -77,6 +77,17 @@ characters across its pages, uses its first illustration as the cover, and
 provides Korean and English picture descriptions. Local `page-NN.webp` files
 and the generation notes live in each book's `img/books/` folder.
 
+Ten princess tales follow, retold in original simple English from the classic
+public-domain stories (no film scripts, songs or film-only characters), with
+eight pages and three questions each: Cinderella, Snow White, Sleeping Beauty,
+The Little Mermaid, Rapunzel, Beauty and the Beast, Aladdin, Mulan (from the
+old ballad), The Snow Queen and The Twelve Dancing Princesses. Endings are
+gentle for a five-year-old. They have no illustrations yet: each page shows
+its emoji picture, and `img/books/<id>/artwork.json` holds the source tale,
+style and per-page prompts for a later art pass. Story paragraphs leave room
+for Baloo's painted glyphs in both layouts, so a page that fits never shows a
+tiny scrollbar.
+
 Run `node tools/check-book-art.js` for image loading, page navigation, quizzes,
 responsive layout, emoji-only custom books, and the
 missing-image fallback in both editions and languages.
@@ -942,7 +953,7 @@ Custom names in this audit use live speech fallback rather than requiring record
 - **Royal library (castle 2nd floor)**: the two bookcases offer independent
   reading and listening, labeled “I can read” and “Story time.” Tap the listening
   bookcase, or the librarian's
-  "📖 책 읽어주세요" button, for twenty-three fairy tales and fables
+  "📖 책 읽어주세요" button, for thirty-three fairy tales and fables
   retold in simple English (8–12 illustrated pages each). The reader reads each sentence aloud and highlights it,
   turning pages on its own (⏸ pauses, ◀ ▶ turn pages, tap a sentence to hear
   it). After the last page come three questions; each right answer pays
@@ -958,10 +969,13 @@ Custom names in this audit use live speech fallback rather than requiring record
   one of twelve sight words (`SIGHT_WORDS`: the, a, I, is, to, see, go, no,
   my, we, said, you). Level 1 is short a (The Cat, I Can!, The Bag, The
   Tan Van), 2 any short vowel (The Big Pig, The Bug in the Cup, The Fox in
-  the Box, Gus on the Bus), 3 sh, ch, th, ck, ll, ss, ng (The Fish Wish,
-  Chuck the Duck, The Ring, The Ship in the Bath), 4 blends (Jump, Frog,
-  Jump!, The Best Gift, Fred the Crab, The Tent). All sixteen books are
-  illustrated (prompts in `img/books/<id>/artwork.json`). Each word is a big tile: a tap says the whole word, the
+  the Box, Gus on the Bus, Ten Beds), 3 sh, ch, th, ck, ll, ss, ng (The
+  Fish Wish, Chuck the Duck, The Ring, The Ship in the Bath, The Long Nap),
+  4 blends (Jump, Frog, Jump!, The Best Gift, Fred the Crab, The Tent, The
+  Red Dress, Kim Can Swim, The Frog in the Well). The first sixteen books
+  are illustrated (prompts in `img/books/<id>/artwork.json`); the five
+  princess books (a pea under ten beds, a long castle nap, a magic red
+  dress, a mermaid's rescue, a frog fetching a ring) show emoji pictures. Each word is a big tile: a tap says the whole word, the
   narrator's "cat!" (a sight word as it is, "the"), the tile and its word
   lit while it does; never letter by letter, as she sounds it out herself.
   ▶ reads the page slowly, but only shows once she has tapped every word
@@ -979,8 +993,8 @@ Custom names in this audit use live speech fallback rather than requiring record
   every word against it, the rule against the word bank in `js/data.js`,
   that every sound in it is one the game teaches, and that every picture
   is an emoji an older iPad has (Unicode 13 or before).
-  The reading bookcase also offers all twenty-three tales as **Stories I
-  can read**, for thirty-nine independent books in total (`SELF_BOOKS`).
+  The reading bookcase also offers all thirty-three tales as **Stories I
+  can read**, for fifty-four independent books in total (`SELF_BOOKS`).
   `SELF_STORY_BOOKS` derives these versions from `BOOKS`, keeping every
   sentence and its original picture. Each page shows one sentence, starts
   silently, and only turns when the child taps ➡. Tapping the sentence
@@ -988,7 +1002,7 @@ Custom names in this audit use live speech fallback rather than requiring record
   tap or eight seconds. Finishing pays one star once and counts for the
   reading quest. Its `self:<id>` log is separate from the listening book's
   completion and quiz coins; both appear in their own shelf counts, and
-  the parent panel lists all thirty-nine independent books. The original
+  the parent panel lists all fifty-four independent books. The original
   listening versions still narrate, turn pages and offer their quizzes.
 - **Village homes**: every home in the villages opens too: the forest's
   mushroom houses, the unicorn homes and stable, and the fairies' teacup
@@ -1215,8 +1229,9 @@ body text and bold buttons/headings. English learning text keeps Baloo 2,
 also bundled locally; mixed Korean/English labels use the same Korean
 fallback in the DOM and canvas. Both variable fonts and their OFL licenses
 are in `fonts/`, so the interface needs no external font service.
-Illustrated story paragraphs leave vertical space for the font's painted
-glyphs, avoiding unnecessary scrollbars on otherwise fitting text.
+Story paragraphs, illustrated or with emoji pictures, leave vertical space
+for the font's painted glyphs, avoiding unnecessary scrollbars on otherwise
+fitting text.
 
 Text in a box on the canvas (house and room signs, the bubbles over
 villagers, the library's shelf hints, the cave's speech bubbles, the 🎣

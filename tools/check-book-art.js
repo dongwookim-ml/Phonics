@@ -124,11 +124,13 @@ const root = path.join(__dirname, '..');
             check(!spoken.length && !library.playing && library.mode === 'self', `${story.id}: must start silently in independent mode`);
             for (let i = 0; i < story.pages.length; i++) {
               if (i) selfTurn(1);
+              // A tale without art yet shows its emoji picture instead.
               const img = document.querySelector('#rd-pic img');
-              await img.decode();
+              if (img) await img.decode();
+              else check(!expected[i].image && document.querySelector('#rd-pic').textContent === story.pages[i].pic, `${story.id} page ${i + 1}: emoji picture missing`);
               const paper = document.querySelector('#rd-paper').getBoundingClientRect();
               const button = document.querySelector('#rd-text .rd-sentence');
-              const r = button.getBoundingClientRect(), art = img.getBoundingClientRect();
+              const r = button.getBoundingClientRect(), art = (img || document.querySelector('#rd-pic')).getBoundingClientRect();
               check(r.height >= 52 && r.top >= paper.top && r.bottom <= paper.bottom + 1 && r.left >= paper.left && r.right <= paper.right && art.width > 0 && art.height > 0 && art.top >= paper.top && art.bottom <= paper.bottom + 1 && button.scrollWidth <= button.clientWidth + 1, `${story.id} page ${i + 1}: sentence/art overflow`);
               check(button.querySelector('.g').textContent === expected[i].text, `${story.id} page ${i + 1}: sentence missing`);
               check(document.querySelector('#rd-play').classList.contains('wait'), `${story.id} page ${i + 1}: help should wait`);

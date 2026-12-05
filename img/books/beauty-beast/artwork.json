@@ -1,0 +1,46 @@
+{
+  "id": "beauty-beast",
+  "status": "Pending. Pages show their emoji picture until illustrations are added.",
+  "style": "Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio.",
+  "source": "Jeanne-Marie Leprince de Beaumont, Beauty and the Beast (1756)",
+  "adaptation": "Original English retelling of the public-domain tale for listeners aged 5-7, one or two short sentences a page. No film scripts, songs or film-only characters.",
+  "encoding": {
+    "format": "WebP",
+    "maxWidth": 1280,
+    "quality": 82
+  },
+  "assets": [
+    {
+      "file": "page-01.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 1 of 8, Beauty and the Beast, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: A kind girl named Beauty lived with her father. She loved books and roses. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-02.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 2 of 8, Beauty and the Beast, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: One day, her father got lost in a storm and found a strange castle. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-03.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 3 of 8, Beauty and the Beast, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: He picked a rose for Beauty. \"Who took my rose?\" roared a big Beast. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-04.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 4 of 8, Beauty and the Beast, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: Beauty went to live at the castle, so her father could go home safely. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-05.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 5 of 8, Beauty and the Beast, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: The Beast was gentle and kind. Every night, they ate dinner and talked together. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-06.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 6 of 8, Beauty and the Beast, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: Beauty missed her father, so the Beast let her visit home. \"Please come back,\" he said. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-07.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 7 of 8, Beauty and the Beast, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: When she came back, the Beast was very sad. \"I love you, dear Beast,\" said Beauty. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-08.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 8 of 8, Beauty and the Beast, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: Her kind words broke a magic spell. The Beast turned into a prince, and they were happy forever. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    }
+  ]
+}

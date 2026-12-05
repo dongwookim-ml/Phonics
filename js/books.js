@@ -461,6 +461,194 @@ BOOKS.push(
   },
 );
 
+
+// Princess tales from the classic fairy tales, retold in our own simple words
+// for listening (one or two short sentences a page). No illustrations yet: each
+// page shows its emoji picture, and the art prompts wait in
+// img/books/<id>/artwork.json.
+BOOKS.push(
+  {
+    id: 'cinderella', title: "Cinderella", label: I18n.t('books.cinderella'), cover: "👠", color: '#f4c2e6',
+    pages: [
+      { text: "Cinderella lived with her stepmother and two stepsisters. They made her work all day.", pic: "👧🧹" },
+      { text: "One day, the king invited everyone to a grand ball at the castle.", pic: "🏰💌" },
+      { text: "The stepsisters went to the ball. Cinderella sat by the fire and cried.", pic: "👧🔥😢" },
+      { text: "Then her fairy godmother appeared. Swish! A pumpkin became a golden coach.", pic: "🧚✨🎃" },
+      { text: "Her old clothes became a sparkly gown and glass slippers. \"Come home by midnight!\" said her godmother.", pic: "👗👠" },
+      { text: "At the ball, Cinderella danced with the prince. Then the clock struck twelve!", pic: "💃🤴🕛" },
+      { text: "She ran home so fast that she left one glass slipper on the stairs.", pic: "👠🏃‍♀️" },
+      { text: "The prince looked everywhere. The slipper fit Cinderella perfectly, and they lived happily ever after.", pic: "👠👑💕" },
+    ],
+    quiz: [
+      { q: "What did the pumpkin become?", options: ["🐭 A little mouse", "✨ A golden coach", "🍰 A cake"], answer: 1 },
+      { q: "When did Cinderella have to come home?", options: ["🌅 In the morning", "🕛 At midnight", "🍽️ At dinner time"], answer: 1 },
+      { q: "What did Cinderella leave on the stairs?", options: ["👠 A glass slipper", "🧤 A glove", "👑 A crown"], answer: 0 },
+    ],
+  },
+  {
+    id: 'snow-white', title: "Snow White", label: I18n.t('books.snowWhite'), cover: "🍎", color: '#f7b0b8',
+    pages: [
+      { text: "Snow White was a kind princess with hair as black as night.", pic: "👸🖤" },
+      { text: "The queen had a magic mirror. \"Who is the fairest of them all?\" she asked.", pic: "👑🪞" },
+      { text: "\"Snow White is!\" said the mirror. The queen was very angry.", pic: "🪞😠" },
+      { text: "Snow White ran into the forest. She found a tiny house with seven little beds.", pic: "🌲🏠" },
+      { text: "Seven dwarfs lived there. \"Stay with us,\" they said. \"We will keep you safe.\"", pic: "⛏️👧" },
+      { text: "One day, the queen came dressed as an old woman. She gave Snow White a shiny red apple.", pic: "👵🍎" },
+      { text: "Snow White took one bite and fell into a deep, deep sleep.", pic: "🍎😴" },
+      { text: "A prince came to help. The bit of apple popped out, and Snow White woke up! Everyone cheered.", pic: "🤴✨👸" },
+    ],
+    quiz: [
+      { q: "Who did Snow White live with in the forest?", options: ["🐻 Three bears", "⛏️ Seven dwarfs", "🐷 Three pigs"], answer: 1 },
+      { q: "What did the queen give Snow White?", options: ["🍎 A red apple", "🍪 A cookie", "🌹 A rose"], answer: 0 },
+      { q: "What did the queen have?", options: ["🧹 A flying broom", "🐉 A dragon", "🪞 A magic mirror"], answer: 2 },
+    ],
+  },
+  {
+    id: 'sleeping-beauty', title: "Sleeping Beauty", label: I18n.t('books.sleepingBeauty'), cover: "🌹", color: '#e6c8f4',
+    pages: [
+      { text: "A king and queen had a baby princess. They invited the fairies to a big party.", pic: "👶👑🎉" },
+      { text: "The fairies gave her wishes. \"Be kind!\" \"Be clever!\" \"Sing sweetly!\"", pic: "🧚🎁" },
+      { text: "But one grumpy fairy was not invited. \"She will prick her finger and fall asleep!\" she said.", pic: "🧚😠" },
+      { text: "The king hid every spinning wheel in the land. The princess grew up happy.", pic: "👸🌸" },
+      { text: "One day, she found an old spinning wheel in a tower. Ouch! She pricked her finger.", pic: "🏰🧵" },
+      { text: "She fell fast asleep, and so did everyone in the castle. Even the cat!", pic: "😴🏰🐱" },
+      { text: "For a hundred years, roses grew all around the sleeping castle.", pic: "🌹🏰🌹" },
+      { text: "At last, a prince found the way in. The princess woke up, and everyone woke up with her!", pic: "🤴🌹👸" },
+    ],
+    quiz: [
+      { q: "What did the princess prick her finger on?", options: ["🧵 A spinning wheel", "🌵 A cactus", "✂️ Some scissors"], answer: 0 },
+      { q: "How long did the castle sleep?", options: ["🌙 One night", "💯 A hundred years", "📅 One week"], answer: 1 },
+      { q: "What grew around the castle?", options: ["🍄 Mushrooms", "🌻 Sunflowers", "🌹 Roses"], answer: 2 },
+    ],
+  },
+  {
+    id: 'little-mermaid', title: "The Little Mermaid", label: I18n.t('books.theLittleMermaid'), cover: "🧜‍♀️", color: '#a8e0f0',
+    pages: [
+      { text: "Deep under the sea lived a little mermaid with a beautiful voice.", pic: "🧜‍♀️🌊" },
+      { text: "She loved to swim up and look at the world above the waves.", pic: "🧜‍♀️☀️" },
+      { text: "A storm hit a ship, and a prince fell in. She carried him to the shore and sang to him.", pic: "⛈️🚢🤴" },
+      { text: "A sea witch gave her legs to walk on land. But the witch took her lovely voice.", pic: "🐙🎶" },
+      { text: "The mermaid met the prince again. She could not talk, but they played together every day.", pic: "🧜‍♀️🤴" },
+      { text: "The prince was looking for the girl who sang to him on the beach.", pic: "🤴🏖️🎵" },
+      { text: "Her sisters came with a gift. They gave the witch their long hair to get her voice back!", pic: "🧜‍♀️💝" },
+      { text: "The mermaid sang. \"It was you!\" said the prince, and they lived happily by the sea.", pic: "🎶💕🌊" },
+    ],
+    quiz: [
+      { q: "Where did the little mermaid live?", options: ["🏔️ On a mountain", "🌊 Under the sea", "🌳 In a forest"], answer: 1 },
+      { q: "What did the sea witch take?", options: ["🎤 Her voice", "🐚 Her shell", "👑 Her crown"], answer: 0 },
+      { q: "How did the prince know her?", options: ["👠 By her shoe", "💍 By her ring", "🎶 By her song"], answer: 2 },
+    ],
+  },
+  {
+    id: 'rapunzel', title: "Rapunzel", label: I18n.t('books.rapunzel'), cover: "💛", color: '#ffe3a0',
+    pages: [
+      { text: "Rapunzel lived in a tall tower with no door and no stairs.", pic: "🏰👧" },
+      { text: "She had very, very long golden hair.", pic: "👧💛" },
+      { text: "A witch called, \"Rapunzel, Rapunzel, let down your hair!\" Then she climbed up the long braid.", pic: "🧙‍♀️🏰" },
+      { text: "Rapunzel sang by the window. A prince riding by heard her lovely song.", pic: "🎵🤴🐎" },
+      { text: "He called out the same words, and Rapunzel let down her hair. Up he climbed!", pic: "🤴⬆️" },
+      { text: "Each time he came, he brought some silk. Rapunzel wove it into a long ladder.", pic: "🧶🪜" },
+      { text: "One night, she climbed down the ladder, and they ran far away from the tower.", pic: "🪜🌙" },
+      { text: "Rapunzel was free at last! She saw flowers, rivers and the whole wide world.", pic: "🌸🌈👧" },
+    ],
+    quiz: [
+      { q: "Where did Rapunzel live?", options: ["🏠 In a little cottage", "🏰 In a tall tower", "⛵ On a boat"], answer: 1 },
+      { q: "What was special about Rapunzel?", options: ["💛 Her very long hair", "👟 Her fast feet", "🦄 Her pet unicorn"], answer: 0 },
+      { q: "What did Rapunzel make to climb down?", options: ["🎈 A balloon", "🪂 A parachute", "🪜 A ladder"], answer: 2 },
+    ],
+  },
+  {
+    id: 'beauty-beast', title: "Beauty and the Beast", label: I18n.t('books.beautyAndTheBeast'), cover: "🌹", color: '#f0b8a8',
+    pages: [
+      { text: "A kind girl named Beauty lived with her father. She loved books and roses.", pic: "👧📚🌹" },
+      { text: "One day, her father got lost in a storm and found a strange castle.", pic: "🌧️🏰" },
+      { text: "He picked a rose for Beauty. \"Who took my rose?\" roared a big Beast.", pic: "🌹🦁" },
+      { text: "Beauty went to live at the castle, so her father could go home safely.", pic: "👧🏰" },
+      { text: "The Beast was gentle and kind. Every night, they ate dinner and talked together.", pic: "🍽️🦁👧" },
+      { text: "Beauty missed her father, so the Beast let her visit home. \"Please come back,\" he said.", pic: "🏠💭" },
+      { text: "When she came back, the Beast was very sad. \"I love you, dear Beast,\" said Beauty.", pic: "🦁😢👧" },
+      { text: "Her kind words broke a magic spell. The Beast turned into a prince, and they were happy forever.", pic: "✨🤴👧" },
+    ],
+    quiz: [
+      { q: "What did Beauty's father pick?", options: ["🍎 An apple", "🌹 A rose", "🍄 A mushroom"], answer: 1 },
+      { q: "What did Beauty and the Beast do every night?", options: ["🍽️ They ate dinner and talked", "⚽ They played football", "🏊 They went swimming"], answer: 0 },
+      { q: "What did the Beast turn into?", options: ["🐸 A frog", "🐉 A dragon", "🤴 A prince"], answer: 2 },
+    ],
+  },
+  {
+    id: 'aladdin', title: "Aladdin", label: I18n.t('books.aladdin'), cover: "🪔", color: '#ffd27a',
+    pages: [
+      { text: "Aladdin was a poor boy who lived in a big city far away.", pic: "👦🕌" },
+      { text: "A tricky magician asked him to fetch an old lamp from a deep cave.", pic: "🧙‍♂️🪔" },
+      { text: "Aladdin rubbed the dusty lamp. Whoosh! Out came a giant genie!", pic: "🪔💨🧞" },
+      { text: "\"I will grant your wishes,\" said the genie. First, Aladdin wished for food for his mother.", pic: "🧞🍞" },
+      { text: "Aladdin met a kind princess. They talked and laughed, and soon they were married.", pic: "👸👦💕" },
+      { text: "But the tricky magician took the lamp! He sent the princess and her palace far away.", pic: "🧙‍♂️🏰💨" },
+      { text: "Aladdin did not give up. He found the princess, and together they got the lamp back.", pic: "👦👸🪔" },
+      { text: "The genie carried the palace home again. Aladdin and the princess lived happily ever after.", pic: "🧞🏰✨" },
+    ],
+    quiz: [
+      { q: "What came out of the lamp?", options: ["🧞 A genie", "🐱 A cat", "🐦 A bird"], answer: 0 },
+      { q: "Where was the lamp?", options: ["🏰 In a castle", "🕳️ In a deep cave", "🌳 Up a tree"], answer: 1 },
+      { q: "Who took the lamp away?", options: ["👸 The princess", "🧞 The genie", "🧙‍♂️ The tricky magician"], answer: 2 },
+    ],
+  },
+  {
+    id: 'mulan', title: "Mulan", label: I18n.t('books.mulan'), cover: "🐎", color: '#f6a89a',
+    pages: [
+      { text: "Mulan sat at her loom, weaving cloth. Click-clack, click-clack.", pic: "👧🧵" },
+      { text: "One day, a letter came. The emperor needed one person from every family to join the army.", pic: "📜🏯" },
+      { text: "Mulan's father was old and tired. \"I will go in his place,\" said Mulan.", pic: "👴👧" },
+      { text: "She bought a fast horse and a saddle. Then she rode far away from home.", pic: "🐎💨" },
+      { text: "Mulan was brave and clever. For many years, she helped keep the land safe.", pic: "🛡️⭐" },
+      { text: "The emperor wanted to give her a big reward. \"I only want to go home,\" said Mulan.", pic: "🎁🏠" },
+      { text: "Her family ran out to hug her. Mulan put on her own dress and a flower in her hair.", pic: "🤗👗🌸" },
+      { text: "Her friends from the army were amazed. \"Mulan, we never knew you were a girl!\"", pic: "😮🎉" },
+    ],
+    quiz: [
+      { q: "Why did Mulan go in her father's place?", options: ["😴 He was sleeping", "👴 He was old and tired", "🎣 He went fishing"], answer: 1 },
+      { q: "What did Mulan ride?", options: ["🐎 A fast horse", "🐘 An elephant", "🚲 A bicycle"], answer: 0 },
+      { q: "What did Mulan want at the end?", options: ["💰 Lots of gold", "🏰 A castle", "🏠 To go home"], answer: 2 },
+    ],
+  },
+  {
+    id: 'snow-queen', title: "The Snow Queen", label: I18n.t('books.theSnowQueen'), cover: "❄️", color: '#bfe0ff',
+    pages: [
+      { text: "Gerda and Kay were best friends. They grew roses together by their windows.", pic: "👧👦🌹" },
+      { text: "One winter, a tiny bit of magic ice flew into Kay's eye. He became grumpy and cold.", pic: "❄️👦" },
+      { text: "The Snow Queen came in her white sleigh and took Kay away to her ice palace.", pic: "👸❄️🛷" },
+      { text: "Gerda set out to find him. She asked the flowers, the birds and the river for help.", pic: "👧🌸🐦" },
+      { text: "A friendly reindeer carried her far, far north, through the snow.", pic: "🦌❄️" },
+      { text: "In the icy palace, Kay sat all alone, playing with pieces of ice.", pic: "🏰❄️👦" },
+      { text: "Gerda hugged him and cried warm tears. The ice in his heart melted away!", pic: "🤗💧" },
+      { text: "Kay smiled again. Together, they went home to their roses, and it was spring.", pic: "🌹🌸☀️" },
+    ],
+    quiz: [
+      { q: "Who were best friends?", options: ["👧👦 Gerda and Kay", "👸🤴 A queen and a king", "🐻🐰 A bear and a bunny"], answer: 0 },
+      { q: "Who carried Gerda through the snow?", options: ["🐎 A horse", "🦌 A reindeer", "🐧 A penguin"], answer: 1 },
+      { q: "What melted the ice in Kay's heart?", options: ["🔥 A big fire", "☀️ The hot sun", "🤗 Gerda's warm hug"], answer: 2 },
+    ],
+  },
+  {
+    id: 'dancing-princesses', title: "The Twelve Dancing Princesses", label: I18n.t('books.theTwelveDancingPrincesses'), cover: "💃", color: '#d8c0f8',
+    pages: [
+      { text: "A king had twelve princess daughters. Every night, he locked their bedroom door.", pic: "👑🔒" },
+      { text: "But every morning, their dancing shoes were worn out! \"How?\" wondered the king.", pic: "👠😮" },
+      { text: "A kind soldier wanted to find out. A wise old woman gave him a magic cloak to hide in.", pic: "💂🧥✨" },
+      { text: "That night, the princesses opened a secret door in the floor. The soldier quietly followed them.", pic: "🚪🤫" },
+      { text: "They walked past trees with silver, gold and diamond leaves.", pic: "🌳✨💎" },
+      { text: "Then they crossed a lake in little boats, to a castle full of music.", pic: "🚣🏰🎵" },
+      { text: "The princesses danced all night, until their shoes had holes!", pic: "💃👠" },
+      { text: "The soldier told the king. The princesses laughed, and the king held a dancing party for everyone.", pic: "🎉💃👑" },
+    ],
+    quiz: [
+      { q: "What was worn out every morning?", options: ["👠 Their shoes", "🎀 Their ribbons", "🧦 Their socks"], answer: 0 },
+      { q: "What helped the soldier hide?", options: ["🎩 A tall hat", "🧥 A magic cloak", "📦 A big box"], answer: 1 },
+      { q: "What did the princesses do all night?", options: ["😴 They slept", "🍰 They baked cakes", "💃 They danced"], answer: 2 },
+    ],
+  },
+);
+
 // ---- I can read! ---------------------------------------------------------
 // Little books she reads herself (their own shelf in the library, above the
 // stories): one short sentence per page with a big picture, every word one
@@ -558,6 +746,17 @@ const DECODABLE_BOOKS = [
     ],
   },
   {
+    id: 'ten-beds', level: 2, title: "Ten Beds", label: I18n.t('books.tenBeds'), cover: "🛏️", color: '#f8c8e8',
+    pages: [
+      { text: "Kit is in a big bed.", pic: "👸🛏️" },
+      { text: "It is a bed on ten beds!", pic: "🛏️🛏️🛏️" },
+      { text: "Kit can not nap.", pic: "👸😣" },
+      { text: "A pip is in the bed!", pic: "🟢🛏️" },
+      { text: "Kit tips the pip on the rug.", pic: "👸🟢" },
+      { text: "Kit naps!", pic: "👸💤" },
+    ],
+  },
+  {
     id: 'fish-wish', level: 3, title: 'The Fish Wish', label: I18n.t('books.theFishSWish'), cover: '🐟', coverImage: 'img/books/fish-wish/page-01.webp', color: '#a8dcff',
     pages: [
       { text: 'Beth got a fish.', pic: '👧🐟', image: 'img/books/fish-wish/page-01.webp' },
@@ -597,6 +796,17 @@ const DECODABLE_BOOKS = [
       { text: 'Rock, rock, rock!', pic: '⛵🌊', image: 'img/books/ship-bath/page-04.webp', imageAlt: I18n.t('books.shipbathArt4') },
       { text: 'The duck fell in the bath!', pic: '🦆💦', image: 'img/books/ship-bath/page-05.webp', imageAlt: I18n.t('books.shipbathArt5') },
       { text: 'Josh had fun with the duck.', pic: '👦🦆😄', image: 'img/books/ship-bath/page-06.webp', imageAlt: I18n.t('books.shipbathArt6') },
+    ],
+  },
+  {
+    id: 'long-nap', level: 3, title: "The Long Nap", label: I18n.t('books.theLongNap'), cover: "💤", color: '#e0d0ff',
+    pages: [
+      { text: "The pin got Liz!", pic: "👸📍" },
+      { text: "Liz fell in a long nap.", pic: "👸💤" },
+      { text: "The king had a long nap.", pic: "👑💤" },
+      { text: "The dog had a long nap.", pic: "🐶💤" },
+      { text: "The bell rang, ding, ding!", pic: "🔔" },
+      { text: "Liz got up!", pic: "👸☀️" },
     ],
   },
   {
@@ -641,6 +851,39 @@ const DECODABLE_BOOKS = [
       { text: 'A big wind hit the tent!', pic: '💨⛺', image: 'img/books/the-tent/page-04.webp', imageAlt: I18n.t('books.thetentArt4') },
       { text: 'The tent fell flat!', pic: '⛺😮', image: 'img/books/the-tent/page-05.webp', imageAlt: I18n.t('books.thetentArt5') },
       { text: 'Dad set it up, and we slept.', pic: '⛺😴', image: 'img/books/the-tent/page-06.webp', imageAlt: I18n.t('books.thetentArt6') },
+    ],
+  },
+  {
+    id: 'red-dress', level: 4, title: "The Red Dress", label: I18n.t('books.theRedDress'), cover: "👗", color: '#ffb8c0',
+    pages: [
+      { text: "Meg is sad.", pic: "👧😢" },
+      { text: "Meg can not go with no dress.", pic: "👧🏰" },
+      { text: "Zap, zap, flash!", pic: "🪄✨" },
+      { text: "Meg is in a red dress!", pic: "👸👗" },
+      { text: "Meg can spin and spin.", pic: "💃" },
+      { text: "Meg had the best fun!", pic: "👸🎉" },
+    ],
+  },
+  {
+    id: 'kim-swim', level: 4, title: "Kim Can Swim", label: I18n.t('books.kimCanSwim'), cover: "🧜‍♀️", color: '#a8e4f8',
+    pages: [
+      { text: "Kim can swim.", pic: "🧜‍♀️🌊" },
+      { text: "Kim swims to a big ship.", pic: "🧜‍♀️🚢" },
+      { text: "Kim sings a song.", pic: "🧜‍♀️🎵" },
+      { text: "A lad on the ship hums the song.", pic: "👦🚢🎵" },
+      { text: "The lad fell in with a splash!", pic: "👦💦" },
+      { text: "Kim helps the lad swim back.", pic: "🧜‍♀️👦" },
+    ],
+  },
+  {
+    id: 'frog-well', level: 4, title: "The Frog in the Well", label: I18n.t('books.theFrogInTheWell'), cover: "🐸", color: '#b8e8a8',
+    pages: [
+      { text: "A frog sat in a well.", pic: "🐸🕳️" },
+      { text: "Nell lost a ring in the well.", pic: "👸💍" },
+      { text: "The frog swam and got the ring.", pic: "🐸💍" },
+      { text: "Nell gets the ring back.", pic: "👸💍✨" },
+      { text: "Nell and the frog had a snack.", pic: "👸🐸🍪" },
+      { text: "The frog is the best pal!", pic: "🐸💕" },
     ],
   },
 ];

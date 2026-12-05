@@ -1,0 +1,46 @@
+{
+  "id": "little-mermaid",
+  "status": "Pending. Pages show their emoji picture until illustrations are added.",
+  "style": "Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio.",
+  "source": "Hans Christian Andersen, The Little Mermaid (1837)",
+  "adaptation": "Original English retelling of the public-domain tale for listeners aged 5-7, one or two short sentences a page. No film scripts, songs or film-only characters.",
+  "encoding": {
+    "format": "WebP",
+    "maxWidth": 1280,
+    "quality": 82
+  },
+  "assets": [
+    {
+      "file": "page-01.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 1 of 8, The Little Mermaid, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: Deep under the sea lived a little mermaid with a beautiful voice. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-02.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 2 of 8, The Little Mermaid, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: She loved to swim up and look at the world above the waves. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-03.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 3 of 8, The Little Mermaid, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: A storm hit a ship, and a prince fell in. She carried him to the shore and sang to him. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-04.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 4 of 8, The Little Mermaid, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: A sea witch gave her legs to walk on land. But the witch took her lovely voice. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-05.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 5 of 8, The Little Mermaid, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: The mermaid met the prince again. She could not talk, but they played together every day. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-06.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 6 of 8, The Little Mermaid, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: The prince was looking for the girl who sang to him on the beach. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-07.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 7 of 8, The Little Mermaid, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: Her sisters came with a gift. They gave the witch their long hair to get her voice back! Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-08.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 8 of 8, The Little Mermaid, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: The mermaid sang. \"It was you!\" said the prince, and they lived happily by the sea. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    }
+  ]
+}

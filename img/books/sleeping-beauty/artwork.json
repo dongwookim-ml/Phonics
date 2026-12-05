@@ -1,0 +1,46 @@
+{
+  "id": "sleeping-beauty",
+  "status": "Pending. Pages show their emoji picture until illustrations are added.",
+  "style": "Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio.",
+  "source": "Charles Perrault, The Sleeping Beauty in the Wood (1697); Brothers Grimm, Briar Rose",
+  "adaptation": "Original English retelling of the public-domain tale for listeners aged 5-7, one or two short sentences a page. No film scripts, songs or film-only characters.",
+  "encoding": {
+    "format": "WebP",
+    "maxWidth": 1280,
+    "quality": 82
+  },
+  "assets": [
+    {
+      "file": "page-01.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 1 of 8, Sleeping Beauty, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: A king and queen had a baby princess. They invited the fairies to a big party. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-02.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 2 of 8, Sleeping Beauty, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: The fairies gave her wishes. \"Be kind!\" \"Be clever!\" \"Sing sweetly!\" Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-03.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 3 of 8, Sleeping Beauty, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: But one grumpy fairy was not invited. \"She will prick her finger and fall asleep!\" she said. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-04.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 4 of 8, Sleeping Beauty, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: The king hid every spinning wheel in the land. The princess grew up happy. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-05.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 5 of 8, Sleeping Beauty, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: One day, she found an old spinning wheel in a tower. Ouch! She pricked her finger. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-06.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 6 of 8, Sleeping Beauty, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: She fell fast asleep, and so did everyone in the castle. Even the cat! Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-07.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 7 of 8, Sleeping Beauty, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: For a hundred years, roses grew all around the sleeping castle. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-08.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 8 of 8, Sleeping Beauty, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: At last, a prince found the way in. The princess woke up, and everyone woke up with her! Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    }
+  ]
+}

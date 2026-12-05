@@ -1,0 +1,46 @@
+{
+  "id": "rapunzel",
+  "status": "Pending. Pages show their emoji picture until illustrations are added.",
+  "style": "Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio.",
+  "source": "Brothers Grimm, Rapunzel (1812)",
+  "adaptation": "Original English retelling of the public-domain tale for listeners aged 5-7, one or two short sentences a page. No film scripts, songs or film-only characters.",
+  "encoding": {
+    "format": "WebP",
+    "maxWidth": 1280,
+    "quality": 82
+  },
+  "assets": [
+    {
+      "file": "page-01.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 1 of 8, Rapunzel, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: Rapunzel lived in a tall tower with no door and no stairs. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-02.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 2 of 8, Rapunzel, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: She had very, very long golden hair. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-03.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 3 of 8, Rapunzel, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: A witch called, \"Rapunzel, Rapunzel, let down your hair!\" Then she climbed up the long braid. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-04.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 4 of 8, Rapunzel, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: Rapunzel sang by the window. A prince riding by heard her lovely song. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-05.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 5 of 8, Rapunzel, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: He called out the same words, and Rapunzel let down her hair. Up he climbed! Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-06.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 6 of 8, Rapunzel, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: Each time he came, he brought some silk. Rapunzel wove it into a long ladder. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-07.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 7 of 8, Rapunzel, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: One night, she climbed down the ladder, and they ran far away from the tower. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    },
+    {
+      "file": "page-08.webp",
+      "prompt": "Use case: illustration-story. Original landscape 3:2 children's reading book page 8 of 8, Rapunzel, ages 5-7. Style: Soft, bright watercolor fairy-tale illustration with delicate ink outlines and gentle light. Friendly storybook characters for ages 5-7, not realistic photographs, not in the style of any film studio. Scene: Rapunzel was free at last! She saw flowers, rivers and the whole wide world. Emotions explicit and readable at tablet size. One scene per image, no text, captions, letters, page numbers, watermark, logos, symbols, panels or diagrams."
+    }
+  ]
+}
