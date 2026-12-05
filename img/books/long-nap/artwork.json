@@ -1,0 +1,39 @@
+{
+  "id": "long-nap",
+  "status": "Complete. Individual WebP illustrations are connected to every page and the cover in js/books.js.",
+  "method": "OpenAI built-in imagegen; individual illustrations and consistent scene sheets encoded as separate WebP page assets.",
+  "style": "Warm pencil and watercolor on lavender-tinted paper, sleepy dusk palette of lilac, honey and rose, soft rounded shapes",
+  "reference": "Liz: a princess about seven, short ginger hair, freckles, lilac dress, small silver crown. A sewing pin in a red pincushion. The king: round and jolly, brown beard, gold crown, red robe. The dog: small fluffy white dog with a pink collar. A big brass bell in the castle tower. A cosy castle with soft cushions.",
+  "encoding": {
+    "format": "WebP",
+    "maxWidth": 1280,
+    "quality": 82
+  },
+  "assets": [
+    {
+      "file": "page-01.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 1 of 6, The Long Nap. Style: Warm pencil and watercolor on lavender-tinted paper, sleepy dusk palette of lilac, honey and rose, soft rounded shapes. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Liz: a princess about seven, short ginger hair, freckles, lilac dress, small silver crown. A sewing pin in a red pincushion. The king: round and jolly, brown beard, gold crown, red robe. The dog: small fluffy white dog with a pink collar. A big brass bell in the castle tower. A cosy castle with soft cushions. Scene: Liz touches a sewing pin in a red pincushion and pulls her fingertip back with an 'oops' face. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-02.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 2 of 6, The Long Nap. Style: Warm pencil and watercolor on lavender-tinted paper, sleepy dusk palette of lilac, honey and rose, soft rounded shapes. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Liz: a princess about seven, short ginger hair, freckles, lilac dress, small silver crown. A sewing pin in a red pincushion. The king: round and jolly, brown beard, gold crown, red robe. The dog: small fluffy white dog with a pink collar. A big brass bell in the castle tower. A cosy castle with soft cushions. Scene: Liz alone yawns and falls asleep on a cushioned window seat; no other characters in the picture. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-03.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 3 of 6, The Long Nap. Style: Warm pencil and watercolor on lavender-tinted paper, sleepy dusk palette of lilac, honey and rose, soft rounded shapes. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Liz: a princess about seven, short ginger hair, freckles, lilac dress, small silver crown. A sewing pin in a red pincushion. The king: round and jolly, brown beard, gold crown, red robe. The dog: small fluffy white dog with a pink collar. A big brass bell in the castle tower. A cosy castle with soft cushions. Scene: The king alone snores asleep on his throne, his crown tilted; Liz and the dog are not in the picture. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-04.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 4 of 6, The Long Nap. Style: Warm pencil and watercolor on lavender-tinted paper, sleepy dusk palette of lilac, honey and rose, soft rounded shapes. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Liz: a princess about seven, short ginger hair, freckles, lilac dress, small silver crown. A sewing pin in a red pincushion. The king: round and jolly, brown beard, gold crown, red robe. The dog: small fluffy white dog with a pink collar. A big brass bell in the castle tower. A cosy castle with soft cushions. Scene: The small white dog sleeps curled up on a rug. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-05.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 5 of 6, The Long Nap. Style: Warm pencil and watercolor on lavender-tinted paper, sleepy dusk palette of lilac, honey and rose, soft rounded shapes. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Liz: a princess about seven, short ginger hair, freckles, lilac dress, small silver crown. A sewing pin in a red pincushion. The king: round and jolly, brown beard, gold crown, red robe. The dog: small fluffy white dog with a pink collar. A big brass bell in the castle tower. A cosy castle with soft cushions. Scene: A big brass bell swings and rings loudly in the castle tower; Liz is still asleep on her window seat below. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-06.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 6 of 6, The Long Nap. Style: Warm pencil and watercolor on lavender-tinted paper, sleepy dusk palette of lilac, honey and rose, soft rounded shapes. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Liz: a princess about seven, short ginger hair, freckles, lilac dress, small silver crown. A sewing pin in a red pincushion. The king: round and jolly, brown beard, gold crown, red robe. The dog: small fluffy white dog with a pink collar. A big brass bell in the castle tower. A cosy castle with soft cushions. Scene: Liz wakes up, stretching and smiling in bright morning sunshine. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    }
+  ],
+  "generatedOn": "2026-12-05"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "frog-well",
+  "status": "Complete. Individual WebP illustrations are connected to every page and the cover in js/books.js.",
+  "method": "OpenAI built-in imagegen; individual illustrations and consistent scene sheets encoded as separate WebP page assets.",
+  "style": "Linocut block print with simple carved shapes and visible ink texture, olive green, coral and cream",
+  "reference": "The frog: plump lime-green frog with big round eyes and a pale belly. Nell: a princess about seven, light brown skin, black hair in two braids, mint-green dress, tiny gold crown. Her gold ring. An old round stone well in a castle garden.",
+  "encoding": {
+    "format": "WebP",
+    "maxWidth": 1280,
+    "quality": 82
+  },
+  "assets": [
+    {
+      "file": "page-01.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 1 of 6, The Frog in the Well. Style: Linocut block print with simple carved shapes and visible ink texture, olive green, coral and cream. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): The frog: plump lime-green frog with big round eyes and a pale belly. Nell: a princess about seven, light brown skin, black hair in two braids, mint-green dress, tiny gold crown. Her gold ring. An old round stone well in a castle garden. Scene: A frog sits on a mossy ledge inside an old stone well, looking up at the light. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-02.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 2 of 6, The Frog in the Well. Style: Linocut block print with simple carved shapes and visible ink texture, olive green, coral and cream. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): The frog: plump lime-green frog with big round eyes and a pale belly. Nell: a princess about seven, light brown skin, black hair in two braids, mint-green dress, tiny gold crown. Her gold ring. An old round stone well in a castle garden. Scene: Nell leans over the stone well and gasps as her gold ring falls into the water. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-03.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 3 of 6, The Frog in the Well. Style: Linocut block print with simple carved shapes and visible ink texture, olive green, coral and cream. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): The frog: plump lime-green frog with big round eyes and a pale belly. Nell: a princess about seven, light brown skin, black hair in two braids, mint-green dress, tiny gold crown. Her gold ring. An old round stone well in a castle garden. Scene: The frog swims down through the clear well water and grabs the gold ring. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-04.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 4 of 6, The Frog in the Well. Style: Linocut block print with simple carved shapes and visible ink texture, olive green, coral and cream. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): The frog: plump lime-green frog with big round eyes and a pale belly. Nell: a princess about seven, light brown skin, black hair in two braids, mint-green dress, tiny gold crown. Her gold ring. An old round stone well in a castle garden. Scene: The frog hands Nell the gold ring on the edge of the well; Nell smiles brightly. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-05.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 5 of 6, The Frog in the Well. Style: Linocut block print with simple carved shapes and visible ink texture, olive green, coral and cream. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): The frog: plump lime-green frog with big round eyes and a pale belly. Nell: a princess about seven, light brown skin, black hair in two braids, mint-green dress, tiny gold crown. Her gold ring. An old round stone well in a castle garden. Scene: Nell and the frog share a picnic snack of cookies and berries on a blanket by the well. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-06.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 6 of 6, The Frog in the Well. Style: Linocut block print with simple carved shapes and visible ink texture, olive green, coral and cream. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): The frog: plump lime-green frog with big round eyes and a pale belly. Nell: a princess about seven, light brown skin, black hair in two braids, mint-green dress, tiny gold crown. Her gold ring. An old round stone well in a castle garden. Scene: Nell and the frog sit side by side, best pals, smiling at the sunset. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    }
+  ],
+  "generatedOn": "2026-12-05"
+}

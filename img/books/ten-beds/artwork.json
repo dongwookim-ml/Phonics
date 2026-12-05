@@ -1,0 +1,39 @@
+{
+  "id": "ten-beds",
+  "status": "Complete. Individual WebP illustrations are connected to every page and the cover in js/books.js.",
+  "method": "OpenAI built-in imagegen; individual illustrations and consistent scene sheets encoded as separate WebP page assets.",
+  "style": "Soft needle-felted wool miniature diorama with fuzzy textures, tiny stitched details and warm lamplight, candy pink, lemon and mint",
+  "reference": "Kit: a little princess about six, brown skin, black puffy curls in two buns, tiny gold crown, lemon-yellow nightgown. A cosy castle bedroom. The tall stack of ten mattresses, each with a different patterned cover (stripes, dots, checks, flowers). The pip: one tiny round green pea. A round fluffy pink rug.",
+  "encoding": {
+    "format": "WebP",
+    "maxWidth": 1280,
+    "quality": 82
+  },
+  "assets": [
+    {
+      "file": "page-01.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 1 of 6, Ten Beds. Style: Soft needle-felted wool miniature diorama with fuzzy textures, tiny stitched details and warm lamplight, candy pink, lemon and mint. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Kit: a little princess about six, brown skin, black puffy curls in two buns, tiny gold crown, lemon-yellow nightgown. A cosy castle bedroom. The tall stack of ten mattresses, each with a different patterned cover (stripes, dots, checks, flowers). The pip: one tiny round green pea. A round fluffy pink rug. Scene: Kit the little princess sits up in a big cosy bed, yawning, in her castle bedroom. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-02.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 2 of 6, Ten Beds. Style: Soft needle-felted wool miniature diorama with fuzzy textures, tiny stitched details and warm lamplight, candy pink, lemon and mint. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Kit: a little princess about six, brown skin, black puffy curls in two buns, tiny gold crown, lemon-yellow nightgown. A cosy castle bedroom. The tall stack of ten mattresses, each with a different patterned cover (stripes, dots, checks, flowers). The pip: one tiny round green pea. A round fluffy pink rug. Scene: Kit sits on top of a very tall stack of ten mattresses with different patterned covers, peeking over the edge. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-03.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 3 of 6, Ten Beds. Style: Soft needle-felted wool miniature diorama with fuzzy textures, tiny stitched details and warm lamplight, candy pink, lemon and mint. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Kit: a little princess about six, brown skin, black puffy curls in two buns, tiny gold crown, lemon-yellow nightgown. A cosy castle bedroom. The tall stack of ten mattresses, each with a different patterned cover (stripes, dots, checks, flowers). The pip: one tiny round green pea. A round fluffy pink rug. Scene: Kit tosses and turns on top of the tall stack, eyes wide open, grumpy and uncomfortable. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-04.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 4 of 6, Ten Beds. Style: Soft needle-felted wool miniature diorama with fuzzy textures, tiny stitched details and warm lamplight, candy pink, lemon and mint. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Kit: a little princess about six, brown skin, black puffy curls in two buns, tiny gold crown, lemon-yellow nightgown. A cosy castle bedroom. The tall stack of ten mattresses, each with a different patterned cover (stripes, dots, checks, flowers). The pip: one tiny round green pea. A round fluffy pink rug. Scene: Kit lifts the corner of the top mattress and finds one tiny green pea underneath, surprised. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-05.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 5 of 6, Ten Beds. Style: Soft needle-felted wool miniature diorama with fuzzy textures, tiny stitched details and warm lamplight, candy pink, lemon and mint. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Kit: a little princess about six, brown skin, black puffy curls in two buns, tiny gold crown, lemon-yellow nightgown. A cosy castle bedroom. The tall stack of ten mattresses, each with a different patterned cover (stripes, dots, checks, flowers). The pip: one tiny round green pea. A round fluffy pink rug. Scene: Kit leans over and tips the tiny green pea down onto the fluffy pink rug on the floor. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-06.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 6 of 6, Ten Beds. Style: Soft needle-felted wool miniature diorama with fuzzy textures, tiny stitched details and warm lamplight, candy pink, lemon and mint. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Kit: a little princess about six, brown skin, black puffy curls in two buns, tiny gold crown, lemon-yellow nightgown. A cosy castle bedroom. The tall stack of ten mattresses, each with a different patterned cover (stripes, dots, checks, flowers). The pip: one tiny round green pea. A round fluffy pink rug. Scene: Kit sleeps peacefully on top of the ten mattresses, smiling, moonlight in the window. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    }
+  ],
+  "generatedOn": "2026-12-05"
+}

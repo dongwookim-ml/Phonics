@@ -1,0 +1,39 @@
+{
+  "id": "red-dress",
+  "status": "Complete. Individual WebP illustrations are connected to every page and the cover in js/books.js.",
+  "method": "OpenAI built-in imagegen; individual illustrations and consistent scene sheets encoded as separate WebP page assets.",
+  "style": "Bright marker and watercolor picture-book with bold clean lines and sparkly gold dots, cherry red, sunny yellow and sky blue",
+  "reference": "Meg: a girl about seven, light brown skin, straight black hair with bangs, patched grey smock, bare feet. Fairy: tiny kind old fairy with round glasses, silver hair bun, butterfly wings and a little wand. The red dress: a ruby-red twirly dress with gold trim and red slippers. A castle on a hill with glowing windows.",
+  "encoding": {
+    "format": "WebP",
+    "maxWidth": 1280,
+    "quality": 82
+  },
+  "assets": [
+    {
+      "file": "page-01.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 1 of 6, The Red Dress. Style: Bright marker and watercolor picture-book with bold clean lines and sparkly gold dots, cherry red, sunny yellow and sky blue. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Meg: a girl about seven, light brown skin, straight black hair with bangs, patched grey smock, bare feet. Fairy: tiny kind old fairy with round glasses, silver hair bun, butterfly wings and a little wand. The red dress: a ruby-red twirly dress with gold trim and red slippers. A castle on a hill with glowing windows. Scene: Meg sits sadly alone on a doorstep in her patched grey smock; no fairy and no dress anywhere. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-02.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 2 of 6, The Red Dress. Style: Bright marker and watercolor picture-book with bold clean lines and sparkly gold dots, cherry red, sunny yellow and sky blue. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Meg: a girl about seven, light brown skin, straight black hair with bangs, patched grey smock, bare feet. Fairy: tiny kind old fairy with round glasses, silver hair bun, butterfly wings and a little wand. The red dress: a ruby-red twirly dress with gold trim and red slippers. A castle on a hill with glowing windows. Scene: Meg stands alone in her patched grey smock, gazing at a far castle on a hill with glowing windows, sad because she has no party dress; no fairy and no red dress anywhere. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-03.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 3 of 6, The Red Dress. Style: Bright marker and watercolor picture-book with bold clean lines and sparkly gold dots, cherry red, sunny yellow and sky blue. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Meg: a girl about seven, light brown skin, straight black hair with bangs, patched grey smock, bare feet. Fairy: tiny kind old fairy with round glasses, silver hair bun, butterfly wings and a little wand. The red dress: a ruby-red twirly dress with gold trim and red slippers. A castle on a hill with glowing windows. Scene: A tiny kind fairy appears and waves her wand at Meg, who still wears her grey smock; zaps of sparkle and a bright flash swirl around Meg; no red dress yet. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-04.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 4 of 6, The Red Dress. Style: Bright marker and watercolor picture-book with bold clean lines and sparkly gold dots, cherry red, sunny yellow and sky blue. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Meg: a girl about seven, light brown skin, straight black hair with bangs, patched grey smock, bare feet. Fairy: tiny kind old fairy with round glasses, silver hair bun, butterfly wings and a little wand. The red dress: a ruby-red twirly dress with gold trim and red slippers. A castle on a hill with glowing windows. Scene: Meg stands in a ruby-red twirly dress, amazed and delighted. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-05.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 5 of 6, The Red Dress. Style: Bright marker and watercolor picture-book with bold clean lines and sparkly gold dots, cherry red, sunny yellow and sky blue. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Meg: a girl about seven, light brown skin, straight black hair with bangs, patched grey smock, bare feet. Fairy: tiny kind old fairy with round glasses, silver hair bun, butterfly wings and a little wand. The red dress: a ruby-red twirly dress with gold trim and red slippers. A castle on a hill with glowing windows. Scene: Meg spins and spins, her red dress twirling out wide. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-06.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 6 of 6, The Red Dress. Style: Bright marker and watercolor picture-book with bold clean lines and sparkly gold dots, cherry red, sunny yellow and sky blue. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Meg: a girl about seven, light brown skin, straight black hair with bangs, patched grey smock, bare feet. Fairy: tiny kind old fairy with round glasses, silver hair bun, butterfly wings and a little wand. The red dress: a ruby-red twirly dress with gold trim and red slippers. A castle on a hill with glowing windows. Scene: Meg laughs and dances with friends at a happy party in the castle. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    }
+  ],
+  "generatedOn": "2026-12-05"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "kim-swim",
+  "status": "Complete. Individual WebP illustrations are connected to every page and the cover in js/books.js.",
+  "method": "OpenAI built-in imagegen; individual illustrations and consistent scene sheets encoded as separate WebP page assets.",
+  "style": "Naive seaside acrylic painting with thick bright brushstrokes, turquoise sea and sunny yellow",
+  "reference": "Kim: a little mermaid girl, dark brown skin, black curly hair with a yellow starfish clip, sunny-yellow tail. The lad: a boy about eight, sandy hair, blue-and-white striped shirt. A wooden ship with red sails and a rope ladder.",
+  "encoding": {
+    "format": "WebP",
+    "maxWidth": 1280,
+    "quality": 82
+  },
+  "assets": [
+    {
+      "file": "page-01.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 1 of 6, Kim Can Swim. Style: Naive seaside acrylic painting with thick bright brushstrokes, turquoise sea and sunny yellow. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Kim: a little mermaid girl, dark brown skin, black curly hair with a yellow starfish clip, sunny-yellow tail. The lad: a boy about eight, sandy hair, blue-and-white striped shirt. A wooden ship with red sails and a rope ladder. Scene: Kim the little mermaid swims happily in the turquoise sea. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-02.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 2 of 6, Kim Can Swim. Style: Naive seaside acrylic painting with thick bright brushstrokes, turquoise sea and sunny yellow. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Kim: a little mermaid girl, dark brown skin, black curly hair with a yellow starfish clip, sunny-yellow tail. The lad: a boy about eight, sandy hair, blue-and-white striped shirt. A wooden ship with red sails and a rope ladder. Scene: Kim swims toward a big wooden ship with red sails. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-03.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 3 of 6, Kim Can Swim. Style: Naive seaside acrylic painting with thick bright brushstrokes, turquoise sea and sunny yellow. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Kim: a little mermaid girl, dark brown skin, black curly hair with a yellow starfish clip, sunny-yellow tail. The lad: a boy about eight, sandy hair, blue-and-white striped shirt. A wooden ship with red sails and a rope ladder. Scene: Kim sits on a rock near the ship and sings with her eyes closed, sparkles in the air. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-04.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 4 of 6, Kim Can Swim. Style: Naive seaside acrylic painting with thick bright brushstrokes, turquoise sea and sunny yellow. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Kim: a little mermaid girl, dark brown skin, black curly hair with a yellow starfish clip, sunny-yellow tail. The lad: a boy about eight, sandy hair, blue-and-white striped shirt. A wooden ship with red sails and a rope ladder. Scene: Close view of the lad leaning on the ship's railing, eyes closed, humming happily, a few sparkles in the air; Kim is not in the picture. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-05.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 5 of 6, Kim Can Swim. Style: Naive seaside acrylic painting with thick bright brushstrokes, turquoise sea and sunny yellow. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Kim: a little mermaid girl, dark brown skin, black curly hair with a yellow starfish clip, sunny-yellow tail. The lad: a boy about eight, sandy hair, blue-and-white striped shirt. A wooden ship with red sails and a rope ladder. Scene: The lad falls off the ship into the sea with a big splash, surprised. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    },
+    {
+      "file": "page-06.webp",
+      "prompt": "Use case: illustration-story. Landscape 3:2 preschool decodable reading book page 6 of 6, Kim Can Swim. Style: Naive seaside acrylic painting with thick bright brushstrokes, turquoise sea and sunny yellow. Original characters and costumes, not in the style of any film studio. Recurring identities (include ONLY those in the scene): Kim: a little mermaid girl, dark brown skin, black curly hair with a yellow starfish clip, sunny-yellow tail. The lad: a boy about eight, sandy hair, blue-and-white striped shirt. A wooden ship with red sails and a rope ladder. Scene: Kim helps the lad swim back to the ship's rope ladder, both smiling. Clear single action, visible facial emotion, uncluttered composition, the picture alone must show what the sentence says. NO text, letters, captions, symbols, panels or watermark."
+    }
+  ],
+  "generatedOn": "2026-12-05"
+}

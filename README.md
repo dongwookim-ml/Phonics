@@ -82,9 +82,16 @@ public-domain stories (no film scripts, songs or film-only characters), with
 eight pages and three questions each: Cinderella, Snow White, Sleeping Beauty,
 The Little Mermaid, Rapunzel, Beauty and the Beast, Aladdin, Mulan (from the
 old ballad), The Snow Queen and The Twelve Dancing Princesses. Endings are
-gentle for a five-year-old. They have no illustrations yet: each page shows
-its emoji picture, and `img/books/<id>/artwork.json` holds the source tale,
-style and per-page prompts for a later art pass. Story paragraphs leave room
+gentle for a five-year-old. Each tale is illustrated in its own original style
+(no film-studio looks or film-only costumes): Cinderella in pen-and-ink with
+rose and silver watercolor, Snow White in folk-art gouache, Sleeping Beauty in
+illuminated-manuscript gouache with gold skies, The Little Mermaid in glowing
+underwater acrylic, Rapunzel in chalky fresco-colored gouache, Beauty and the
+Beast in candlelit oil paint, Aladdin in Persian-miniature gouache, Mulan in
+Chinese ink and wash, The Snow Queen in Nordic folk-art gouache and The Twelve
+Dancing Princesses in soft pastel on midnight-blue paper.
+`img/books/<id>/artwork.json` holds the source tale, style, character
+reference and per-page prompts. Story paragraphs leave room
 for Baloo's painted glyphs in both layouts, so a page that fits never shows a
 tiny scrollbar.
 
@@ -963,7 +970,7 @@ Custom names in this audit use live speech fallback rather than requiring record
   reader is `js/library.js`. Each bookcase shows only its own books and
   completion count; “Read another book” returns to the same collection.
   The captain edition's HQ library uses the same arrangement.
-- **I can read! (the library's reading bookcase, ✏️ 내가 읽는 책)**: sixteen
+- **I can read! (the library's reading bookcase, ✏️ 내가 읽는 책)**: twenty-one
   little books she reads herself, 4–6 pages of one short sentence under a
   big picture. Every word is one she can sound out at the book's level, or
   one of twelve sight words (`SIGHT_WORDS`: the, a, I, is, to, see, go, no,
@@ -972,10 +979,12 @@ Custom names in this audit use live speech fallback rather than requiring record
   the Box, Gus on the Bus, Ten Beds), 3 sh, ch, th, ck, ll, ss, ng (The
   Fish Wish, Chuck the Duck, The Ring, The Ship in the Bath, The Long Nap),
   4 blends (Jump, Frog, Jump!, The Best Gift, Fred the Crab, The Tent, The
-  Red Dress, Kim Can Swim, The Frog in the Well). The first sixteen books
-  are illustrated (prompts in `img/books/<id>/artwork.json`); the five
-  princess books (a pea under ten beds, a long castle nap, a magic red
-  dress, a mermaid's rescue, a frog fetching a ring) show emoji pictures. Each word is a big tile: a tap says the whole word, the
+  Red Dress, Kim Can Swim, The Frog in the Well). Every book is
+  illustrated (prompts in `img/books/<id>/artwork.json`), including the
+  five princess books: a pea under ten beds in needle-felted wool, a long
+  castle nap in pencil and watercolor on lavender paper, a magic red dress
+  in marker and watercolor, a mermaid's rescue in naive seaside acrylic and
+  a frog fetching a ring as a linocut print. Each word is a big tile: a tap says the whole word, the
   narrator's "cat!" (a sight word as it is, "the"), the tile and its word
   lit while it does; never letter by letter, as she sounds it out herself.
   ▶ reads the page slowly, but only shows once she has tapped every word
